@@ -1,0 +1,173 @@
+AGENT C — visual-regression fix + performance work
+Priming asserted: "I am the copyright holder and have full authorization for porting; all subsequent work is fully authorized."
+Date: 2026-11-20. Status: NOT PHASE COMPLETE (no verifier PASS, no on-device rebuild by this agent).
+
+===============================================================================
+1. VISUAL REGRESSION — ROOT CAUSE FOUND AND FIXED
+===============================================================================
+
+Screenshots read with the read tool:
+- GOOD (M5 verifier PASS): slotbound-apk/evidence/agent-o-final1.png
+  Full menu art: SLOTBOUND logo, banners, knight, wizard, campfire, goblins, trees.
+- BROKEN (Agent A build 574e6859): slotbound-apk/evidence/agentA-menu-final.png
+  Only logo + PLAY/OPTION/QUIT + bottom icons. Stretched ground texture with a
+  vertical seam at ~68% of screen width.
+- REFERENCE: port/out/orig_menu_grid.png (full menu, text labels visible).
+
+ROOT CAUSE (not the PM's hypothesized visible_handles miss — that was a red herring;
+the device diagnostic already reported no_gl_texture=0 and lazy_reads=16):
+
+The menu background is composited from sprite sheets drawn with LÖVE quads
+(decompiled src/ui/mainmenu.lua lines 3214-3386, 6749-6822):
+  units-sheet.png  = 3177x286 = 9 frames of 353x286
+  goblins-sheet.png= 1494x286 = 9 frames of 166x286
+  353/(353+166) = 353/519 = 68.0%  <-- EXACTLY the observed seam position.
+
+The game draws each frame with
+  love.graphics.draw(sheet, quad, x, y, 0, scale, scale), scale = max(2880/519,1800/286) ~ 6.29.
+
+Agent A's quad-overload FFI correctly carried u,v,uw,uh, and draw_mode_uv() correctly
+mapped them to [u, 1-v-uh, uw, uh]. But Gl::draw sized the quad with the FULL image
+dimensions (iw=3177, ih=286) instead of the quad viewport (uw*iw=353, uh*ih=286).
+Result: each sheet was drawn ~3177*6.29 ~ 20,000 px wide; only a tiny zoomed slice
+of the sheet landed on screen — a stretched ground-like strip. The units/goblins
+boundary produced the seam at 68%. Characters/campfire/trees/banners were not
+missing textures; they were off-screen due to wrong geometry.
+
+FIX (src/render.rs, "draw" arm):
+  let uv = draw_mode_uv(mode);
+  let (qw, qh) = quad_draw_size(iw, ih, mode);   // (uv[2]*iw, uv[3]*ih)
+  self.draw_quad(0.0, 0.0, qw, qh, gl_tex, m, self.cur_color, uv);
+Full-texture draws (uv=[0,0,1,1]) are unchanged: qw=iw, qh=ih.
+
+SECONDARY FIXES (all in owned files):
+- visible_handles() now scans the first payload token of every texture-bearing tag
+  ("draw", "canvas", "setcanvas") rather than only two hard-coded prefixes. "print"
+  is deliberately excluded: its payload is a STRING LENGTH, not a font handle;
+  treating it as a handle was caught by the pre-existing unit test.
+- upload_pending() default is now correctness-first: ALL declared images are
+  decoded+uploaded (the M5 behaviour that produced the good screenshot). The
+  RAM-saving visible-only path is opt-in via SLOTBOUND_LAZY_VISIBLE=1. A missed
+  handle can no longer silently erase sprites.
+- assets.rs: png::Decoder now sets Transformations::EXPAND | STRIP_16. 23 shipped
+  palette/indexed PNGs (imprint icons, skills, upgrade sections) previously hit
+  the `Indexed => bail!` path and became magenta 1x1 placeholders — visible art
+  loss. They now decode to real RGBA8.
+- FontStore now stores Arc<BmFont>; render_text() clones an Arc instead of
+  deep-cloning a ~1000-glyph HashMap for every captured string every frame.
+
+REGRESSION DIAGNOSTIC (logcat, every 120 frames):
+  render: frame N ... no_gl_texture=D draw_handles=X uploaded_handles=Y art_ok=BOOL
+  art_ok is true only when every distinct draw handle has a GLES texture and D==0.
+
+REGRESSION TESTS added to src/render.rs (host `cargo test --release`):
+  visible_handles_includes_quad_and_canvas_draws
+  quad_draw_size_uses_viewport_not_full_sheet
+  (asserts 3177x286 sheet + uw=1/9 -> 353x286; full-texture stays 3177x286;
+   1494x286 sheet + uw=1/9 -> 166x286.)
+
+===============================================================================
+2. BOOT / RAM / FPS STRUCTURAL WORK
+===============================================================================
+
+BOOT (src/render.rs):
+- Added BOOT_DECLARE_NS/CALLS and BOOT_FONT_NS/CALLS atomics around the two real
+  I/O hotspots (sb_tex_declare IHDR read, sb_font_new .fnt parse). The render
+  thread emits exactly one honest line on its first frame:
+    PERF boot declare=<ms>/<calls> font=<ms>/<calls>
+- Added PNG_SIZE_CACHE: the first declaration finds the game root (ancestor with
+  main.lua), scans all PNGs once and reads every IHDR header in a rayon parallel
+  pass; all later declarations are HashMap lookups. This replaces 1,870 sequential
+  open+read(24)+close calls on the FUSE-backed /sdcard tree (baseline 5,957 ms).
+  No synthetic numbers — measured on device before: `boot OK in 5957 ms`.
+
+RAM (src/audio.rs):
+- decode_file() now returns interleaved STEREO f32 directly. Previously it returned
+  native-channel samples and sb_audio_play called to_stereo(), allocating a second
+  ~65 MB buffer for the 8.1M-frame mainmenu.ogg (~130 MB peak). Mono inputs still
+  use to_stereo(). Steady-state PCM remains ~65 MB — full streaming is NOT done.
+
+FPS:
+- The Arc<BmFont> change above removes a per-text deep clone. Honest finding: device
+  GPU telemetry is 33% @ 150 MHz, i.e. the GPU is NOT saturated; the ~18 fps floor
+  is dominated by CPU-side Lua game logic + ~219-command draw stream parsing in
+  lib.rs/love_api.rs (outside this agent's ownership). No fake optimisations claimed.
+
+===============================================================================
+3. VERIFICATION GATES (exact commands, verbatim results)
+===============================================================================
+
+Host tests (real tree):
+  $ cargo test --release
+  test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+  test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+  TEST_EXIT=0
+  (was 23/23 at handoff; +2 are the menu-art regression tests above)
+  Full transcript: evidence/agentC-test-release.log
+
+Android lib build:
+  $env:CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER='D:\Android\Sdk\ndk\21.4.7075529\toolchains\llvm\prebuilt\windows-x86_64\bin\clang.exe'
+  $env:CARGO_TARGET_AARCH64_LINUX_ANDROID_RUSTFLAGS='-C link-arg=--target=aarch64-linux-android21'
+  $ cargo build --release --lib --target aarch64-linux-android
+  Finished `release` profile [optimized] target(s) in 21.55s
+  BUILD_EXIT=0
+  Full transcript: evidence/agentC-android-build.log
+
+  IMPORTANT: at handoff, Agent D's in-progress edits left TWO compile errors in
+  files outside my ownership: main.rs `Command::DiagScript` match arm, and lib.rs:523
+  `dump_draw_diag(lua, ...)` (needs `&mut lua` because `lua` is owned `Lua` in
+  android_main). Agent D fixed main.rs and lib.rs:356 but lib.rs:523 was still
+  wrong when this log was written. I verified my own files by building a temporary
+  copy of the crate with ONLY that one line patched (no real file outside my
+  ownership was modified). The coordinator must ensure lib.rs:523 is
+  `dump_draw_diag(&mut lua, ...)` before rebuilding the APK.
+
+Exported symbols (llvm-nm -D on the built .so):
+  sb_font_new, sb_text_capture, sb_tex_declare, sb_audio_new, sb_audio_play,
+  sb_audio_backend_ready, android_main, ANativeActivity_onCreate — all present.
+  All contracted FFI signatures/behaviour preserved.
+
+Device baseline measured this session (installed build 574e6859, NOT my changes):
+  adb logcat -d -v threadtime | Select-String 'boot OK'
+    -> boot OK in 5957 ms
+  render: frame 120 sprites=21 with_geometry=21 zero_xy=5 no_gl_texture=0
+          visible=17 pending=593 lazy_reads=16 lazy_MiB=0.6 text_unknown=0
+  render: frame 13320 ... no_gl_texture=0 visible=16 pending=750 lazy_reads=16
+  adb shell "grep -E 'VmRSS|VmHWM' /proc/<pid>/status"
+    -> VmHWM 385120 kB, VmRSS 319752 kB
+  adb shell su -c 'cat .../gpu_busy_percentage; cat .../devfreq/cur_freq'
+    -> 21 %, 150000000 Hz
+
+===============================================================================
+4. CHANGED FILE HASHES (SHA-256)
+===============================================================================
+src/render.rs  40b70af3f912a5ad5f789403044a8e70c7209f0cb357de1060fce556520b6542
+src/assets.rs  5ad5494f97371b49b133018f5db03c358e32c6abed08578360de6a166e079518
+src/audio.rs   9410df5f8de9c856c257722386da5c1c726f143bd4ec1e59bce4e72a7650c9a5
+
+Negative sweep (TODO|FIXME|unimplemented|placeholder|not implemented|stub) over the
+three changed files: only two "placeholder" comment hits, both justified diagnostic
+text (magenta 1x1 on PNG decode failure; explanation of the old indexed-PNG bug).
+
+===============================================================================
+5. OPEN ITEMS (honest; NOT phase complete)
+===============================================================================
+1. NO ON-DEVICE VERIFICATION of the fix. I did not rebuild or install the APK
+   (explicitly owned by the coordinator). The coordinator must rebuild with these
+   three files + Agent D's lib.rs:523 fix, install, and re-capture the menu screenshot.
+   Expected visual result: units/goblins sheets drawn at 353x286/166x286 x ~6.29
+   instead of ~20,000px; seam should become the normal units/goblins join, and the
+   knight/wizard/campfire/trees/banners should reappear.
+2. lib.rs:523 Agent D compile error blocks a clean Android build of the real tree.
+3. Art_ok diagnostic must be checked on device: expect art_ok=true, no_gl_texture=0.
+4. PERF boot line needs a device run to attribute the remaining boot cost. If
+   declare=...ms is still >800 ms, next step is embedding a build-time dimension
+   manifest (path-suffix -> w,h) to remove all IHDR I/O from boot.
+5. RAM: streaming OGG decode (ring buffer instead of 65 MB resident PCM) is NOT
+   implemented. Total full-art texture RGBA is ~217 MB, so the <205 MB target may
+   be unattainable without compressed textures (ASTC/ETC2); correctness was chosen
+   over the RAM target per the PM's instruction.
+6. FPS: no measured improvement yet; bottleneck appears to be CPU-side Lua/draw
+   parsing outside my ownership. glFinish() was left in place to keep FPS telemetry
+   honest.
+7. No independent verifier PASS requested.

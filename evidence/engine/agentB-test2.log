@@ -1,0 +1,149 @@
+   Compiling slotbound-engine v0.1.0 (D:\NativePort2\slotbound-engine)
+warning: unused import: `std::collections::BTreeMap`
+ --> src\assets.rs:7:5
+  |
+7 | use std::collections::BTreeMap;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `c_int`
+ --> src\love_api.rs:6:28
+  |
+6 | use std::os::raw::{c_char, c_int};
+  |                            ^^^^^
+
+warning: fields `width`, `height`, and `rgba` are never read
+  --> src\assets.rs:35:9
+   |
+34 | pub struct DecodedImage {
+   |            ------------ fields in this struct
+35 |     pub width: u32,
+   |         ^^^^^
+36 |     pub height: u32,
+   |         ^^^^^^
+37 |     /// Top-to-bottom, left-to-right RGBA8 rows (the natural PNG order).
+38 |     pub rgba: Vec<u8>,
+   |         ^^^^
+   |
+   = note: `DecodedImage` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `decode_png_file` is never used
+   --> src\assets.rs:113:8
+    |
+113 | pub fn decode_png_file(path: &Path) -> anyhow::Result<DecodedImage> {
+    |        ^^^^^^^^^^^^^^^
+
+warning: fields `is_canvas` and `fbo` are never read
+  --> src\render.rs:68:9
+   |
+54 | pub struct Texture {
+   |            ------- fields in this struct
+...
+68 |     pub is_canvas: bool,
+   |         ^^^^^^^^^
+...
+72 |     pub fbo: u32,
+   |         ^^^
+   |
+   = note: `Texture` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: function `declare_image` is never used
+  --> src\render.rs:92:8
+   |
+92 | pub fn declare_image(path: &str, png_bytes: Vec<u8>, width: u32, height: u32) -> u64 {
+   |        ^^^^^^^^^^^^^
+
+warning: static `LAZY_READS` is never used
+   --> src\render.rs:143:12
+    |
+143 | pub static LAZY_READS: AtomicU64 = AtomicU64::new(0);
+    |            ^^^^^^^^^^
+
+warning: static `LAZY_BYTES` is never used
+   --> src\render.rs:144:12
+    |
+144 | pub static LAZY_BYTES: AtomicU64 = AtomicU64::new(0);
+    |            ^^^^^^^^^^
+
+warning: static `TEXT_UNKNOWN_GLYPHS` is never used
+   --> src\render.rs:145:12
+    |
+145 | pub static TEXT_UNKNOWN_GLYPHS: AtomicU64 = AtomicU64::new(0);
+    |            ^^^^^^^^^^^^^^^^^^^
+
+warning: function `lazy_stats` is never used
+   --> src\render.rs:147:8
+    |
+147 | pub fn lazy_stats() -> (u64, u64) {
+    |        ^^^^^^^^^^
+
+warning: function `text_unknown_glyphs` is never used
+   --> src\render.rs:150:8
+    |
+150 | pub fn text_unknown_glyphs() -> u64 {
+    |        ^^^^^^^^^^^^^^^^^^^
+
+warning: function `texture_count` is never used
+   --> src\render.rs:180:8
+    |
+180 | pub fn texture_count() -> usize {
+    |        ^^^^^^^^^^^^^
+
+warning: function `pending_count` is never used
+   --> src\render.rs:185:8
+    |
+185 | pub fn pending_count() -> usize {
+    |        ^^^^^^^^^^^^^
+
+warning: fields `id` and `page` are never read
+   --> src\render.rs:200:9
+    |
+199 | pub struct BmGlyph {
+    |            ------- fields in this struct
+200 |     pub id: u32,
+    |         ^^
+...
+208 |     pub page: u32,
+    |         ^^^^
+    |
+    = note: `BmGlyph` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: linker stdout: lua51.lib(ljamalg.obj) : warning LNK4099: PDB 'vc140.pdb' was not found with 'lua51.lib(ljamalg.obj)' or at 'D:\NativePort2\slotbound-engine\target\release\deps\vc140.pdb'; linking object as if no debug info
+  |
+  = note: `#[warn(linker_messages)]` on by default
+
+warning: `slotbound-engine` (bin "slotbound-engine" test) generated 15 warnings (run `cargo fix --bin "slotbound-engine" -p slotbound-engine --tests` to apply 2 suggestions)
+    Finished `release` profile [optimized] target(s) in 19.62s
+     Running unittests src\lib.rs (target\release\deps\slotbound_engine-943d060a168928fa.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\release\deps\slotbound_engine-4ea9613d6de4af6f.exe)
+
+running 19 tests
+test assets::tests::png_size_bytes_rejects_bad_input ... ok
+test headless::tests::trace_is_deterministic ... ok
+test assets::tests::png_size_bytes_parses_ihdr_without_pixels ... ok
+test headless::tests::hash_is_stable_and_order_independent ... ok
+test love_api::i18n::tests::lua_quote_preserves_utf8_bytes ... ok
+test lua_vm::tests::embeds_luajit ... ok
+test render::tests::bmfont_parses_text_format_with_quoted_charset ... ok
+test render::tests::bmfont_rejects_binary_and_empty_input ... ok
+test render::tests::key_values_does_not_split_quoted_commas ... ok
+test render::tests::sb_font_new_missing_file_returns_zero ... ok
+test render::tests::text_capture_queues_utf8_and_color ... ok
+test render::tests::visible_handles_extracts_drawn_textures ... ok
+test render::tests::bmfont_parses_shipped_game_font ... ok
+test assets::tests::png_size_file_uses_only_header_bytes ... ok
+test render::tests::sb_tex_declare_reads_ihdr_only_and_defers_decode ... ok
+test assets::tests::manifest_is_deterministic ... ok
+test love_api::i18n::tests::lazy_parse_and_fallback_chain ... ok
+test love_api::i18n::tests::lua_chunk_is_loadable_and_raw ... ok
+test love_api::i18n::tests::parity_sweep_gettext ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.54s
+

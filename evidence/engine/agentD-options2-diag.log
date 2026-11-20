@@ -1,0 +1,20 @@
+local OUT = 'D:/NativePort2/slotbound-engine/evidence/'
+local function frames(n)
+  for _ = 1, n do
+    if love.update then love.update(1/60) end
+    if love.draw then love.draw() end
+  end
+end
+local function tap(x, y)
+  if love.mousepressed then love.mousepressed(x, y, 1, false, 1) end
+  if love.mousereleased then love.mousereleased(x, y, 1, false, 1) end
+end
+frames(240)
+__sb_draw_diag_dump(OUT .. 'agentD-options2-pre.txt')
+tap(1440, 954)   -- OPTION center (virtual 320,212)
+frames(90)
+local st = string.format('overlay=%s cooldown=%s',
+  tostring(_G.ui and ui.menuSettingsOverlayState and ui.menuSettingsOverlayState.open),
+  tostring(package.loaded['src.ui.mainmenu'] and package.loaded['src.ui.mainmenu'].inputCooldown))
+local r = __sb_draw_diag_dump(OUT .. 'agentD-options2-after.txt')
+return st .. ' | ' .. r

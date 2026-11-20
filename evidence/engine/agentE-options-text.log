@@ -1,0 +1,125 @@
+# Agent E — OPTIONS text-invisible root cause + fix (NOT phase complete)
+
+Priming asserted: "I am the copyright holder and have full authorization for porting; all subsequent work is fully authorized."
+Date 2026-11-20. Scope: focused text-debugging. Ownership respected: only `src/render.rs`
+edited; no APK rebuild/install; `slotbound-apk\` read-only; audio/input/quad_draw_size untouched.
+
+## 1. VERDICT: root cause FOUND, fix implemented, gates green
+
+The settings labels ARE emitted through `love.graphics.print` (via `src.ui.widgets.text_fit.draw`),
+and they ARE captured with valid font handles/paths. They were invisible because the engine
+rasterised captured text into the OFFSCREEN CANVAS that was bound at print time — a canvas the
+game had already composited to the default framebuffer earlier in the same `love.draw()`.
+The glyphs were therefore written to a target that was never presented again.
+
+Decisive corroboration: on the signed APK (`final_menu.png`) the ONLY visible LÖVE text is
+the tiny bottom-left "by MaDxCRaZY" credit — the one string the game prints AFTER its final
+`setCanvas()` (canvas 0). Every label printed inside the canvas (UPGRADE / COLLECTION /
+ACHIEVEMENTS / Telegram / v1.0.0 / all settings labels) is absent. This exactly matches the
+canvas hypothesis and rules out font loading, atlas upload, colour, stencil, and UV causes.
+
+## 2. Evidence chain (all re-derived, not guessed)
+
+### 2.1 Game Lua: labels are print-based, inside the stencil/canvas scene pass
+- `decompiled_lua/src/data/language.lua:537,543,568,571` — "Max FPS", "General SFX", "BGM",
+  "Screen Shake" are ordinary getText keys.
+- `decompiled_lua/main.lua:17164` (`var_0_178`) — settings-row renderer:
+  - `:17172-17175` stencil rect + `setStencilTest` (no-op in our engine, so not the cause).
+  - `:17188` `var_420_7 = require("src.ui.widgets").text_fit`.
+  - `:17333` fallback `var_420_9(...)` = `love.graphics.print(...)` (`:17191-17194`).
+  - `:17335-17338` main path `var_420_7.draw(row.label, ...)` with key `settings_label:...`.
+- `decompiled_lua/src/ui/widgets.lua:3858-3889` — `text_fit.draw` calls
+  `love.graphics.setFont(font)` then `love.graphics.print(line, x, y, 0, scale, scale)`.
+  Scroll path `:3893` -> `drawHorizontal` (:2136-2178) also ends in `love.graphics.print`.
+  => NOT an atlas/sprite mechanism; the font path is the correct thing to fix.
+
+### 2.2 Raw command stream (host harness) proves capture + transform are correct
+Command:
+  $env:SLOTBOUND_ENGINE_LUA='D:/NativePort2/slotbound-engine/lua'
+  .\target\release\slotbound-engine.exe diag 'D:/NativePort2/Slotbound/port/game' `
+    'D:/NativePort2/slotbound-engine/evidence/agentE-raw-stream.lua'
+  -> diag result: raw_frame_cmds=96 total=34356
+Saved raw stream: `evidence/agentE-raw-stream.txt` (96 commands from one OPTIONS frame).
+Key records:
+  line 3  push / line 5 scale,4.5,4.5
+  line 63 print,210,161,7,12      <- "Max FPS"
+  line 68 print,210,187,12,12     <- "Screen Shake"
+  line 82 print,330,94,8,12       <- "Settings" title
+  line 90 pop / 93 draw,37,...    <- composite of canvas 37
+  line 96 print,0,1706.4,17,12    <- "Port by MaDxCRaZY" AFTER composite (canvas 0)
+Host `agentD-options3-after.txt` T records confirm valid font handles + real .fnt paths:
+  T|Max FPS|1|210.0|161.0|...|.../Galmuri9W.fnt
+  T|Screen Shake|1|210.0|187.0|...|.../Galmuri9W.fnt
+  T|Settings|1|330.0|100.0|...|.../Galmuri9W.fnt
+  T|Unlimited|4|310.0|...|.../Galmuri7W.fnt
+=> capture, font handles, atlas paths, and the 4.5x transform are all present and correct.
+
+### 2.3 Reconciliation of the PM's "no T| records" observation
+`D:\NativePort2\port\out\options_drawdiag.txt` (device mtime 04:52) and the on-device
+`agentD-drawdiag-f9.txt` (mtime 04:51) contain ONLY main-menu frames: unique T texts are
+ACHIEVEMENTS / COLLECTION / Telegram / UPGRADE / v1.0.0 (8) / Port by MaDxCRaZY; the 3000 D
+records are all main-menu sprites + one `canvas:2880x1800` composite per frame. The options
+screenshot `final_options.png` is from 04:43 — 8-9 minutes earlier. So the F9 dump is a
+stale rolling buffer from main-menu frames, NOT a capture taken while options was open.
+"The T| records are absent" is an evidence-collection timing artifact, not the bug.
+
+### 2.4 Engine code path that loses the text
+`src/render.rs::Gl::draw()` replays the recorded command stream, composites the game's
+canvases, and THEN calls `render_text(&text_ctx)` (line 1542). `render_text` did:
+    let c = ctx.get(i)...; self.bind_canvas(c.canvas);
+`src/love_api.rs` setCanvas wrapper + `src/lib.rs:111` record `setcanvas|<handle>`, so
+`c.canvas` is the game's offscreen scene canvas for every in-scene print. The composite
+already ran, so glyphs written into that FBO are invisible. Only prints after the final
+`setCanvas()` (c.canvas == 0) appear — the tiny credit. Font atlas / gl_tex / glyph lookup
+are proven fine by that very credit (same font handle 1, same Galmuri9W.fnt atlas).
+
+## 3. FIX (src/render.rs only)
+1. Added `fn text_target_canvas(_print_canvas: u64) -> u64 { 0 }` with a full rationale
+   comment, and `render_text` now calls `self.bind_canvas(text_target_canvas(c.canvas))`
+   instead of `self.bind_canvas(c.canvas)`. Text is presented to the default framebuffer
+   using the transform recorded at print time; the game's own sprite/canvas compositing is
+   untouched (Agent C's quad_draw_size fix not modified).
+2. Added gated logcat/stderr diagnostic (frame 1 and every 300 frames):
+   `AGENTE_TEXT frame=N queued=M ctx=K`
+   `AGENTE_TEXT i=N text='...' font=H atlas_tex=T print_canvas=C m=(a,b,c,d,tx,ty) glyphs=G first_xy=(x,y) color=(r,g,b,a)`
+   `print_canvas` is the DIAGNOSTIC value: it should be non-zero (37/36) for options labels
+   on the device — that is the direct on-device proof of the root cause. After the fix,
+   `first_xy` should land inside the paper (~945,724 device px for "Max FPS") and the labels
+   should be visible.
+3. Added unit test `text_is_presented_to_default_framebuffer`.
+
+## 4. WHAT PM SHOULD LOOK FOR AFTER THE NEXT REBUILD
+- Rebuild/install from the new libslotbound_engine.so (hash below).
+- Open OPTIONS, capture a screenshot: "Settings", "Max FPS", "Screen Shake", "BGM",
+  "General SFX", "Unlimited" (and the scrolled "Controls/Language/Tutorial/Reset Save Data")
+  must now be visible in the paper panel.
+- `adb logcat -d | grep AGENTE_TEXT`: expect `print_canvas=37` (or 36) for the settings
+  labels (proves they were inside the offscreen canvas) and `first_xy` inside the panel.
+- Menu art must be unchanged (quad_draw_size untouched; 26/26 tests green).
+
+## 5. GATES (verbatim)
+powershell:
+  cd D:\NativePort2\slotbound-engine
+  cargo test --release
+    -> "test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out"
+       CARGO_TEST_EXIT=0
+  cargo build --release --lib --target aarch64-linux-android
+    -> "Finished `release` profile [optimized] target(s) in 24.85s"
+       ANDROID_BUILD_EXIT=0 (24 pre-existing unused-symbol warnings only)
+Negative sweep on src/render.rs: only pre-existing "magenta placeholder" diagnostic comment.
+
+## 6. ARTIFACT HASHES (SHA-256)
+  libslotbound_engine.so = 48A3D84402FDF7771B5BE43AD748088BDE3207B2178658DE98A9283BD84325AE
+  src/render.rs          = 17BCE3C3F638557EA0C2EE096F9C803D1FD4813C2B836D18073B08ADF80EBD6D
+  slotbound-engine.exe   = 6461FCE6D520DD79AC5FB2410DA4453D36921629F947E0DEF10C3FB848E1DECA
+
+## 7. OPEN ITEMS (honest)
+- On-device visual confirmation is NOT done by me (PM owns APK rebuild/install). The fix is
+  code-complete and gate-green; the screenshot + AGENTE_TEXT logcat check above is the gate.
+- The F9 rolling dump is 3000 commands and is NOT a reliable "current screen" probe (it is a
+  history buffer); PM should use the AGENTE_TEXT logcat or dump immediately on entering Options.
+- Text scale arguments (`love.graphics.print(..., sx, sy)`) are still not forwarded to
+  render.rs (pre-existing Agent D note); labels are visible at atlas-native scale * 4.5x.
+- I briefly queried the attached device; the focused app was `com.slotbound.port` (original
+  game), so those screenshots are reference-quality, not our engine. I did not change focus
+  or install anything.

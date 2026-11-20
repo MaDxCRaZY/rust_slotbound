@@ -1,0 +1,18 @@
+-- Agent D host-side OPTIONS-screen diagnostic
+local OUT = 'D:/NativePort2/slotbound-engine/evidence/'
+local function frames(n)
+  for _ = 1, n do
+    if love.update then love.update(1/60) end
+    if love.draw then love.draw() end
+  end
+end
+local function tap(x, y)
+  if love.mousepressed then love.mousepressed(x, y, 1, false, 1) end
+  if love.mousereleased then love.mousereleased(x, y, 1, false, 1) end
+end
+frames(240)
+__sb_draw_diag_dump(OUT .. 'agentD-options-pre.txt')
+tap(1440, 950)   -- OPTION
+frames(120)
+local r = __sb_draw_diag_dump(OUT .. 'agentD-options-after.txt')
+return r

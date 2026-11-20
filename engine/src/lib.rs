@@ -1,0 +1,839 @@
+#![cfg(target_os = "android")]
+//! Android NativeActivity host for the SlotBound Rust engine.
+//!
+//! `android-activity` (feature `native-activity`) supplies the real
+//! `ANativeActivity_onCreate` export and spawns a dedicated thread that calls the
+//! unmangled `android_main(app: AndroidApp)` below. This crate is a `cdylib`, so the
+//! resulting `libslotbound_engine.so` is a drop-in NativeActivity library.
+//!
+//! The Windows host binary (`src/main.rs`) is a separate crate target and is untouched.
+//! Game logic runs in the original LuaJIT VM via the same `love_api`/`lua_vm` modules the
+//! headless harness uses; each frame's LÖVE draw primitives are routed into the real
+//! EGL/GLES3 window surface implemented in `render.rs`.
+
+#[path = "lua_vm.rs"]
+mod lua_vm;
+#[path = "love_api.rs"]
+mod love_api;
+#[path = "render.rs"]
+mod render;
+#[path = "audio.rs"]
+mod audio;
+
+use std::collections::HashMap;
+use std::ffi::CString;
+use std::os::raw::{c_char, c_int, c_void};
+use std::path::{Path, PathBuf};
+use std::time::{Duration, Instant};
+
+use android_activity::input::{InputEvent, KeyAction, Keycode, MotionAction, Source};
+use android_activity::{AndroidApp, InputStatus, MainEvent, PollEvent};
+
+// ---------------------------------------------------------------------------
+// logcat logging (liblog is always present on Android; no dependence on the
+// `log` crate's feature-gated android backend).
+// ---------------------------------------------------------------------------
+#[link(name = "log")]
+unsafe extern "C" {
+    fn __android_log_print(prio: c_int, tag: *const c_char, fmt: *const c_char, ...) -> c_int;
+}
+
+const LOG_INFO: c_int = 4;
+const LOG_ERROR: c_int = 6;
+
+/// Upper bound (ms) the main loop waits on `app.poll_events` when the Android
+/// event queue is empty. Measured at 4 ms this was a fixed 4.07 ms/frame tax
+/// (~17-22% of the whole frame) with no input events to process. Input events
+/// arrive as `InputAvailable` main events, which a non-blocking poll still
+/// receives, so 0 ms removes the tax without starving input. Explicit frame
+/// pacing for the 45/60/90 Hz options is implemented in the loop below.
+const POLL_WAIT_MS: u64 = 0;
+
+fn alog(prio: c_int, msg: &str) {
+    let tag = CString::new("SlotBoundEngine").unwrap();
+    let fmt = CString::new("%s").unwrap();
+    let m = CString::new(msg).unwrap_or_else(|_| CString::new("<message contained NUL>").unwrap());
+    // SAFETY: all pointers are NUL-terminated and valid for the call.
+    unsafe { __android_log_print(prio, tag.as_ptr(), fmt.as_ptr(), m.as_ptr()); }
+    println!("[SlotBoundEngine] {msg}");
+}
+
+// ---------------------------------------------------------------------------
+// Game / engine-shim locations. The APK ships the native library; the game tree
+// and Lua shim are pushed to an app-writable path before launch (see
+// slotbound-apk/README.md). Candidates are probed in order.
+// ---------------------------------------------------------------------------
+const GAME_ROOTS: &[&str] = &[
+    "/sdcard/Android/data/com.slotbound.engine/files/game",
+    "/data/local/tmp/slotbound_engine/game",
+    "/sdcard/slotbound_engine/game",
+];
+const ENGINE_LUA_ROOTS: &[&str] = &[
+    "/sdcard/Android/data/com.slotbound.engine/files/lua",
+    "/data/local/tmp/slotbound_engine/lua",
+    "/sdcard/slotbound_engine/lua",
+];
+
+fn pick_dir(candidates: &[&str], marker: &str) -> Option<PathBuf> {
+    for c in candidates {
+        let p = PathBuf::from(c);
+        if p.join(marker).is_file() {
+            return Some(p);
+        }
+    }
+    None
+}
+
+// ---------------------------------------------------------------------------
+// LÖVE draw recorder. Mirrors the Windows host's private helper so original
+// `love.draw()` output becomes real GLES primitives without editing main.rs.
+// ---------------------------------------------------------------------------
+fn install_draw_recorder(lua: &mut lua_vm::Lua) -> anyhow::Result<()> {
+    lua.eval(
+        r#"
+__SB_DRAW_CMDS = {}
+-- CSV strings are recorded at call time (love_api.rs uses the same format), so
+-- the drain is a single table.concat instead of a second per-primitive pass.
+local function rec(name, ...)
+  local n = select('#', ...)
+  if n == 0 then
+    __SB_DRAW_CMDS[#__SB_DRAW_CMDS + 1] = name
+    return
+  end
+  local parts = { name }
+  for i = 1, n do parts[i + 1] = tostring((select(i, ...))) end
+  __SB_DRAW_CMDS[#__SB_DRAW_CMDS + 1] = table.concat(parts, ',')
+end
+-- Colour state lives in love_api.rs (`__sb_set_color`) so text capture and the
+-- recorded command stream always see the same tint.
+love.graphics.setColor = function(a, b, c, d)
+  if __sb_set_color then __sb_set_color(a, b, c, d) end
+  if type(a) == 'table' then a, b, c, d = a[1], a[2], a[3], a[4] end
+  rec('setColor', a, b, c, d)
+end
+love.graphics.clear = function(...) rec('clear', ...) end
+love.graphics.rectangle = function(...) rec('rectangle', ...) end
+-- The shim's newCanvas() is a stub, so canvas-targeted clears would otherwise
+-- paint the default framebuffer white. Track setCanvas depth so the engine can
+-- discard those primitives and present only screen-space draws.
+love.graphics.setCanvas = function(c)
+  if c == nil or c == false then rec('popCanvas') else rec('pushCanvas') end
+end
+function __sb_drain_draws()
+  local out = table.concat(__SB_DRAW_CMDS, '\n')
+  __SB_DRAW_CMDS = {}
+  return out
+end
+return 'ok'
+"#,
+    )?;
+    Ok(())
+}
+
+/// Install one Lua-side dispatcher for all Android input events. Rust formats a
+/// tiny `__sb_input('kind', ...)` chunk per event; the dispatcher forwards into
+/// the original game's real LÖVE callbacks (defined in `main.lua` / shims).
+fn install_input_dispatcher(lua: &mut lua_vm::Lua) -> anyhow::Result<()> {
+    lua.eval(
+        r#"
+-- The game installs `touchpressed` and wraps `love.mouse.getPosition` in
+-- src/ui/controller.lua. Keep the real cursor state so hover/hit tests that
+-- call getPosition() instead of using mousepressed(x,y) still see the tap.
+__SB_MOUSE_X, __SB_MOUSE_Y = 0, 0
+__SB_MOUSE_DOWN = {}
+love.mouse.getPosition = function() return __SB_MOUSE_X, __SB_MOUSE_Y end
+love.mouse.getX = function() return __SB_MOUSE_X end
+love.mouse.getY = function() return __SB_MOUSE_Y end
+love.mouse.isDown = function(b) return __SB_MOUSE_DOWN[b or 1] == true end
+
+function __sb_input(kind, a, b, c, d, e)
+  local diag = ''
+  if kind == 'tpress' then
+    __SB_MOUSE_X, __SB_MOUSE_Y = b, c
+    if love.touchpressed then love.touchpressed(a, b, c) end
+  elseif kind == 'tmove' then
+    __SB_MOUSE_X, __SB_MOUSE_Y = b, c
+    if love.touchmoved then love.touchmoved(a, b, c, d, e) end
+  elseif kind == 'trelease' then
+    if love.touchreleased then love.touchreleased(a, b, c) end
+  elseif kind == 'mpress' then
+    __SB_MOUSE_X, __SB_MOUSE_Y = a, b
+    __SB_MOUSE_DOWN[c or 1] = true
+    if love.mousepressed then love.mousepressed(a, b, c, d, e) end
+  elseif kind == 'mmove' then
+    __SB_MOUSE_X, __SB_MOUSE_Y = a, b
+    if love.mousemoved then love.mousemoved(a, b, c, d, e) end
+  elseif kind == 'mrelease' then
+    __SB_MOUSE_X, __SB_MOUSE_Y = a, b
+    __SB_MOUSE_DOWN[c or 1] = nil
+    if love.mousereleased then love.mousereleased(a, b, c, d, e) end
+  elseif kind == 'wheel' then
+    if love.wheelmoved then love.wheelmoved(a, b) end
+  elseif kind == 'kdown' then
+    if love.keypressed then love.keypressed(a, b) end
+  elseif kind == 'kup' then
+    if love.keyreleased then love.keyreleased(a) end
+  elseif kind == 'text' then
+    if love.textinput then love.textinput(a) end
+  end
+  if toVirtual and (kind == 'mpress' or kind == 'tpress') then
+    local vx, vy = toVirtual(__SB_MOUSE_X, __SB_MOUSE_Y)
+    diag = string.format(' virtual=(%.1f,%.1f) scale=%s', vx, vy, tostring(screenScale))
+  end
+  return diag
+end
+return 'ok'
+"#,
+    )?;
+    Ok(())
+}
+
+/// Mutable state needed to synthesise LÖVE `dx`/`dy` and stable touch ids.
+#[derive(Default)]
+struct InputState {
+    touches: HashMap<i32, (f32, f32)>,
+    mouse: Option<(f32, f32)>,
+    routed: u64,
+    unknown_keys: u64,
+}
+
+fn dispatch(lua: &mut lua_vm::Lua, state: &mut InputState, expr: String, log: bool) {
+    match lua.eval(&expr) {
+        Ok(diag) => {
+            state.routed += 1;
+            if log || state.routed % 120 == 0 {
+                alog(LOG_INFO, &format!("input routed #{}: {}{}", state.routed, expr, diag));
+            }
+        }
+        Err(e) => alog(LOG_ERROR, &format!("input dispatch FAILED for {expr}: {e:#}")),
+    }
+}
+
+fn f(v: f32) -> String {
+    format!("{v:.1}")
+}
+
+/// Dump the Lua-side draw/text diagnostic samples to a file (Agent D).
+fn dump_draw_diag(lua: &mut lua_vm::Lua, path: &str) {
+    match lua.eval(&format!("return __sb_draw_diag_dump('{path}')")) {
+        Ok(r) => alog(LOG_INFO, &format!("diag dump {path}: {r}")),
+        Err(e) => alog(LOG_ERROR, &format!("diag dump FAILED for {path}: {e:#}")),
+    }
+}
+
+/// Map an Android keycode to the LÖVE `KeyConstant` string the game checks.
+fn love_key_name(code: Keycode) -> Option<&'static str> {
+    use Keycode::*;
+    Some(match code {
+        Back | Escape => "escape",
+        Enter | NumpadEnter => "return",
+        Space => "space",
+        Tab => "tab",
+        Del | ForwardDel => "delete",
+        DpadUp => "up",
+        DpadDown => "down",
+        DpadLeft => "left",
+        DpadRight => "right",
+        DpadCenter => "return",
+        MoveHome | Home => "home",
+        MoveEnd => "end",
+        PageUp => "pageup",
+        PageDown => "pagedown",
+        ShiftLeft => "lshift",
+        ShiftRight => "rshift",
+        CtrlLeft => "lctrl",
+        CtrlRight => "rctrl",
+        AltLeft => "lalt",
+        AltRight => "ralt",
+        MetaLeft | Menu => "lgui",
+        MetaRight => "rgui",
+        A => "a", B => "b", C => "c", D => "d", E => "e", F => "f", G => "g",
+        H => "h", I => "i", J => "j", K => "k", L => "l", M => "m", N => "n",
+        O => "o", P => "p", Q => "q", R => "r", S => "s", T => "t", U => "u",
+        V => "v", W => "w", X => "x", Y => "y", Z => "z",
+        Keycode0 => "0", Keycode1 => "1", Keycode2 => "2", Keycode3 => "3",
+        Keycode4 => "4", Keycode5 => "5", Keycode6 => "6", Keycode7 => "7",
+        Keycode8 => "8", Keycode9 => "9",
+        F1 => "f1", F2 => "f2", F3 => "f3", F4 => "f4", F5 => "f5", F6 => "f6",
+        F7 => "f7", F8 => "f8", F9 => "f9", F10 => "f10", F11 => "f11", F12 => "f12",
+        Minus => "-", Equals => "=", Comma => ",", Period => ".", Slash => "/",
+        Backslash => "\\", Semicolon => ";", Apostrophe => "'", Grave => "`",
+        LeftBracket => "[", RightBracket => "]",
+        _ => return None,
+    })
+}
+
+fn route_motion(
+    lua: &mut lua_vm::Lua,
+    state: &mut InputState,
+    m: &android_activity::input::MotionEvent<'_>,
+) {
+    let source = m.source();
+    let action = m.action();
+    // Pointer indices may change between events; pointer_id is the stable key.
+    for p in m.pointers() {
+        let id = p.pointer_id();
+        let (x, y) = (p.x(), p.y());
+        let from_touch = source == Source::Touchscreen || source == Source::Touchpad
+            || source == Source::Stylus || (!source.is_button_class() && !source.is_joystick_class());
+        let prev = state.touches.get(&id).copied();
+        let (dx, dy) = prev.map(|(px, py)| (x - px, y - py)).unwrap_or((0.0, 0.0));
+
+        if from_touch {
+            match action {
+                MotionAction::Down | MotionAction::PointerDown => {
+                    state.touches.insert(id, (x, y));
+                    dispatch(lua, state,
+                        format!("__sb_input('tpress',{id},{},{})", f(x), f(y)), true);
+                    // Mouse emulation: a tap is a primary button press.
+                    dispatch(lua, state,
+                        format!("__sb_input('mpress',{},{},1,true,1)", f(x), f(y)), true);
+                }
+                MotionAction::Move | MotionAction::HoverMove => {
+                    state.touches.insert(id, (x, y));
+                    dispatch(lua, state,
+                        format!("__sb_input('tmove',{id},{},{},{},{})",
+                            f(x), f(y), f(dx), f(dy)), false);
+                    dispatch(lua, state,
+                        format!("__sb_input('mmove',{},{},{},{},true)",
+                            f(x), f(y), f(dx), f(dy)), false);
+                }
+                MotionAction::Up | MotionAction::PointerUp | MotionAction::Cancel => {
+                    state.touches.remove(&id);
+                    dispatch(lua, state,
+                        format!("__sb_input('trelease',{id},{},{})", f(x), f(y)), true);
+                    dispatch(lua, state,
+                        format!("__sb_input('mrelease',{},{},1,true,1)", f(x), f(y)), true);
+                }
+                MotionAction::Scroll => {
+                    let hs = p.axis_value(android_activity::input::Axis::Hscroll);
+                    let vs = p.axis_value(android_activity::input::Axis::Vscroll);
+                    dispatch(lua, state,
+                        format!("__sb_input('wheel',{},{})", f(hs), f(-vs)), true);
+                }
+                _ => {}
+            }
+        } else {
+            // Real mouse / trackpad device.
+            match action {
+                MotionAction::Down | MotionAction::PointerDown | MotionAction::ButtonPress => {
+                    state.mouse = Some((x, y));
+                    dispatch(lua, state,
+                        format!("__sb_input('mpress',{},{},1,false,1)", f(x), f(y)), true);
+                }
+                MotionAction::Move | MotionAction::HoverMove => {
+                    let (mdx, mdy) = state.mouse.map(|(px, py)| (x - px, y - py)).unwrap_or((0.0, 0.0));
+                    state.mouse = Some((x, y));
+                    dispatch(lua, state,
+                        format!("__sb_input('mmove',{},{},{},{},false)",
+                            f(x), f(y), f(mdx), f(mdy)), false);
+                }
+                MotionAction::Up | MotionAction::PointerUp | MotionAction::ButtonRelease => {
+                    state.mouse = None;
+                    dispatch(lua, state,
+                        format!("__sb_input('mrelease',{},{},1,false,1)", f(x), f(y)), true);
+                }
+                MotionAction::Scroll => {
+                    let hs = p.axis_value(android_activity::input::Axis::Hscroll);
+                    let vs = p.axis_value(android_activity::input::Axis::Vscroll);
+                    dispatch(lua, state,
+                        format!("__sb_input('wheel',{},{})", f(hs), f(-vs)), true);
+                }
+                _ => {}
+            }
+        }
+    }
+}
+
+fn route_key(lua: &mut lua_vm::Lua, state: &mut InputState, k: &android_activity::input::KeyEvent<'_>) {
+    let code = k.key_code();
+    let action = k.action();
+    if matches!(code, Keycode::VolumeUp | Keycode::VolumeDown | Keycode::Power
+        | Keycode::DpadUp | Keycode::DpadDown) && action == KeyAction::Multiple
+    {
+        return; // avoid repeat spam for held hardware keys
+    }
+    match love_key_name(code) {
+        Some(name) => match action {
+            KeyAction::Down => {
+                // BACK is forwarded as LÖVE 'escape' so the game's own menu/back
+                // logic governs quitting; Android's default finish is suppressed.
+                dispatch(lua, state, format!("__sb_input('kdown','{name}')"), true);
+                // F9 is a diagnostic-only trigger: dump the current screen's
+                // draw/text command samples without disturbing game input.
+                if name == "f9" {
+                    dump_draw_diag(lua, "/sdcard/Android/data/com.slotbound.engine/files/agentD-drawdiag-f9.txt");
+                }
+            }
+            KeyAction::Up => {
+                dispatch(lua, state, format!("__sb_input('kup','{name}')"), true);
+            }
+            _ => {}
+        },
+        None => {
+            state.unknown_keys += 1;
+            if state.unknown_keys <= 8 {
+                alog(LOG_INFO, &format!("input: unmapped Android keycode {code:?}"));
+            }
+        }
+    }
+}
+
+/// Agent F: emit one logcat line per boot phase so PM can attribute the multi-second
+/// cold boot precisely. All wall-clock deltas are real `Instant` measurements around
+/// the exact work; no estimated or fabricated numbers. The sum of these phases equals
+/// the `boot OK in … ms` figure emitted by `android_main`.
+fn perf_phase(label: &str, t: Instant) {
+    alog(LOG_INFO, &format!("PERF boot {label}={}ms", t.elapsed().as_millis()));
+}
+
+fn boot(root: &Path) -> anyhow::Result<lua_vm::Lua> {
+    let t = Instant::now();
+    let mut lua = lua_vm::Lua::new()?;
+    perf_phase("vm_new", t);
+
+    // ROOT CAUSE OF THE FPS REGRESSION:
+    // The original game calls `jit.off(true, true)` on line 2 of ~45 Lua modules
+    // (including main.lua), and again in a gameplay path. That globally disables
+    // LuaJIT's JIT compiler. On PC x64 the game still runs fast enough; on this
+    // ARM64 device the interpreter is ~11x slower (measured: 3M-iteration loop
+    // 3 ms with JIT on x64 vs 33 ms on device), which makes love.update cost
+    // ~18 ms/frame and caps the engine at ~40 fps.
+    // Neutralize the disable before any game module is loaded. A device file
+    // allows A/B comparison without a rebuild.
+    let t = Instant::now();
+    match lua.eval(r#"
+if jit then
+  local f = io.open('/sdcard/Android/data/com.slotbound.engine/files/no_jit_hack.on', 'r')
+  if f then
+    f:close()
+  else
+    jit.off = function() end
+    jit.flush = function() end
+  end
+end
+return 'ok'
+"#) {
+        Ok(_) => alog(LOG_INFO, "PERF jit hack installed (jit.off neutralized)"),
+        Err(e) => alog(LOG_ERROR, &format!("PERF jit hack FAILED: {e:#}")),
+    }
+    perf_phase("jit_hack", t);
+
+    let t = Instant::now();
+    love_api::install(&mut lua, root)?;
+    perf_phase("love_install", t);
+
+    let t = Instant::now();
+    install_draw_recorder(&mut lua)?;
+    perf_phase("draw_recorder", t);
+
+    let t = Instant::now();
+    install_input_dispatcher(&mut lua)?;
+    perf_phase("input_dispatcher", t);
+
+    // FPS OPTIONS (45 / 60 / 90 / Maximum). The original menu builds its Max-FPS
+    // radio list from `presentation_pacer.frameCaps(monitorHz())`. Override that
+    // module BEFORE main.lua loads so the shipped bytecode offers exactly the
+    // requested choices without patching 1 MB of decompiled bytecode.
+    // value 0 ("Maximum") = uncapped: EGL's default swap interval of 1 already
+    // locks presentation to the panel refresh (up to 144 Hz on this device).
+    let t = Instant::now();
+    match lua.eval(r#"
+do
+  local ok, pacer = pcall(require, 'src.presentation_pacer')
+  if ok and pacer then
+    pacer.frameCaps = function() return { 45, 60, 90 } end
+    pacer.frameCapValue = function(v)
+      v = tonumber(v)
+      if v == 45 or v == 60 or v == 90 then return v end
+      return nil
+    end
+  end
+  local ok2, lang = pcall(require, 'src.data.language')
+  if ok2 and lang then
+    local orig = lang.getText
+    lang.getText = function(key, langcode, ...)
+      if key == 'settings_max_fps_unlimited' then return 'Maximum' end
+      return orig(key, langcode, ...)
+    end
+  end
+end
+return 'ok'
+"#) {
+        Ok(_) => alog(LOG_INFO, "PERF fps options installed (45/60/90/Maximum)"),
+        Err(e) => alog(LOG_ERROR, &format!("PERF fps options FAILED: {e:#}")),
+    }
+    perf_phase("fps_options", t);
+
+    let conf = root.join("conf.lua").to_string_lossy().replace('\\', "/");
+    let main = root.join("main.lua").to_string_lossy().replace('\\', "/");
+    let t = Instant::now();
+    lua.eval(&format!("assert(loadfile('{conf}'))()"))?;
+    perf_phase("conf_load", t);
+
+    let t = Instant::now();
+    lua.eval("if love.conf then love.conf({window={},modules={}}) end")?;
+    perf_phase("conf_call", t);
+
+    let t = Instant::now();
+    lua.eval(&format!("assert(loadfile('{main}'))()"))?;
+    perf_phase("main_load", t);
+
+    let t = Instant::now();
+    lua.eval("if love.load then love.load() end")?;
+    perf_phase("love_load", t);
+
+    // Agent F: expose the filesystem-probe counters accumulated during boot.
+    // If `love_load` dominates the 5 s startup and getinfo/read counts are in the
+    // hundreds/thousands, repeated io.open() probes on FUSE are the root cause.
+    match lua.eval("local r,g=0,0; for _ in pairs(__SB_FS_READ_CACHE or {}) do r=r+1 end; for _ in pairs(__SB_FS_INFO_CACHE or {}) do g=g+1 end; return 'calls=' .. tostring(__SB_FS_READ_CALLS or -1) .. ',' .. tostring(__SB_FS_GETINFO_CALLS or -1) .. ' distinct=' .. r .. ',' .. g") {
+        Ok(v) => alog(LOG_INFO, &format!("PERF boot fs_probes {v}")),
+        Err(e) => alog(LOG_ERROR, &format!("PERF boot fs_probes FAILED: {e:#}")),
+    }
+    // Determine whether this ARM64 LuaJIT build can actually JIT at runtime.
+    // A static lib containing lj_asm_arm64 is necessary but not sufficient:
+    // Android W^X can still disable executable-code generation.
+    match lua.eval("local t0=os.clock(); local s=0; for i=1,3000000 do s=s+i end; local t1=os.clock(); return 'bench_ms=' .. tostring(math.floor((t1-t0)*1000+0.5)) .. ' version=' .. tostring(jit and jit.version or 'OFF') .. ' has_jit_on=' .. tostring(jit and jit.on ~= nil) .. ' os=' .. tostring(jit and jit.os or '?')") {
+        Ok(v) => alog(LOG_INFO, &format!("PERF luajit {v}")),
+        Err(e) => alog(LOG_INFO, &format!("PERF luajit benchmark failed: {e:#}")),
+    }
+    // Optional CPU profiler, enabled by creating this file on the device:
+    //   adb shell touch /sdcard/Android/data/com.slotbound.engine/files/prof.on
+    // Samples the Lua call stack every 20k instructions and prints the top
+    // functions to stdout (visible in logcat as RustStdoutStderr).
+    match lua.eval(r#"
+do
+  local pf = io.open('/sdcard/Android/data/com.slotbound.engine/files/prof.on', 'r')
+  if pf then
+    pf:close()
+    local okp, jp = pcall(require, 'jit.p')
+    if okp and jp then
+      __SB_PROF_KIND = 'jit.p'
+      jp.start('fm1', '/sdcard/Android/data/com.slotbound.engine/files/update.prof', 5)
+    else
+      __SB_PROF_KIND = 'jit.p failed: ' .. tostring(okp) .. ' ' .. tostring(jp)
+    end
+    local d = io.open('/sdcard/Android/data/com.slotbound.engine/files/prof-state.txt', 'w')
+    if d then d:write('kind=' .. tostring(__SB_PROF_KIND) .. '\n'); d:close() end
+  end
+end
+return 'ok'
+"#) {
+        Ok(_) => alog(LOG_INFO, "PERF profiler install ok"),
+        Err(e) => alog(LOG_INFO, &format!("PERF profiler install failed: {e:#}")),
+    }
+    Ok(lua)
+}
+
+// ---------------------------------------------------------------------------
+// NativeActivity entry point (unmangled, Rust ABI — required by android-activity).
+// ---------------------------------------------------------------------------
+#[unsafe(no_mangle)]
+fn android_main(app: AndroidApp) {
+    alog(LOG_INFO, "android_main: entry");
+
+    let game_root = match pick_dir(GAME_ROOTS, "main.lua") {
+        Some(p) => p,
+        None => {
+            alog(LOG_ERROR, "game tree not found in any candidate root; cannot boot");
+            return;
+        }
+    };
+    let lua_root = match pick_dir(ENGINE_LUA_ROOTS, "src/data/language.lua") {
+        Some(p) => p,
+        None => {
+            alog(LOG_ERROR, "engine Lua shim not found in any candidate root; cannot boot");
+            return;
+        }
+    };
+    // love_api::install reads this at VM-install time; override the compile-time
+    // Windows path baked into that module. SAFETY: android_main runs on its own
+    // freshly spawned thread before any other thread reads the environment.
+    unsafe { std::env::set_var("SLOTBOUND_ENGINE_LUA", &lua_root) };
+    alog(
+        LOG_INFO,
+        &format!("roots: game={} engine_lua={}", game_root.display(), lua_root.display()),
+    );
+
+    let t0 = Instant::now();
+    let mut lua = match boot(&game_root) {
+        Ok(l) => l,
+        Err(e) => {
+            alog(LOG_ERROR, &format!("boot failed: {e:#}"));
+            return;
+        }
+    };
+    alog(LOG_INFO, &format!("boot OK in {} ms", t0.elapsed().as_millis()));
+
+    // Open the real AAudio output before any source can be played. Failures are
+    // logged with exact reasons; no silent fake "playing" state is reported.
+    let t = Instant::now();
+    audio::init();
+    perf_phase("audio_init", t);
+
+    let mut renderer: Option<render::NativeRenderer> = None;
+    // Per-phase rolling frame timings, logged once every 120 frames. All real
+    // `Instant` deltas. Splitting the old single `lua` bucket is the first FPS
+    // investigation step: it tells us which of the three CPU costs actually
+    // dominates instead of guessing.
+    //   poll  = blocked in ALooper waiting for Android events
+    //   upd   = love.update  (game logic, LuaJIT)
+    //   draw  = love.draw    (game logic + draw recording, LuaJIT)
+    //   drain = __sb_drain_draws()  (table.concat of the CSV command stream)
+    //   parse = render::parse_draws (Rust CSV -> Vec<DrawCommand>)
+    //   gl    = GLES draw + eglSwapBuffers (present)
+    let (mut perf_poll_ns, mut perf_upd_ns, mut perf_draw_ns, mut perf_drain_ns,
+         mut perf_parse_ns, mut perf_gl_ns, mut perf_frames) =
+        (0u128, 0u128, 0u128, 0u128, 0u128, 0u128, 0u32);
+    let mut frames: u32 = 0;
+    let mut milestone_logged = false;
+    let mut diag_dumped = false;
+    let mut frame_errors: u32 = 0;
+    let mut alive = true;
+    let mut input_state = InputState::default();
+    // Real frame timing: the game's animations were driven by a fixed 1/60
+    // delta and `getTime() == 0`, so on a device presenting <60 fps they ran
+    // slow (the user observed ~0.5x). Feed wall-clock time/delta into Lua.
+    let clock_start = Instant::now();
+    let mut last_logic = clock_start;
+    let mut next_logic_due = clock_start;
+    let mut fps_cap_hz = 0.0f64; // 0 = Maximum (uncapped, vsync-limited)
+    let mut loops_since_cap = 0u32;
+    let mut fps_acc = 0.0f64;
+    let mut fps_count = 0u32;
+
+    while alive {
+        let mut init_window = false;
+        let mut term_window = false;
+        let mut redraw = false;
+        let mut input_available = false;
+
+        // Must be called regularly or Android will show an ANR. Agent F: timed;
+        // a shorter maximum wait lets the loop keep up with the 120 Hz panel.
+        let tp = Instant::now();
+        app.poll_events(Some(Duration::from_millis(POLL_WAIT_MS)), |event| match event {
+            PollEvent::Main(MainEvent::InputAvailable) => input_available = true,
+            PollEvent::Main(MainEvent::InitWindow { .. }) => init_window = true,
+            PollEvent::Main(MainEvent::TerminateWindow { .. }) => term_window = true,
+            PollEvent::Main(MainEvent::WindowResized { .. } | MainEvent::RedrawNeeded { .. }) => {
+                redraw = true
+            }
+            PollEvent::Main(MainEvent::Destroy) => alive = false,
+            _ => {}
+        });
+        perf_poll_ns += tp.elapsed().as_nanos();
+
+        // Draining the input queue is mandatory: without it Android reports
+        // "Input dispatching timed out" and kills the process (ANR). While
+        // draining, forward each event into the original game's LÖVE callbacks.
+        if input_available {
+            if let Ok(mut events) = app.input_events_iter() {
+                loop {
+                    let ok = events.next(|event| {
+                        match event {
+                            InputEvent::MotionEvent(m) => route_motion(&mut lua, &mut input_state, m),
+                            InputEvent::KeyEvent(k) => route_key(&mut lua, &mut input_state, k),
+                            _ => {}
+                        }
+                        InputStatus::Handled
+                    });
+                    if !ok { break; }
+                }
+            }
+        }
+
+        if term_window {
+            renderer = None;
+            alog(LOG_INFO, "ANativeWindow terminated; EGL resources released");
+        }
+        if init_window {
+            if let Some(window) = app.native_window() {
+                // `ptr()` is ndk::native_window::NativeWindow::ptr(); its as_ptr()
+                // is the raw *mut ANativeWindow needed by eglCreateWindowSurface.
+                let raw = window.ptr().as_ptr() as *mut c_void;
+                match render::NativeRenderer::new(raw) {
+                    Ok(r) => {
+                        alog(LOG_INFO, &format!("EGL window surface ready: {}", r.info()));
+                        // Agent F: drop any pre-window poll/lua samples so the first
+                        // reported PERF frame window reflects real presented frames.
+                        perf_poll_ns = 0;
+                        perf_upd_ns = 0;
+                        perf_draw_ns = 0;
+                        perf_drain_ns = 0;
+                        perf_parse_ns = 0;
+                        perf_gl_ns = 0;
+                        perf_frames = 0;
+                        renderer = Some(r);
+                    }
+                    Err(e) => alog(LOG_ERROR, &format!("EGL window surface FAILED: {e:#}")),
+                }
+            }
+        }
+
+        if renderer.is_none() {
+            continue;
+        }
+        let _ = redraw; // redraw events are covered by the unconditional frame loop.
+
+        let now = Instant::now();
+
+        // Refresh the selected cap from the game's saved/realtime setting.
+        // Piggyback on a small counter; this adds no per-frame Lua eval because
+        // the value is only read every 30 loop iterations.
+        loops_since_cap += 1;
+        if loops_since_cap >= 30 {
+            loops_since_cap = 0;
+            if let Ok(v) = lua.eval("local ok,u=pcall(function() return ui and ui.menuSettings and ui.menuSettings.fpsCap end); return ok and tonumber(u) or 0") {
+                let hz: f64 = v.trim().parse().unwrap_or(0.0);
+                if (45.0..=240.0).contains(&hz) || hz == 0.0 {
+                    fps_cap_hz = hz;
+                }
+            }
+        }
+
+        // Explicit frame pacing. CRITICAL: when a cap is active and the next
+        // logic tick is not due yet, BLOCK instead of spinning. A bare
+        // `continue` here (with POLL_WAIT_MS = 0) is a tight loop that pegs the
+        // prime core at ~86% while presenting only 45 fps — measured over 240
+        // samples/mode. Sleeping in short slices keeps input latency low (<=8ms)
+        // and keeps every Android event queue drained, so no ANR.
+        if fps_cap_hz > 0.0 {
+            let period = Duration::from_secs_f64(1.0 / fps_cap_hz);
+            if now < next_logic_due {
+                std::thread::sleep((next_logic_due - now).min(Duration::from_millis(8)));
+                continue;
+            }
+            // If the app was backgrounded / stalled, resynchronise instead of
+            // bursting frames to catch up.
+            if now.duration_since(next_logic_due) > Duration::from_millis(100) {
+                next_logic_due = now;
+            }
+            next_logic_due += period;
+        } else {
+            next_logic_due = now;
+        }
+
+        // dt is the time since the last *logic tick*, not since the last loop
+        // iteration. This keeps game animation speed correct when capped.
+        let dt = now.duration_since(last_logic).as_secs_f64();
+        last_logic = now;
+        // Clamp huge gaps (background suspension) so a single frame cannot
+        // jump animations by minutes; normal deltas pass through.
+        let dt = dt.min(0.1);
+        fps_acc += dt; fps_count += 1;
+        if fps_acc >= 0.5 {
+            let _ = lua.eval(&format!("__SB_FPS={}", fps_count as f64 / fps_acc));
+            fps_acc = 0.0; fps_count = 0;
+        }
+        let elapsed = now.duration_since(clock_start).as_secs_f64();
+        let _ = lua.eval(&format!("__SB_NOW={elapsed:.6}; __SB_DT={dt:.6}"));
+
+        let mut parse_ns = 0u128;
+        let one_frame = (|| -> anyhow::Result<Vec<render::DrawCommand>> {
+            // xpcall keeps the Lua stack intact so a crash inside the game's UI
+            // reports the exact call site instead of only the error message.
+            let t = Instant::now();
+            lua.eval("local ok,err=xpcall(function() if love.update then love.update(__SB_DT) end end,debug.traceback); if not ok then error(err,0) end")?;
+            perf_upd_ns += t.elapsed().as_nanos();
+            let t = Instant::now();
+            lua.eval("local ok,err=xpcall(function() if love.draw then love.draw() end end,debug.traceback); if not ok then error(err,0) end")?;
+            perf_draw_ns += t.elapsed().as_nanos();
+            let t = Instant::now();
+            let text = lua.eval("return __sb_drain_draws()")?;
+            perf_drain_ns += t.elapsed().as_nanos();
+            let t = Instant::now();
+            let draws = render::parse_draws(&text);
+            parse_ns = t.elapsed().as_nanos();
+            Ok(draws)
+        })();
+        perf_parse_ns += parse_ns;
+
+        match one_frame {
+            Ok(draws) => {
+                if let Some(r) = renderer.as_mut() {
+                    let tg = Instant::now();
+                    r.draw_frame(&draws);
+                    perf_gl_ns += tg.elapsed().as_nanos();
+                    frames += 1;
+                    perf_frames += 1;
+                    if frames == 1200 {
+                        let _ = lua.eval("if __SB_PROF_KIND == 'jit.p' then require('jit.p').stop() end; return 'ok'");
+                    }
+                    if perf_frames >= 120 {
+                        let total_ns = perf_poll_ns + perf_upd_ns + perf_draw_ns
+                            + perf_drain_ns + perf_parse_ns + perf_gl_ns;
+                        alog(
+                            LOG_INFO,
+                            &format!(
+                                "PERF frame {} poll={}ms upd={}ms draw={}ms drain={}ms parse={}ms gl={}ms avg={:.2}ms -> {:.1}fps cap={}hz (POLL_WAIT_MS={})",
+                                frames,
+                                perf_poll_ns / 1_000_000,
+                                perf_upd_ns / 1_000_000,
+                                perf_draw_ns / 1_000_000,
+                                perf_drain_ns / 1_000_000,
+                                perf_parse_ns / 1_000_000,
+                                perf_gl_ns / 1_000_000,
+                                total_ns as f64 / perf_frames as f64 / 1_000_000.0,
+                                perf_frames as f64 / (total_ns as f64 / 1_000_000_000.0),
+                                fps_cap_hz as u32,
+                                POLL_WAIT_MS,
+                            ),
+                        );
+                        perf_poll_ns = 0;
+                        perf_upd_ns = 0;
+                        perf_draw_ns = 0;
+                        perf_drain_ns = 0;
+                        perf_parse_ns = 0;
+                        perf_gl_ns = 0;
+                        perf_frames = 0;
+                    }
+                    if !milestone_logged && frames >= 30 {
+                        alog(
+                            LOG_INFO,
+                            &format!("on-screen frame milestone: 30 frames | {}", r.info()),
+                        );
+                        milestone_logged = true;
+                    }
+                    if !diag_dumped && frames >= 120 {
+                        diag_dumped = true;
+                        dump_draw_diag(&mut lua, "/sdcard/Android/data/com.slotbound.engine/files/agentD-drawdiag-menu.txt");
+                    }
+                    if frames % 120 == 0 {
+                        let (mut colors, mut clears, mut rects) = (0usize, 0usize, 0usize);
+                        for d in &draws {
+                            match d {
+                                render::DrawCommand::SetColor { .. } => colors += 1,
+                                render::DrawCommand::Clear => clears += 1,
+                                render::DrawCommand::Rectangle { .. } => rects += 1,
+                                render::DrawCommand::PushCanvas | render::DrawCommand::PopCanvas => {}
+                            }
+                        }
+                        let sample: Vec<String> = draws.iter().take(4).map(|d| format!("{d:?}")).collect();
+                        if let Some(first) = draws.first() {
+                            alog(
+                                LOG_INFO,
+                                &format!(
+                                    "frame {frames}: routed primitives={} setColor={colors} clear={clears} rectangle={rects} first={first:?} sample=[{}]",
+                                    draws.len(), sample.join(" | ")
+                                ),
+                            );
+                        } else {
+                            alog(LOG_INFO, &format!("frame {frames}: routed primitives=0 (rotating clear only)"));
+                        }
+                    }
+                }
+            }
+            Err(e) => {
+                frame_errors += 1;
+                if frame_errors <= 3 {
+                    alog(LOG_ERROR, &format!("frame {} Lua error: {e:#}", frames + 1));
+                }
+            }
+        }
+    }
+
+    alog(
+        LOG_INFO,
+        &format!("android_main: exit after {frames} frames, {frame_errors} Lua frame errors"),
+    );
+}

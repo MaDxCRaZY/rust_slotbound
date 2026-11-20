@@ -1,0 +1,47 @@
+local OUT = 'D:/NativePort2/slotbound-engine/evidence/'
+local function frames(n)
+  for _ = 1, n do
+    if love.update then love.update(1/60) end
+    if love.draw then love.draw() end
+  end
+end
+local function tap(x, y)
+  if love.mousepressed then love.mousepressed(x, y, 1, false, 1) end
+  if love.mousereleased then love.mousereleased(x, y, 1, false, 1) end
+end
+local mm = package.loaded['src.ui.mainmenu']
+local function state(tag)
+  local s = mm and mm.stageSelect or {}
+  local rects = {}
+  for i, r in ipairs(s.stageRects or {}) do
+    rects[#rects+1] = string.format('#%d=(%.1f,%.1f %.1fx%.1f key=%s)', i, r.x, r.y, r.w, r.h, tostring(r.stageKey))
+  end
+  local unlocks = {}
+  for k, v in pairs(s.unlockedStages or {}) do unlocks[#unlocks+1] = tostring(k) .. '=' .. tostring(v) end
+  return string.format('%s: active=%s diff=%s machine=%s sel=%s pressed=%s cooldown=%s pageSlide=%s hover=%s unlock=[%s] exit=%s rects=[%s]',
+    tag, tostring(s.active), tostring(s.diffActive), tostring(s.machineActive),
+    tostring(s.selectedStage), tostring(s.pressedIndex), tostring(mm and mm.inputCooldown),
+    tostring(s.pageSlideT), tostring(s.hoveredIndex),
+    table.concat(unlocks, ','), tostring(mm and mm.exitConfirm and mm.exitConfirm.active),
+    table.concat(rects, ','))
+end
+frames(240)
+local out = { state('boot') }
+local br = {}
+for i, b in ipairs(mm and mm.buttons or {}) do
+  local r = b.rect
+  if r then br[#br+1] = string.format('%s=(%.1f,%.1f %.1fx%.1f)', tostring(b.id or b.key or i), r.x, r.y, r.w, r.h) end
+end
+out[#out+1] = 'BUTTONS ' .. table.concat(br, ',')
+tap(1440, 820); frames(60); out[#out+1] = state('play')
+tap(1440, 940); frames(60); out[#out+1] = state('campaign')
+out[#out+1] = string.format('flags phase=%s tutActive=%s tutPending=%s',
+  tostring(_G.phase), tostring(Tutorial and Tutorial.isActive and Tutorial.isActive()),
+  tostring(Tutorial and Tutorial.isPending and Tutorial.isPending()))
+tap(988, 788); frames(2); out[#out+1] = state('stage-press')
+out[#out+1] = 'direct-mm=' .. tostring(mm.mousepressed(219.5, 177, 1))
+frames(8); out[#out+1] = state('stage-after')
+if love.mousereleased then love.mousereleased(988, 788, 1, false, 1) end
+frames(20); out[#out+1] = state('stage-released')
+__sb_draw_diag_dump(OUT .. 'agentD-state-final.txt')
+return table.concat(out, '\n')

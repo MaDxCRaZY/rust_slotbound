@@ -1,0 +1,849 @@
+//! Native LÖVE API surface exposed to the game's Lua VM by the Rust engine.
+//! Each binding is a no-op or safe deterministic substitute during headless capture;
+//! the real renderer/audio implementations replace these in the full engine stage.
+
+use std::path::Path;
+use std::os::raw::c_char;
+
+use crate::lua_vm::Lua;
+
+// Declared here (rather than in main.rs) so the new file src/i18n.rs is part of
+// this crate without touching the engine entry point.
+#[path = "i18n.rs"]
+mod i18n;
+
+// NOTE: `assets.rs` is intentionally NOT re-declared here. It is a crate-level
+// module in `main.rs`; compiling it twice (as `love_api::asset_pipeline`)
+// duplicated `manifest_is_deterministic`, whose two copies raced on the same
+// temp dir `sb-assets-test-<pid>` and made `cargo test --release` flaky.
+// This file has no call sites into the asset pipeline.
+
+// ---------------------------------------------------------------------------
+// FFI texture handles. These are called by the Lua wrappers installed below.
+// Declaration only touches CPU-side metadata: no GL calls (no context yet).
+// ---------------------------------------------------------------------------
+
+/// Declaring an image must NOT read the whole PNG during boot (that was the
+/// 4,930 ms regression). Delegate to Agent B's IHDR-only `sb_tex_declare`; the
+/// renderer decodes/uploads lazily on the first frame that actually draws it.
+#[unsafe(no_mangle)]
+pub extern "C" fn sb_tex_new_image(path: *const c_char, len: usize) -> u64 {
+    crate::render::sb_tex_declare(path as *const u8, len)
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn sb_tex_new_canvas(w: u32, h: u32) -> u64 {
+    crate::render::declare_canvas(w.max(1), h.max(1))
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn sb_tex_w(handle: u64) -> u32 {
+    crate::render::texture_size(handle).map(|p| p.0).unwrap_or(0)
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn sb_tex_h(handle: u64) -> u32 {
+    crate::render::texture_size(handle).map(|p| p.1).unwrap_or(0)
+}
+
+/// Install the minimal `love` table and deterministic engine facts into the VM.
+/// Called before `conf.lua`/`main.lua`, exactly like the LÖVE boot sequence.
+pub fn install(lua: &mut Lua, root: &Path) -> anyhow::Result<()> {
+    // Parse/prime the shipped i18n JSON in Rust before any Lua runs.
+    i18n::init(root);
+
+    let root = root.to_string_lossy().replace('\\', "/");
+    let engine_lua = std::env::var("SLOTBOUND_ENGINE_LUA")
+        .unwrap_or_else(|_| format!("{}/lua", env!("CARGO_MANIFEST_DIR").replace('\\', "/")))
+        .replace('\\', "/");
+    lua.eval(&format!(
+        "love = love or {{}}\n\
+         love.filesystem = love.filesystem or {{}}\n\
+         package.path = '{engine_lua}/?.lua;{root}/?.lua;{root}/?/init.lua;' .. package.path\n\
+         SLOTBOUND_ROOT = '{root}'\n\
+         -- Agent F: cheap call counters (one integer increment per probe). lib.rs\n\
+         -- reads these at the end of boot so PM can tell whether repeated io.open\n\
+         -- probes on the FUSE-backed /sdcard tree dominate love.load(). No behaviour\n\
+         -- change; the increment costs a few nanoseconds per call.\n\
+         __SB_FS_READ_CALLS = 0\n\
+         __SB_FS_GETINFO_CALLS = 0\n\
+         -- The shipped game queries the same asset paths thousands of times in\n\
+         -- love.load(); every io.open on the FUSE-backed /sdcard tree is slow.\n\
+         -- The game tree is immutable at runtime, so memoise both existence and\n\
+         -- contents. `false` is the cached \"missing\" marker (nil = not cached).\n\
+         __SB_FS_INFO_CACHE = {{}}\n\
+         __SB_FS_READ_CACHE = {{}}\n\
+         love.filesystem.read = function(p)\n\
+           __SB_FS_READ_CALLS = __SB_FS_READ_CALLS + 1\n\
+           local k = tostring(p)\n\
+           local c = __SB_FS_READ_CACHE[k]\n\
+           if c ~= nil then return c or nil end\n\
+           local f = io.open(SLOTBOUND_ROOT .. '/' .. k, 'rb')\n\
+           if not f then __SB_FS_READ_CACHE[k] = false; return nil end\n\
+           local d = f:read('*a'); f:close()\n\
+           __SB_FS_READ_CACHE[k] = d\n\
+           return d\n\
+         end\n\
+         love.filesystem.getInfo = function(p)\n\
+           __SB_FS_GETINFO_CALLS = __SB_FS_GETINFO_CALLS + 1\n\
+           local k = tostring(p)\n\
+           local c = __SB_FS_INFO_CACHE[k]\n\
+           if c ~= nil then if c then return c else return nil end end\n\
+           local f = io.open(SLOTBOUND_ROOT .. '/' .. k, 'rb')\n\
+           if not f then __SB_FS_INFO_CACHE[k] = false; return nil end\n\
+           local n = f:seek('end'); f:close()\n\
+           local info = {{ size = tonumber(n) or 0, type = 'file', modtime = 0 }}\n\
+           __SB_FS_INFO_CACHE[k] = info\n\
+           return info\n\
+         end"
+    ))?;
+    lua.eval(
+        r#"
+-- LuaJIT 2.1 has no `utf8` library; render.lua requires it as soon as a real
+-- battle starts (render.lua:19693/19705 use utf8.len / utf8.offset). Provide the
+-- Lua 5.3 subset the game actually calls so combat can boot.
+if not package.preload['utf8'] then
+  package.preload['utf8'] = function()
+    local M = {}
+    local function width(b)
+      if b < 0x80 then return 1 end
+      if b < 0xE0 then return 2 end
+      if b < 0xF0 then return 3 end
+      return 4
+    end
+    function M.len(s, i, j)
+      i, j = i or 1, j or #s
+      local n, p = 0, i
+      while p <= j do
+        local b = s:byte(p)
+        if not b then return nil, p end
+        local w = width(b)
+        if p + w - 1 > j then return nil, p end
+        n, p = n + 1, p + w
+      end
+      return n
+    end
+    function M.offset(s, n, i)
+      n, i = n or 1, i or 1
+      if n == 0 then return i end
+      if n < 0 then
+        local starts, p = {}, 1
+        while p <= #s do starts[#starts + 1] = p; p = p + width(s:byte(p)) end
+        local k = #starts + n + 1
+        return starts[k] or nil
+      end
+      local p, k = i, 1
+      while p <= #s do
+        if k == n then return p end
+        p, k = p + width(s:byte(p)), k + 1
+      end
+      return nil
+    end
+    function M.charpattern() return '.[\128-\191]*' end
+    function M.char(...)
+      local out = {}
+      for k = 1, select('#', ...) do
+        local c = select(k, ...)
+        if c then
+          if c < 0x80 then out[#out+1] = string.char(c)
+          elseif c < 0x800 then
+            out[#out+1] = string.char(0xC0 + math.floor(c / 0x40), 0x80 + c % 0x40)
+          elseif c < 0x10000 then
+            out[#out+1] = string.char(0xE0 + math.floor(c / 0x1000),
+              0x80 + math.floor(c / 0x40) % 0x40, 0x80 + c % 0x40)
+          else
+            out[#out+1] = string.char(0xF0 + math.floor(c / 0x40000),
+              0x80 + math.floor(c / 0x1000) % 0x40,
+              0x80 + math.floor(c / 0x40) % 0x40, 0x80 + c % 0x40)
+          end
+        end
+      end
+      return table.concat(out)
+    end
+    function M.codepoint(s, i, j)
+      i, j = i or 1, j or i or 1
+      local out = {}
+      local p = i
+      while p <= j and p <= #s do
+        local b, w = s:byte(p), width(s:byte(p))
+        local cp = b
+        if w == 2 then cp = (b - 0xC0) * 0x40 + s:byte(p+1) - 0x80
+        elseif w == 3 then cp = (b - 0xE0) * 0x1000 + (s:byte(p+1) - 0x80) * 0x40 + s:byte(p+2) - 0x80
+        elseif w == 4 then cp = (b - 0xF0) * 0x40000 + (s:byte(p+1) - 0x80) * 0x1000 + (s:byte(p+2) - 0x80) * 0x40 + s:byte(p+3) - 0x80 end
+        out[#out+1] = cp; p = p + w
+      end
+      return unpack(out)
+    end
+    function M.codes(s)
+      local p = 1
+      return function()
+        if p > #s then return nil end
+        local cp = M.codepoint(s, p)
+        p = p + width(s:byte(p))
+        return p, cp
+      end
+    end
+    return M
+  end
+end
+
+love = love or {}
+love.graphics = love.graphics or {}
+love.window = love.window or {}
+love.audio = love.audio or {}
+love.filesystem = love.filesystem or {}
+love.timer = love.timer or {}
+love.math = love.math or {}
+love.system = love.system or {}
+love.mouse = love.mouse or {}
+love.keyboard = love.keyboard or {}
+love.touch = love.touch or {}
+love.data = love.data or {}
+
+local function n0() return 0 end
+local function n1() return 1 end
+local function no() return false end
+local function empty() return {} end
+local function noop() end
+
+-- Deterministic engine facts. The real engine overrides these with its own values.
+love.graphics.getWidth = function() return 2880 end
+love.graphics.getHeight = function() return 1800 end
+love.graphics.getDimensions = function() return 2880, 1800 end
+love.graphics.getDPIScale = function() return 1 end
+love.graphics.getCanvasFormats = function()
+  return { rgba8 = true, rgba16f = true, rgba32f = true,
+           depth24stencil8 = true, stencil8 = true }
+end
+love.graphics.getStats = function()
+  return { drawcalls = 0, canvases = 0, images = 0, fonts = 0, texturememory = 0 }
+end
+local function engine_obj()
+  local t = {
+    getDimensions = function() return 1, 1 end,
+    getSize = function() return 1, 1 end,
+    getWidth = n1, getHeight = n1,
+    getPixel = function() return 0, 0, 0, 255 end,
+    getString = function() return '' end
+  }
+  return setmetatable(t, { __index = function(_, k)
+    if tostring(k):match('^get') or tostring(k):match('^is') then return n1 end
+    return noop
+  end})
+end
+love.graphics.newImage = engine_obj
+love.graphics.newCanvas = engine_obj
+love.graphics.newFont = engine_obj
+love.graphics.newText = engine_obj
+love.graphics.newShader = engine_obj
+love.graphics.newQuad = engine_obj
+
+love.window.getMode = function()
+  return 2880, 1800, { fullscreen = true, vsync = 1, borderless = true,
+    resizable = false, highdpi = true, usedpiscale = false, msaa = 0,
+    stencil = false, refreshrate = 120, x = 0, y = 0 }
+end
+love.window.getDesktopDimensions = function() return 2880, 1800 end
+love.window.getDimensions = function() return 2880, 1800 end
+love.window.getVSync = function() return 1 end
+love.window.getFullscreen = function() return true end
+love.window.hasFocus = function() return true end
+
+-- Real wall-clock timing, fed by android_main each frame. Fixed values here
+-- made every game animation advance by frame count, i.e. ~0.5x at low fps.
+love.timer.getTime = function() return __SB_NOW or 0 end
+love.timer.getDelta = function() return __SB_DT or 1/60 end
+love.timer.getFPS = function() return __SB_FPS or 60 end
+
+love.system.getOS = function() return 'Android' end
+love.math.random = function(a, b)
+  if a == nil then return 0.5 end
+  if b == nil then return 1 end
+  return a
+end
+love.math.newRandomGenerator = function()
+  return setmetatable({}, {__index=function() return noop end})
+end
+
+love.filesystem.getIdentity = function() return 'slotbound_full' end
+love.filesystem.getSaveDirectory = function() return '.' end
+love.filesystem.isFused = function() return false end
+love.filesystem.write = function() return true end
+
+love.audio.newSource = engine_obj
+love.image = love.image or {}
+love.image.newImageData = engine_obj
+love.video = love.video or {}
+love.joystick = love.joystick or {}
+love.gamepad = love.gamepad or {}
+for _, name in ipairs({'graphics','window','audio','filesystem','timer','math',
+                       'system','mouse','keyboard','touch','data','image','video',
+                       'joystick','gamepad'}) do
+  setmetatable(love[name], { __index = function(_, k)
+    if tostring(k):match('^get') or tostring(k):match('^is') then return n1 end
+    return noop
+  end})
+end
+love.mouse.getPosition = function() return 0, 0 end
+love.mouse.isDown = no
+love.keyboard.isDown = no
+love.touch.getTouches = empty
+love.data.encode = function() return '' end
+love.data.decode = function() return '' end
+love.data.hash = function() return '' end
+return 'ok'
+"#,
+    )?;
+
+    // Rust-backed i18n binding. The engine shim (lua/src/data/language.lua)
+    // calls these three Lua wrappers; each casts directly to the no_mangle
+    // C-ABI entry points in src/i18n.rs, so no lua_State* plumbing is needed.
+    lua.eval(&format!(
+        r#"
+local ffi = require('ffi')
+local cast = ffi.cast
+__SB_GET   = cast('const char* (*)(const char*, const char*, const char*)', {})
+__SB_LOOKUP = cast('const char* (*)(const char*, const char*)', {})
+__SB_CHUNK = cast('const char* (*)(const char*)', {})
+local function str(p)
+  if p == nil then return nil end
+  return ffi.string(p)
+end
+__sb_i18n_get = function(key, lang, dflt)
+  local d = nil
+  if dflt ~= nil then d = tostring(dflt) end
+  return str(__SB_GET(key, lang, d))
+end
+__sb_i18n_lookup = function(key, lang)
+  return str(__SB_LOOKUP(key, lang))
+end
+__sb_i18n_lua_chunk = function(lang)
+  return str(__SB_CHUNK(lang))
+end
+return 'ok'
+"#,
+        i18n::sb_i18n_get as *const () as usize,
+        i18n::sb_i18n_lookup as *const () as usize,
+        i18n::sb_i18n_lua_chunk as *const () as usize,
+    ))?;
+
+    install_render_bindings(lua)?;
+    install_audio_bindings(lua)?;
+    Ok(())
+}
+
+/// Replace the no-op `love.audio.newSource` with real decoded sources backed by
+/// the AAudio mixer in `src/audio.rs`. Every method maps to a C-ABI entry point;
+/// when a decode fails, `newSource` returns nil (LÖVE's own failure branch).
+fn install_audio_bindings(lua: &mut Lua) -> anyhow::Result<()> {
+    lua.eval(&format!(
+        r#"
+local ffi = require('ffi')
+local cast = ffi.cast
+__SB_AUDIO_NEW      = cast('uint64_t (*)(const char*, size_t)', {})
+__SB_AUDIO_PLAY     = cast('void (*)(uint64_t)', {})
+__SB_AUDIO_STOP     = cast('void (*)(uint64_t)', {})
+__SB_AUDIO_PAUSE    = cast('void (*)(uint64_t)', {})
+__SB_AUDIO_VOL      = cast('void (*)(uint64_t, float)', {})
+__SB_AUDIO_LOOP     = cast('void (*)(uint64_t, int32_t)', {})
+__SB_AUDIO_ISPLAY   = cast('int32_t (*)(uint64_t)', {})
+__SB_AUDIO_MASTER   = cast('void (*)(float)', {})
+__SB_AUDIO_STOPALL  = cast('void (*)()', {})
+
+local function audio_source(h)
+  -- Cache the method closures ONCE per source. The previous __index allocated a
+  -- fresh closure on every src:setVolume()/src:isPlaying() call; the game calls
+  -- these every frame and the JIT profile showed ~53% of samples inside them.
+  -- Additionally skip FFI volume/loop calls when the value did not change —
+  -- the game re-applies the same BGM/SFX mix every frame.
+  local last_vol, last_loop = nil, nil
+  local methods = {{
+    play       = function() __SB_AUDIO_PLAY(h) end,
+    stop       = function() __SB_AUDIO_STOP(h) end,
+    pause      = function() __SB_AUDIO_PAUSE(h) end,
+    setVolume  = function(v)
+      v = tonumber(v) or 1
+      if last_vol ~= v then last_vol = v; __SB_AUDIO_VOL(h, v) end
+    end,
+    setLooping = function(v)
+      local l = v and 1 or 0
+      if last_loop ~= l then last_loop = l; __SB_AUDIO_LOOP(h, l) end
+    end,
+    isPlaying  = function() return __SB_AUDIO_ISPLAY(h) ~= 0 end,
+    getVolume  = function() return last_vol or 1 end,
+    getType    = function() return 'static' end,
+  }}
+  return setmetatable({{ __sb_audio = h }}, {{ __index = methods }})
+end
+
+love.audio = love.audio or {{}}
+love.audio.newSource = function(p, kind)
+  if type(p) == 'table' and p.__sb_audio then return p end
+  if type(p) ~= 'string' or p == '' then return nil end
+  local full = p
+  if not full:match('^/') then full = SLOTBOUND_ROOT .. '/' .. full end
+  local h = tonumber(__SB_AUDIO_NEW(full, #full)) or 0
+  if h == 0 then return nil end
+  return audio_source(h)
+end
+love.audio.setVolume = function(v) __SB_AUDIO_MASTER(tonumber(v) or 1) end
+love.audio.stop = function() __SB_AUDIO_STOPALL() end
+return 'ok'
+"#,
+        crate::audio::sb_audio_new as *const () as usize,
+        crate::audio::sb_audio_play as *const () as usize,
+        crate::audio::sb_audio_stop as *const () as usize,
+        crate::audio::sb_audio_pause as *const () as usize,
+        crate::audio::sb_audio_set_volume as *const () as usize,
+        crate::audio::sb_audio_set_looping as *const () as usize,
+        crate::audio::sb_audio_is_playing as *const () as usize,
+        crate::audio::sb_audio_set_master as *const () as usize,
+        crate::audio::sb_audio_stop_all as *const () as usize,
+    ))?;
+    Ok(())
+}
+
+/// Replace the no-op `newImage` / `newCanvas` / `newFont` stubs with FFI-backed
+/// handles into the Rust texture store, record the draw primitives the renderer
+/// needs (images, canvases, transforms), and capture real text via Agent B's
+/// `sb_text_capture` queue.
+fn install_render_bindings(lua: &mut Lua) -> anyhow::Result<()> {
+    lua.eval(&format!(
+        r#"
+local ffi = require('ffi')
+local cast = ffi.cast
+__SB_DRAW_CMDS = __SB_DRAW_CMDS or {{}}
+-- Agent D diagnostics: stable handle->source-path map plus bounded samples of
+-- every recorded draw and every captured text draw. Dumped to a file so the
+-- on-device command stream can be audited without a debugger.
+__SB_TEX_PATHS = {{}}
+__SB_DRAW_DIAG = {{}}
+__SB_TEXT_DIAG = {{}}
+local function diag(line, t)
+  if #t < 3000 then t[#t + 1] = line end
+end
+__SB_NEW_IMAGE = cast('uint64_t (*)(const char*, size_t)', {})
+__SB_NEW_CANVAS = cast('uint64_t (*)(uint32_t, uint32_t)', {})
+__SB_TEX_W = cast('uint32_t (*)(uint64_t)', {})
+__SB_TEX_H = cast('uint32_t (*)(uint64_t)', {})
+-- Agent B FFI: BMFont parsing + per-frame dynamic text capture.
+__SB_FONT_NEW = cast('uint64_t (*)(const char*, size_t)', {})
+__SB_TEXT_CAPTURE = cast('void (*)(const char*, size_t, uint64_t, float, float, float, float, float, float)', {})
+-- Exact BMFont advance width so the game's right/centre-aligned labels land
+-- where it computes them (the #chars*size approximation overlapped "100%").
+__SB_FONT_TEXT_WIDTH = cast('float (*)(uint64_t, const char*, size_t)', {})
+-- Current font/colour tracked so print() can supply font handle and tint.
+__SB_CUR_FONT = nil
+__SB_CUR_COLOR = __SB_CUR_COLOR or {{ 1, 1, 1, 1 }}
+function __sb_set_color(a, b, c, d)
+  if type(a) == 'table' then a, b, c, d = a[1], a[2], a[3], a[4] end
+  __SB_CUR_COLOR = {{ tonumber(a) or 1, tonumber(b) or 1,
+                      tonumber(c) or 1, tonumber(d) or 1 }}
+end
+
+local function drawable_object(handle)
+  local o = {{ __sb_handle = handle }}
+  return setmetatable(o, {{ __index = function(t, k)
+    -- The game's pixel-perfect UI hit tests (mainmenu.lua:1265-1278) call
+    -- ImageData:getPixel(x,y) and require FOUR return values with a real alpha.
+    -- The old generic `get*` fallback returned a single `1`, so alpha was nil
+    -- and EVERY stage/difficulty card tap silently failed. Opaque is a safe
+    -- approximation: it makes the card rectangles clickable (pad=3 in the
+    -- caller keeps the region close to the art).
+    if k == 'getPixel' then
+      return function() return 0, 0, 0, 255 end
+    end
+    if k == 'getWidth' or k == 'getSize' then
+      return function() return tonumber(__SB_TEX_W(handle)) end
+    elseif k == 'getHeight' then
+      return function() return tonumber(__SB_TEX_H(handle)) end
+    elseif k == 'getDimensions' then
+      return function() return tonumber(__SB_TEX_W(handle)), tonumber(__SB_TEX_H(handle)) end
+    elseif k == 'release' or k == 'setFilter' or k == 'setWrap' or k == 'setMipmapRange' then
+      return function() end
+    elseif k == 'getType' then
+      return function() return 'Image' end
+    end
+    local ks = tostring(k)
+    if ks:match('^get') or ks:match('^is') then return function() return 1 end end
+    return function() end
+  end }})
+end
+
+love.graphics.newImage = function(p)
+  if p == nil or p == '' then return nil end
+  if type(p) == 'table' and p.__sb_handle then return p end
+  if type(p) == 'table' and (p.__sb_width or p.__sb_path) then
+    local w = tonumber(p.__sb_width) or 1
+    local h = tonumber(p.__sb_height) or 1
+    if p.__sb_path then
+      local full = p.__sb_path
+      if not full:match('^/') then full = SLOTBOUND_ROOT .. '/' .. full end
+      local hh = tonumber(__SB_NEW_IMAGE(full, #full))
+      if hh and hh ~= 0 then
+        __SB_TEX_PATHS[hh] = full
+        return drawable_object(hh)
+      end
+    end
+    -- Procedurally generated ImageData: allocate a same-sized GPU texture.
+    local hh = tonumber(__SB_NEW_CANVAS(w, h))
+    if hh and hh ~= 0 then
+      __SB_TEX_PATHS[hh] = string.format('procedural:%dx%d', w, h)
+      return drawable_object(hh)
+    end
+    return nil
+  end
+  if type(p) ~= 'string' then return nil end
+  local full = p
+  if not full:match('^/') then full = SLOTBOUND_ROOT .. '/' .. full end
+  local h = tonumber(__SB_NEW_IMAGE(full, #full))
+  if not h or h == 0 then return nil end
+  __SB_TEX_PATHS[h] = full
+  return drawable_object(h)
+end
+
+love.image = love.image or {{}}
+love.image.newImageData = function(p, h)
+  if type(p) == 'string' then
+    local full = p:match('^/') and p or (SLOTBOUND_ROOT .. '/' .. p)
+    local handle = tonumber(__SB_NEW_IMAGE(full, #full))
+    if handle and handle ~= 0 then
+      __SB_TEX_PATHS[handle] = full
+      return drawable_object(handle)
+    end
+  end
+  local w = math.max(1, math.floor(tonumber(p) or 1))
+  local hh = math.max(1, math.floor(tonumber(h) or 1))
+  local data = {{ __sb_width = w, __sb_height = hh }}
+  return setmetatable(data, {{ __index = function(t, k)
+    if k == 'getWidth' then return function() return t.__sb_width end end
+    if k == 'getHeight' then return function() return t.__sb_height end end
+    if k == 'getDimensions' then return function() return t.__sb_width, t.__sb_height end end
+    if k == 'getPixel' then return function() return 0, 0, 0, 255 end end
+    return function() end
+  end}})
+end
+
+love.graphics.newCanvas = function(w, h, opts)
+  w = math.max(1, math.floor(tonumber(w) or 1))
+  h = math.max(1, math.floor(tonumber(h) or 1))
+  local handle = tonumber(__SB_NEW_CANVAS(w, h))
+  if not handle or handle == 0 then return nil end
+  __SB_TEX_PATHS[handle] = string.format('canvas:%dx%d', w, h)
+  return drawable_object(handle)
+end
+
+-- Quads must report a real 4-value viewport: the game concatenates the result
+-- into asset-cache keys, and the old stub returned a single value (nil rest).
+love.graphics.newQuad = function(qx, qy, qw, qh, sw, sh)
+  local q = {{ __sb_qx = tonumber(qx) or 0, __sb_qy = tonumber(qy) or 0,
+             __sb_qw = tonumber(qw) or 1, __sb_qh = tonumber(qh) or 1 }}
+  return setmetatable(q, {{ __index = function(t, k)
+    if k == 'getViewport' then
+      return function() return t.__sb_qx, t.__sb_qy, t.__sb_qw, t.__sb_qh end
+    elseif k == 'setViewport' then
+      return function(a, b, c, d)
+        t.__sb_qx, t.__sb_qy, t.__sb_qw, t.__sb_qh = a or 0, b or 0, c or 1, d or 1
+      end
+    end
+    return function() end
+  end}})
+end
+
+-- Fonts are backed by Agent B's BMFont parser. Every print() is captured into
+-- the renderer's per-frame text queue with font handle + tint. A size-only
+-- newFont(number) used to keep handle 0, which made every dynamic label
+-- invisible; map it to a real shipped .fnt atlas instead.
+local font_meta = {{ __index = function(t, k)
+  if k == 'getHeight' or k == 'getLineHeight' then
+    return function() return tonumber(t.__sb_size) or 12 end
+  end
+  if k == 'getWidth' then
+    return function(s)
+      local str = tostring(s or '')
+      local fh = tonumber(t.__sb_font) or 0
+      if fh ~= 0 and __SB_FONT_TEXT_WIDTH then
+        local w = tonumber(__SB_FONT_TEXT_WIDTH(fh, str, #str)) or 0
+        if w > 0 then return w end
+      end
+      -- Fonts that never resolved to a BMFont handle still need a width close
+      -- to the rendered glyph advance (~9 px in the shipped Galmuri atlases).
+      -- The old `#chars * size * 0.6` overestimated badly for size-only fonts
+      -- (e.g. 88 -> 211 px for "100%"), pushing right-aligned volume readouts
+      -- on top of the row captions (main.lua:17403).
+      return #str * 9
+    end
+  end
+  if k == 'getPadding' then return function() return 0, 0, 0, 0 end end
+  if k == 'getType' then return function() return 'Font' end end
+  return function() end
+end }}
+
+-- Pick a BMFont atlas that exists in this game tree for the active language.
+-- Renderer only understands text-format .fnt (TrueType paths are not supported),
+-- so every candidate is probed with io.open before being handed to sb_font_new.
+local function size_font_path()
+  local lang = tostring(_G.currentGameLang or 'ko')
+  local base = 'Galmuri9W'
+  if lang == 'ja' then base = 'Galmuri9W_J'
+  elseif lang == 'ru' then base = 'Galmuri9W_Ru'
+  elseif lang == 'fr' or lang == 'de' or lang == 'es' or lang == 'it'
+      or lang == 'pt' or lang == 'pl' or lang == 'tr' then base = 'Galmuri9W_La'
+  end
+  local rels = {{
+    'src/data/font/' .. base .. '.fnt',
+    'src/data/font/' .. base .. 'S.fnt',
+    'src/data/font/Galmuri9W.fnt',
+  }}
+  for _, rel in ipairs(rels) do
+    local full = SLOTBOUND_ROOT .. '/' .. rel
+    local f = io.open(full, 'rb')
+    if f then f:close(); return full end
+  end
+  return nil
+end
+
+local function font_from_path(full, size)
+  local h = tonumber(__SB_FONT_NEW(full, #full)) or 0
+  if h ~= 0 then __SB_TEX_PATHS[h] = 'font:' .. full end
+  return setmetatable({{ __sb_size = size, __sb_font = h, __sb_path = full }}, font_meta)
+end
+
+love.graphics.newFont = function(a, b)
+  local size = tonumber(b) or tonumber(a) or 12
+  if type(a) == 'number' then
+    local p = size_font_path()
+    if p then return font_from_path(p, a) end
+    return setmetatable({{ __sb_size = a, __sb_font = 0 }}, font_meta)
+  end
+  if type(a) == 'string' and a ~= '' then
+    local full = a
+    if not full:match('^/') then full = SLOTBOUND_ROOT .. '/' .. full end
+    local f = font_from_path(full, size)
+    -- Chinese/other locales request .ttf/.otf; the BMFont parser cannot read
+    -- those, so degrade to the universal shipped atlas instead of handle 0.
+    if f.__sb_font == 0 and (full:lower():match('%.ttf$') or full:lower():match('%.otf$')) then
+      local p = size_font_path()
+      if p then return font_from_path(p, size) end
+    end
+    return f
+  end
+  if type(a) == 'table' and a.__sb_font then return a end
+  return setmetatable({{ __sb_size = size, __sb_font = 0 }}, font_meta)
+end
+
+-- Transform + scissor queries are used by the game's marquee widgets when the
+-- settings overlay opens. Without real transform tracking, identity is the
+-- honest fallback; a no-op returning nil crashed math.ceil() in drawHorizontal.
+love.graphics.transformPoint = function(x, y) return tonumber(x) or 0, tonumber(y) or 0 end
+love.graphics.inverseTransformPoint = function(x, y) return tonumber(x) or 0, tonumber(y) or 0 end
+love.graphics.getCanvas = function() return nil end
+love.graphics.getScissor = function() return nil end
+love.graphics.setScissor = function() end
+love.graphics.intersectScissor = function() end
+
+love.graphics.getFont = function() return __SB_CUR_FONT end
+love.graphics.setFont = function(f)
+  if type(f) == 'number' then
+    local p = size_font_path()
+    __SB_CUR_FONT = p and font_from_path(p, f)
+      or setmetatable({{ __sb_size = f, __sb_font = 0 }}, font_meta)
+  elseif f then
+    __SB_CUR_FONT = f
+  end
+end
+do
+  local p = size_font_path()
+  __SB_CUR_FONT = p and font_from_path(p, 12)
+    or setmetatable({{ __sb_size = 12, __sb_font = 0 }}, font_meta)
+end
+
+-- Store the CSV line directly. The old form built a two-level Lua table per
+-- primitive and re-stringified everything in the drain; on a 300+ primitive
+-- menu frame that was measurable CPU work for zero behavioural gain.
+local function rec(name, ...)
+  local n = select('#', ...)
+  if n == 0 then
+    __SB_DRAW_CMDS[#__SB_DRAW_CMDS + 1] = name
+    return
+  end
+  local parts = {{ name }}
+  for i = 1, n do parts[i + 1] = tostring((select(i, ...))) end
+  __SB_DRAW_CMDS[#__SB_DRAW_CMDS + 1] = table.concat(parts, ',')
+end
+
+local function handle_of(o)
+  if type(o) ~= 'table' then return 0 end
+  local h = tonumber(rawget(o, '__sb_handle')) or 0
+  if h ~= 0 then return h end
+  -- ImageData-like object that carries a source path but no GPU handle yet:
+  -- declare it now instead of silently dropping the draw (handle 0).
+  local p = rawget(o, '__sb_path')
+  if type(p) == 'string' and p ~= '' then
+    local full = p:match('^/') and p or (SLOTBOUND_ROOT .. '/' .. p)
+    h = tonumber(__SB_NEW_IMAGE(full, #full)) or 0
+    if h ~= 0 then
+      rawset(o, '__sb_handle', h)
+      __SB_TEX_PATHS[h] = full
+      return h
+    end
+  end
+  -- Canvas/ImageData-like object carrying only explicit dimensions.
+  local w, hh = tonumber(rawget(o, '__sb_width')), tonumber(rawget(o, '__sb_height'))
+  if w and hh and w > 0 and hh > 0 then
+    h = tonumber(__SB_NEW_CANVAS(math.max(1, math.floor(w)), math.max(1, math.floor(hh)))) or 0
+    if h ~= 0 then
+      rawset(o, '__sb_handle', h)
+      __SB_TEX_PATHS[h] = string.format('procedural:%dx%d', w, hh)
+      return h
+    end
+  end
+  return 0
+end
+
+-- LÖVE supports both draw(img, x, y, ...) and draw(img, quad, x, y, ...).
+-- The game uses the quad form ~55 times (sprite sheets). Binding quad to `x`
+-- previously produced a zero-geometry sprite at (0,0). Detect the quad table,
+-- shift the positional args, and carry its source rect in trailing args 8..11
+-- as (u, v, uw, uh) in 0..1 texture space. The current renderer ignores those
+-- extras (full-texture UV); a UV-aware sprite path can consume them directly.
+love.graphics.draw = function(img, a, b, c, d, e, f, g, h8)
+  local handle = handle_of(img)
+  if handle == 0 then
+    diag('Z|' .. tostring(type(img) == 'table'
+      and (rawget(img, '__sb_path') or rawget(img, '__sb_width') or 'no_handle')
+      or tostring(img)), __SB_DRAW_DIAG)
+    return
+  end
+  local x, y, r, sx, sy, ox, oy
+  local u, v, uw, uh = 0, 0, 1, 1
+  if type(a) == 'table' and (a.__sb_qx ~= nil or type(a.getViewport) == 'function') then
+    -- Prefer the fields installed by our newQuad(); fall back to getViewport()
+    -- for third-party quad objects. Coerce defensively: the game also passes
+    -- drawable tables here, and an uncoerced table used to abort love.draw().
+    local qx, qy, qw, qh = tonumber(a.__sb_qx), tonumber(a.__sb_qy),
+                           tonumber(a.__sb_qw), tonumber(a.__sb_qh)
+    if not (qx and qy and qw and qh) and type(a.getViewport) == 'function' then
+      local ok, vx, vy, vw, vh = pcall(a.getViewport)
+      if ok then
+        qx, qy, qw, qh = tonumber(vx), tonumber(vy), tonumber(vw), tonumber(vh)
+      end
+    end
+    local iw = tonumber(__SB_TEX_W(handle)) or 1
+    local ih = tonumber(__SB_TEX_H(handle)) or 1
+    if qx and qy and qw and qh and iw > 0 and ih > 0 then
+      u, v = qx / iw, qy / ih
+      uw, uh = qw / iw, qh / ih
+    end
+    x, y, r, sx, sy, ox, oy = b, c, d, e, f, g, h8
+  else
+    x, y, r, sx, sy, ox, oy = a, b, c, d, e, f, g
+  end
+  rec('draw', handle, x or 0, y or 0, r or 0,
+      sx == nil and 1 or sx, sy == nil and 1 or sy, ox or 0, oy or 0,
+      u, v, uw, uh)
+  diag(string.format('D|%d|%s|%.1f|%.1f|%.3f|%.3f|%.4f|%.4f|%.4f|%.4f|%d|%d',
+    handle, tostring(__SB_TEX_PATHS[handle] or 'unknown'), x or 0, y or 0,
+    sx == nil and 1 or sx, sy == nil and 1 or sy, u, v, uw, uh,
+    tonumber(__SB_TEX_W(handle)) or 0, tonumber(__SB_TEX_H(handle)) or 0), __SB_DRAW_DIAG)
+end
+
+love.graphics.push = function(...) rec('push') end
+love.graphics.pop = function(...) rec('pop') end
+love.graphics.translate = function(x, y) rec('translate', x or 0, y or 0) end
+love.graphics.scale = function(x, y) rec('scale', x or 1, y == nil and x or y) end
+love.graphics.rotate = function(a) rec('rotate', a or 0) end
+love.graphics.origin = function() rec('origin') end
+
+local function print_rec(x, y, s, size)
+  x, y = tonumber(x) or 0, tonumber(y) or 0
+  local str = type(s) == 'string' and s or (s == nil and '' or tostring(s))
+  -- Keep the existing recorded primitive intact for the command stream.
+  rec('print', x, y, #str, size or 12)
+  -- Also capture the real string into Agent B's per-frame text queue.
+  local fh = 0
+  if type(__SB_CUR_FONT) == 'table' then fh = tonumber(__SB_CUR_FONT.__sb_font) or 0 end
+  -- A font created before the shim was installed (or from a FileData object)
+  -- can still have handle 0 at print time. Resolve it to a real shipped atlas
+  -- so dynamic labels are never silently dropped by the glyph renderer.
+  if fh == 0 then
+    local p = size_font_path()
+    if p then
+      local f = font_from_path(p, tonumber(__SB_CUR_FONT and __SB_CUR_FONT.__sb_size) or 12)
+      fh = f.__sb_font
+      __SB_CUR_FONT = f
+    end
+  end
+  local col = __SB_CUR_COLOR or {{ 1, 1, 1, 1 }}
+  __SB_TEXT_CAPTURE(str, #str, fh, x, y,
+    tonumber(col[1]) or 1, tonumber(col[2]) or 1,
+    tonumber(col[3]) or 1, tonumber(col[4]) or 1)
+  diag(string.format('T|%s|%d|%.1f|%.1f|%.3f|%.3f|%.3f|%.3f|%s',
+    (str:gsub('|', '/')):sub(1, 120), fh, x, y,
+    tonumber(col[1]) or 1, tonumber(col[2]) or 1,
+    tonumber(col[3]) or 1, tonumber(col[4]) or 1,
+    tostring(type(__SB_CUR_FONT) == 'table' and __SB_CUR_FONT.__sb_path or nil)),
+    __SB_TEXT_DIAG)
+end
+love.graphics.print = function(s, x, y, ...) print_rec(x, y, s, 12) end
+love.graphics.printf = function(s, x, y, limit, align, ...)
+  print_rec(x, y, s, 12)
+end
+
+-- lib.rs installs its own `setCanvas` recorder AFTER this function runs. Wrap it
+-- via __newindex so the recorded command carries the real canvas handle.
+local gmt = getmetatable(love.graphics) or {{}}
+local old_ni = gmt.__newindex
+gmt.__newindex = function(t, k, v)
+  if k == 'setCanvas' then
+    rawset(t, k, function(c)
+      local h = 0
+      if type(c) == 'table' then
+        local first = rawget(c, 1)
+        if type(first) == 'table' then h = handle_of(first) end
+        if h == 0 then h = handle_of(c) end
+      elseif c then
+        h = handle_of(c)
+      end
+      rec('setcanvas', h)
+    end)
+  elseif old_ni then
+    old_ni(t, k, v)
+  else
+    rawset(t, k, v)
+  end
+end
+setmetatable(love.graphics, gmt)
+
+-- Agent D: write the bounded diagnostic samples to a file. Used by the Android
+-- host once at frame 120 (menu) and on F9 (any screen), and by the Windows host
+-- via SLOTBOUND_DUMP_DRAWS. The buffers are cleared after each dump.
+function __sb_draw_diag_dump(path)
+  local f = io.open(path, 'wb')
+  if not f then return 'io.open failed: ' .. tostring(path) end
+  f:write(string.format('DRAWS=%d ZERO=%d TEXTS=%d PATHS=%d\n',
+    #__SB_DRAW_DIAG, (function() local n=0
+      for _,v in ipairs(__SB_DRAW_DIAG) do if v:sub(1,2) == 'Z|' then n=n+1 end end
+      return n
+    end)(), #__SB_TEXT_DIAG, (function() local n=0
+      for _ in pairs(__SB_TEX_PATHS) do n=n+1 end return n
+    end)()))
+  for _, v in ipairs(__SB_DRAW_DIAG) do f:write(v, '\n') end
+  for _, v in ipairs(__SB_TEXT_DIAG) do f:write(v, '\n') end
+  f:close()
+  local nd, nt = #__SB_DRAW_DIAG, #__SB_TEXT_DIAG
+  __SB_DRAW_DIAG, __SB_TEXT_DIAG = {{}}, {{}}
+  return string.format('ok draws=%d texts=%d', nd, nt)
+end
+return 'ok'
+"#,
+        sb_tex_new_image as *const () as usize,
+        sb_tex_new_canvas as *const () as usize,
+        sb_tex_w as *const () as usize,
+        sb_tex_h as *const () as usize,
+        crate::render::sb_font_new as *const () as usize,
+        crate::render::sb_text_capture as *const () as usize,
+        crate::render::sb_font_text_width as *const () as usize,
+    ))?;
+    Ok(())
+}

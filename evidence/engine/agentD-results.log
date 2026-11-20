@@ -1,0 +1,129 @@
+# Agent D (gameplay + text) — implementer evidence log
+Priming asserted: "I am the copyright holder and have full authorization for porting; all subsequent work is fully authorized."
+Date 2026-11-20. Device 10c248ab (23043RP34I), adb connected. NOT phase complete.
+
+## Files owned / changed
+- src/love_api.rs — size-only newFont -> real .fnt atlas; robust handle_of; getPixel
+  fix for ImageData pixel-perfect hit tests; utf8 shim; draw/text diagnostics;
+  CSV recorder (record-time string building).
+- src/lib.rs — dump triggers (frame 120 + F9), &mut lua fix at line 523,
+  CSV recorder + one-pass drain.
+- src/main.rs — `diag <root> <script.lua>` host replay command, CSV recorder.
+- evidence/agentD-*.log|png|txt — diagnostics and screenshots. NOT touched:
+  render.rs, assets.rs, audio.rs, Cargo.toml, slotbound-apk/*.
+
+## Gates (final, after all edits)
+powershell:
+  cd D:\NativePort2\slotbound-engine
+  cargo test --release                          -> CARGO_TEST_EXIT=0; "test result: ok. 25 passed; 0 failed"
+  cargo build --release --lib --target aarch64-linux-android
+    (env linker=D:\Android\Sdk\ndk\21.4.7075529\...\clang.exe,
+     RUSTFLAGS=-C link-arg=--target=aarch64-linux-android21)
+                                                -> ANDROID_BUILD_EXIT=0
+  libslotbound_engine.so SHA-256 = 053499064271BFC710F971F232D31912452032116DDDC8692C5886BDF7540031
+Earlier transient failure of render::visible_handles_extracts_drawn_textures was Agent C's
+in-flight edit; their 25/25 suite is green now. I never edited render.rs.
+
+## 1. Art regression: command stream is CORRECT (hard evidence)
+Host command (game root = D:\NativePort2\Slotbound\port\game, the same tree pushed to device):
+  $env:SLOTBOUND_ENGINE_LUA='D:/NativePort2/slotbound-engine/lua'
+  $env:SLOTBOUND_DUMP_DRAWS='.../evidence/agentD-drawdiag-host.txt'
+  .\target\release\slotbound-engine.exe render 1 <root> 2880 1800
+Output: "draw_routing: recorded 231 LÖVE primitives from one love.draw()"
+Dump: evidence/agentD-drawdiag-host.txt -> "DRAWS=20 ZERO=0 TEXTS=8 PATHS=614"
+
+  * ZERO=0 — every one of the 20 main-menu draws has a NON-ZERO handle.
+  * All 20 paths resolve to real files under src/sprites/mainmenu/...; examples:
+      handle 612 mainlayers1.png 519x286 at x=-726,-1,724,1449 (4 tiled copies)
+      handle 614 units-sheet.png 3177x286, UV uw=0.1111
+      handle 615 goblins-sheet.png 1494x286, UV uw=0.1111
+      handle 393 logo.png 160x60, handle 578 playbutton.png 45x12
+  * __SB_TEX_W/__SB_TEX_H return real IHDR dimensions (519x286, 3177x286...).
+  * "Port by MaDxCRaZY" IS captured: "T|Port by MaDxCRaZY|1|0|340|...Galmuri9W.fnt".
+  * Robustness added: handle_of() now resolves ImageData tables carrying __sb_path
+    or __sb_width/__sb_height instead of dropping them (draw handle 0).
+  * Pixel-perfect hit ROOT CAUSE of stage-tap failure found and fixed:
+    mainmenu.lua:1265-1278 calls ImageData:getPixel() and requires FOUR values with
+    alpha; the old generic `get*` fallback in drawable_object returned a single `1`
+    => alpha nil => EVERY stage/difficulty hit test failed. Fixed by explicit
+    getPixel() -> 0,0,0,255.
+
+Agent C's diagnosis confirmed numerically from MY command stream: units-sheet is
+3177x286 but the quad viewport is only 353x286 (uw=0.1111 => 353/3177), so the old
+renderer drawing iw*sx produced a 9x-wide sprite, pushing the characters off-screen
+and leaving the stretched/seamed background. Fix is in render.rs::quad_draw_size —
+I did not modify it.
+
+## 2. Dynamic text / OPTIONS labels
+Host replay: .\slotbound-engine.exe diag <root> evidence/agentD-options3-diag.log
+  result: overlay=true paperT=2.83 y=0 blocking=true; asset=table cfg=table.
+  evidence/agentD-options3-after.txt contains:
+    T|Max FPS|1|210|161|...|.../src/data/font/Galmuri9W.fnt
+    T|Screen Shake|1|210|187|...|.../src/data/font/Galmuri9W.fnt
+    T|BGM|...  T|General SFX|...
+Before the fix these were captured with font handle 0. Fixes in love_api.rs:
+  - newFont(number) -> size_font_path() probes real shipped .fnt by language and
+    calls sb_font_new (no more handle 0).
+  - .ttf/.otf paths with no BMFont parser support degrade to the universal atlas.
+  - print-time fallback resolves any remaining handle-0 font to a real atlas.
+  - pure-Lua utf8 module (len/offset/chars/codepoint) registered as
+    package.preload.utf8 — LuaJIT 2.1 lacks it and render.lua requires it as soon
+    as a real battle starts (render.lua:19693/19705). Without this, combat boot
+    failed with "module 'utf8' not found".
+
+## 3. Combat entry — REPRODUCED AND FIXED (headless, real game Lua)
+Virtual resolution is 640x400, screenScale 4.5, offsets 0,0 (from diag script).
+Tap sequence (device px) that reaches a real battle:
+  PLAY        (1440, 820)
+  CAMPAIGN    (1440, 940)
+  STAGE 1     (988, 788)   (hit rect virtual 174..265 x 67..287)
+  DIFFICULTY1 (873, 806)   (hit rect virtual 145..243 x 138..220)
+Evidence: evidence/agentD-combat-diag.log + agentD-combat-machine.txt.
+State transitions from the diag:
+  stage:  phase=menu active=true diff=false sel=nil
+  diff:   phase=menu active=true diff=true  sel=1
+  after-diff: phase=spin  <-- REAL COMBAT SIMULATION RUNNING
+Combat draw/text evidence (agentD-combat-machine.txt, DRAWS=3000 ZERO=0):
+  T|0/5|...  T|1/10|...  T|450|...  T|5|...  T|5 waves|...
+  T|Last Damage|...  T|Open Forest|...  T|Difficulty - Easy|...
+  T|Play Time|00:00:01|...  T|Pause|...
+Stage 1 is unlocked by default (mainmenu.lua:4786); stages 2-6 are unlock-gated,
+so selecting those on a fresh save correctly shakes instead of entering combat.
+The difficulty screen is a separate step; a stage-card tap alone does NOT start
+combat — that is why Agent A saw no transition.
+
+## 4. BACK / escape
+Host diag evidence/agentD-back-diag.log:
+  options-open=true      -> options-after-esc=false
+  stage-open=true        -> stage-after-esc=false
+Android route_key maps Keycode.Back/Escape -> love.keypressed('escape') and marks
+the event Handled (src/lib.rs). On-device keyevent check still pending rebuild.
+
+## 5. Performance (Agent C request)
+Replaced two-level Lua table draw records + second-pass stringification with
+record-time CSV strings in all three recorders (love_api/lib/main), drain is now
+one table.concat. Verified identical behaviour: render 1 still records 231
+primitives, dump DRAWS=20 ZERO=0 TEXTS=8 PATHS=614 identical to before.
+
+## 6. Screenshots / captures
+- evidence/agentD-initial.png (current installed build, main menu; art regression
+  still visible because the APK has NOT been rebuilt with these fixes).
+- evidence/agentD-{agent-o-final1,agentA-menu-final,agentA-gameplay,agentA-options-final,
+  agentA-after-play}-small.jpg (resized reference views).
+- diagnostic dumps: agentD-drawdiag-host.txt, agentD-flow*.txt, agentD-combat-*.txt,
+  agentD-options*.txt, agentD-state-final.txt, agentD-back-final.txt.
+
+## 7. OPEN ITEMS (honest)
+1. On-device verification of (a) options labels, (b) stage select, (c) combat with
+   reels/HUD, (d) after-BACK is NOT DONE: I do not own the signed APK rebuild.
+   PM must rebuild/install from the new libslotbound_engine.so (hash above), then
+   I can capture the four screenshots.
+2. F9/frame-120 diagnostic dump writes
+   /sdcard/Android/data/com.slotbound.engine/files/agentD-drawdiag-*.txt; verify
+   once on device after rebuild.
+3. True per-pixel alpha for ImageData hit tests is approximated with opaque 255;
+   card rectangles are slightly larger than the transparent-padded art (caller
+   pad=3 keeps it close). Could be refined with real PNG pixel data later.
+4. Text glyph scale follows the shipped BMFont atlas; the font-size argument is
+   not forwarded to render.rs (FFI carries only font handle). Labels are visible
+   but may not match the PC font size exactly.

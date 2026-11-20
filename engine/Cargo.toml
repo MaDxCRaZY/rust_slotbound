@@ -1,0 +1,33 @@
+﻿[package]
+name = "slotbound-engine"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Rust engine host for SlotBound: LuaJIT VM, parallel asset pipeline, headless mode"
+
+[lib]
+name = "slotbound_engine"
+path = "src/lib.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+rayon = "1"
+thiserror = "2"
+anyhow = "1"
+# Real PNG decoding for the on-screen NativeActivity renderer. Pure Rust, so it
+# cross-compiles to aarch64-linux-android with the NDK toolchain already in use.
+png = "0.17"
+
+# Android NativeActivity host. Target-scoped so the Windows host binary and
+# `cargo test --release` are completely unaffected by the Android glue crate.
+[target.'cfg(target_os = "android")'.dependencies]
+android-activity = { version = "0.6", features = ["native-activity"] }
+# Pure-Rust decode of the game's WAV/MP3/OGG assets for the real Android audio
+# backend. Target-scoped so host `cargo test --release` stays lightweight.
+symphonia = { version = "0.5.4", default-features = false, features = ["wav", "pcm", "mp3", "ogg", "vorbis"] }
+
+[profile.release]
+lto = true
+codegen-units = 1

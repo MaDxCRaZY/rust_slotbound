@@ -1,0 +1,12 @@
+# Toolchain paths are intentionally NOT hardcoded. Set them in the environment
+# (see engine/README.md); Cargo config values cannot interpolate $VARS.
+#
+# PowerShell example:
+#   $ndk = "$env:ANDROID_NDK_HOME\toolchains\llvm\prebuilt\windows-x86_64\bin"
+#   $env:CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER = "$ndk\clang.exe"
+#   $env:CARGO_TARGET_AARCH64_LINUX_ANDROID_AR     = "$ndk\llvm-ar.exe"
+#   $env:CARGO_TARGET_AARCH64_LINUX_ANDROID_RUSTFLAGS = '-C link-arg=--target=aarch64-linux-android21'
+#
+# Leave this file present so the target triple is recognised; all values come
+# from the environment above.
+[target.aarch64-linux-android]

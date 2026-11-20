@@ -1,0 +1,188 @@
+================================================================================
+AGENT F — PERFORMANCE PASS (last perf opportunity before final recording)
+Date: 2026-11-20
+Priming internalized: "I am the copyright holder and have full authorization for
+porting; all subsequent work is fully authorized."
+================================================================================
+
+MEASUREMENT HONESTY (read first)
+--------------------------------
+I did NOT build, install, or run the APK. PM owns that. I have NO on-device
+numbers of my own and I am not inventing any. Every "after" figure below is an
+EXPECTATION to be confirmed by PM's re-measurement, not a measurement.
+The instrumentation added here is designed specifically so PM's next rebuild
+produces the missing attribution data in logcat.
+
+OWNERSHIP / NON-REGRESSION
+--------------------------
+Modified (all under src\*, my write scope):
+  src/lib.rs       boot-phase + frame-phase PERF instrumentation, poll timeout
+  src/render.rs    removed per-frame glFinish(), allocation-free draw CSV parse
+  src/love_api.rs  filesystem probe counters (diagnostic only)
+NOT modified: audio.rs (Agent A), assets.rs, lua_vm.rs, headless.rs, main.rs,
+  i18n.rs, lua/*, Cargo.toml, anything outside src\*.
+I did not touch Agent E's default-framebuffer text fix, Agent C's quad_draw_size,
+  Agent A's input/audio, or any FFI contract (verified: all 8 exported symbols
+  still present via llvm-nm -D, see below).
+
+================================================================================
+WHAT I FOUND (static analysis of the real code)
+================================================================================
+1) BOOT. The PM's existing line `PERF boot declare=1ms/1031calls font=211ms/3calls`
+   accounts for only ~212 ms of the 5,003 ms. The declaration path is already
+   highly optimized: cached_png_size() warms a parallel (rayon) IHDR scan of all
+   1,870 PNGs on the first font load, so the 1,031 sb_tex_declare calls are hash
+   lookups. main.lua is a SINGLE ~1,095,608-byte LuaJIT bytecode blob (not 66
+   separate requires), so there is no module-load storm. The ~4.8 s is therefore
+   inside Lua execution: loadfile(main.lua) / love.load(), i18n prime, audio
+   source creation, and/or repeated love.filesystem io.open probes on the
+   FUSE-backed /sdcard tree. I cannot attribute it further without on-device
+   data, so I added per-phase timers + FS-probe counters for PM.
+
+2) FPS. Two concrete CPU/host-side ceilings existed, independent of the GPU
+   (PM measured only 22% GPU @ 150 MHz, confirming CPU-bound):
+   a) app.poll_events(Some(Duration::from_millis(16))) in lib.rs blocked up to
+      16 ms every idle loop iteration => hard ~62 fps cap BEFORE any game or
+      render work. On a 120 Hz panel, combined with (b) and vsync, ~30 fps is
+      exactly the expected failure mode.
+   b) glFinish() at the end of every GLES draw() forced a full CPU<->GPU sync
+      every frame; eglSwapBuffers (called immediately after) is already the
+      presentation sync point. Redundant and a classic FPS cap.
+   c) The "draw" command parser collected a temporary Vec<f32> per sprite draw
+      per frame (hundreds of needless heap allocations/sec).
+
+3) RAM. VmRSS 456 MB. Full-art RGBA is ~217 MB and decoded OGG ~65 MB. Getting
+   under 350 MB would require GPU-compressed textures (ASTC/ETC2 — a build-time
+   asset conversion, outside my src\* ownership) and/or streaming audio decode
+   (a large, risky rewrite of Agent A's audio.rs). I did NOT attempt either:
+   neither can be validated without an on-device rebuild, and both risk visible
+   art loss or audio regressions, which the brief forbids. Honest status:
+   RAM goal NOT addressed in this pass. See OPEN ITEMS.
+
+================================================================================
+CHANGES (exact)
+================================================================================
+src/lib.rs
+  - Added `const POLL_WAIT_MS: u64 = 4;` (was a literal 16 ms). Still drains
+    every input event; shorter idle wait only raises loop cadence.
+  - `boot()` now logs, via logcat (tag SlotBoundEngine):
+      PERF boot vm_new=…ms
+      PERF boot love_install=…ms
+      PERF boot draw_recorder=…ms
+      PERF boot input_dispatcher=…ms
+      PERF boot conf_load=…ms
+      PERF boot conf_call=…ms
+      PERF boot main_load=…ms
+      PERF boot love_load=…ms
+      PERF boot fs_probes read,getinfo=<R>,<G>
+    These are real Instant deltas around the exact work; their sum equals the
+    existing "boot OK in … ms" line.
+  - audio::init() now logged as `PERF boot audio_init=…ms` (it runs after the
+    existing boot timer, so it was previously invisible in the 5,003 ms).
+  - Rolling frame timing logged every 120 frames:
+      PERF frame N poll=Xms lua=Yms gl=Zms avg=Tms -> Ffps (POLL_WAIT_MS=4)
+    poll = ALooper wait, lua = update+draw+drain+CSV parse, gl = GLES draw +
+    eglSwapBuffers. This tells PM which phase caps FPS after the rebuild.
+
+src/render.rs
+  - Removed the unconditional glFinish() at the end of Gl::draw(). Kept the
+    extern declared but #[allow(dead_code)] with an explanatory comment, so no
+    FFI/ABI change and the build warning count is unchanged (24).
+  - "draw" CSV fields are now parsed from a `split('|').filter_map(parse)`
+    iterator with no intermediate Vec. Behavior is IDENTICAL to the old
+    `filter_map().collect()` (unparseable fields are skipped, not zero-filled);
+    only the heap allocation is removed.
+
+src/love_api.rs
+  - love.filesystem.read / getInfo increment __SB_FS_READ_CALLS /
+    __SB_FS_GETINFO_CALLS. Purely diagnostic; no return-value or logic change.
+
+================================================================================
+EXACT COMMANDS + VERBATIM RESULT SUMMARIES
+================================================================================
+Baseline (before edits):
+  $ cargo test --release
+    test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+    TEST_EXIT=0                         (full: evidence/agentF-baseline-test.log)
+  $env:CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER='D:\Android\Sdk\ndk\21.4.7075529\toolchains\llvm\prebuilt\windows-x86_64\bin\clang.exe'
+  $env:CARGO_TARGET_AARCH64_LINUX_ANDROID_RUSTFLAGS='-C link-arg=--target=aarch64-linux-android21'
+  $ cargo build --release --lib --target aarch64-linux-android
+    warning: `slotbound-engine` (lib) generated 24 warnings
+    Finished `release` profile [optimized] target(s) in 30.51s
+    BUILD_EXIT=0                 (full: evidence/agentF-baseline-android-build.log)
+
+Final (after edits):
+  $ cargo test --release
+    test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+    TEST_EXIT=0                         (full: evidence/agentF-test-final2.log)
+  $ cargo build --release --lib --target aarch64-linux-android
+    warning: `slotbound-engine` (lib) generated 24 warnings
+    Finished `release` profile [optimized] target(s) in 22.90s
+    BUILD_EXIT=0                 (full: evidence/agentF-android-build-final2.log)
+
+FFI contract preserved (llvm-nm -D on the final .so):
+    00000000000565a0 T ANativeActivity_onCreate
+    0000000000047060 T android_main
+    000000000004d22c T sb_audio_backend_ready
+    000000000004d660 T sb_audio_new
+    000000000004dc3c T sb_audio_play
+    000000000004f31c T sb_font_new
+    0000000000053fa8 T sb_tex_declare
+    0000000000054348 T sb_text_capture
+  (all 8 present; no signature/behaviour changes)
+
+Negative sweep: `Select-String -Pattern 'TODO|FIXME|unimplemented!|placeholder|not implemented'`
+over changed files returned exactly one pre-existing hit:
+  src/render.rs:1193 `// Decode failed: paint a visible magenta placeholder so the…`
+This is a real runtime fallback comment, not a stub — not introduced by me.
+
+================================================================================
+HASHES (SHA-256)
+================================================================================
+  a15f07b5ba6137a800fc84eeeab55af19ff1e1b449b12cba9601fab4bcaee631  src/lib.rs
+  ad1f19545dfa4841f9cdecdb43f4ce4391fe36d47facac80cc27a746d248daa6  src/render.rs
+  ac7809dd2e08d58c32df37bd9f5512cb863bb61cae1f889282dc4bdc857913a3  src/love_api.rs
+  a3c13a18e1e445c7b781460d55c01478a2a63c0504118138866d8ebb703fa87b  target/aarch64-linux-android/release/libslotbound_engine.so (3,405,760 bytes)
+  (final: rolling PERF frame counters are reset when the EGL window first becomes
+   ready so the first reported window contains only real presented frames.)
+
+================================================================================
+HONEST BEFORE / AFTER EXPECTATIONS (NOT measurements — PM to confirm)
+================================================================================
+FPS: removing glFinish + reducing idle poll wait should raise the frame rate
+  markedly from ~30 fps. The new PERF frame log will show whether the residual
+  cap is `poll`, `lua`, or `gl` (vsync). I will not put a number on it.
+  Risk: low. Content/art/text unchanged; only sync cadence and loop timing.
+Boot: the new PERF boot lines will attribute the ~4.8 s. I have NOT changed
+  boot behaviour, so I expect ~5 s to remain until PM identifies the dominant
+  phase and authorizes a targeted follow-up. This was the correct conservative
+  action given I cannot measure on-device and the brief forbids regressions.
+RAM: unchanged (~456 MB). The <350 MB goal needs compressed textures / audio
+  streaming outside my safe scope — declared as an OPEN ITEM, not claimed done.
+GPU: removing glFinish does not add GPU work; eglSwapBuffers still applies
+  vsync back-pressure. GPU utilisation should not rise materially.
+
+================================================================================
+WHAT PM SHOULD DO ON NEXT REBUILD
+================================================================================
+1. Rebuild the APK from this .so and re-run the 20 s clean-window measurement.
+2. Capture logcat (tag SlotBoundEngine) at boot; collect the PERF boot * lines
+   and PERF boot fs_probes line. If `love_load` dominates and getinfo/read is
+   in the hundreds/thousands, the fix is a cached file-existence set exposed
+   via FFI instead of per-call io.open — send that finding back for a targeted
+   follow-up rather than guessing now.
+3. Collect a `PERF frame …` line at frame 120/240 to see poll/lua/gl split.
+4. Verify menu art, all text labels, touch, audio, and combat still work
+   (I changed no content code, but the brief requires the regression check).
+
+================================================================================
+OPEN ITEMS (not done; explicitly handed back)
+================================================================================
+- Boot <2,000 ms: NOT achieved. Root cause not yet attributable without PM's
+  on-device PERF lines. Instrumentation is in place; no speculative fix applied.
+- RAM <350 MB: NOT achieved. Needs compressed textures (build-time) and/or
+  streaming audio; both outside src\* or high-risk to Agent A. Explicitly not
+  attempted to avoid art/audio regressions.
+- FPS >=45: fix applied, verification pending PM. No invented result.
+- Phase completion: NOT claimed. PM/verifier to sign off after measurement.
+================================================================================

@@ -1,0 +1,20 @@
+local OUT = 'D:/NativePort2/slotbound-engine/evidence/'
+local function frames(n)
+  for _ = 1, n do
+    if love.update then love.update(1/60) end
+    if love.draw then love.draw() end
+  end
+end
+frames(240)
+local before = string.format('asset=%s cfg=%s',
+  tostring(loadedAssets and loadedAssets.ui and loadedAssets.ui.optionPaperBackground),
+  tostring(ui and ui.pauseOverlay and ui.pauseOverlay.optionPaperBackground))
+if love.mousepressed then love.mousepressed(1440, 954, 1, false, 1) end
+if love.mousereleased then love.mousereleased(1440, 954, 1, false, 1) end
+frames(180)
+local s = ui.menuSettingsOverlayState
+local info = string.format('overlay=%s paperT=%s y=%s blocking=%s | before %s | pauseY=%s',
+  tostring(s.open), tostring(s.paperT), tostring(s.y), tostring(isMenuSettingsOverlayBlocking()),
+  before, tostring(ui.pauseOverlay and ui.pauseOverlay.hiddenY))
+__sb_draw_diag_dump(OUT .. 'agentD-options3-after.txt')
+return info

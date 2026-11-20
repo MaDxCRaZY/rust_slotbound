@@ -1,0 +1,8 @@
+﻿Starting: Intent { cmp=com.slotbound.engine/android.app.NativeActivity }
+Starting: Intent { cmp=com.slotbound.engine/android.app.NativeActivity }
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000029a9ba38c40] Auto-inserting h264_mp4toannexb bitstream filter
+[out#0/mp4 @ 0000029a9b639740] video:12512KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing 
+overhead: 1.187284%
+frame=12985 fps=0.0 q=-1.0 Lsize=   12661KiB time=00:12:00.27 bitrate= 144.0kbits/s speed=2.4e+03x elapsed=0:00:00.29  
+  
+FINAL: duration=720.276989 s size=12.4 MB

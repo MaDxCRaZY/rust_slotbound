@@ -1,0 +1,21 @@
+# Build artifacts and binaries
+/engine/target/
+*.apk
+*.apk.idsig
+*.jks
+*.keystore
+*.p12
+
+# Local outputs
+/harness/out/
+/out/
+*.mp4
+
+# Evidence: keep transcripts, drop large binaries
+/evidence/**/*.png
+/evidence/**/*.jpg
+/evidence/**/*.jpeg
+/evidence/**/*.mp4
+
+# Local toolchain drop (prebuilt LuaJIT / unwind archives)
+/engine/android-libs/

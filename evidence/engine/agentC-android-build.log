@@ -1,0 +1,175 @@
+﻿cargo :    Compiling slotbound-engine v0.1.0 (C:\Users\Admin\AppData\Local\Temp\opencode\sb-engine-verify)
+At line:1 char:447
++ ... android21'; cargo build --release --lib --target aarch64-linux-androi ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (   Compiling sl...-engine-verify):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: function `declare_image` is never used
+  --> src\render.rs:92:8
+   |
+92 | pub fn declare_image(path: &str, png_bytes: Vec<u8>, width: u32, height: u32) -> u64 {
+   |        ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `texture_count` is never used
+   --> src\render.rs:245:8
+    |
+245 | pub fn texture_count() -> usize {
+    |        ^^^^^^^^^^^^^
+
+warning: fields `id` and `page` are never read
+   --> src\render.rs:265:9
+    |
+264 | pub struct BmGlyph {
+    |            ------- fields in this struct
+265 |     pub id: u32,
+    |         ^^
+...
+273 |     pub page: u32,
+    |         ^^^^
+    |
+    = note: `BmGlyph` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during 
+dead code analysis
+
+warning: struct `RenderStats` is never constructed
+   --> src\render.rs:503:12
+    |
+503 | pub struct RenderStats {
+    |            ^^^^^^^^^^^
+
+warning: function `run` is never used
+   --> src\render.rs:619:8
+    |
+619 | pub fn run(frames: u32, width: u32, height: u32, draws: &[DrawCommand]) -> anyhow::Result<RenderStats> {
+    |        ^^^
+
+warning: struct `AssetRecord` is never constructed
+  --> src\assets.rs:15:12
+   |
+15 | pub struct AssetRecord {
+   |            ^^^^^^^^^^^
+
+warning: struct `AssetManifest` is never constructed
+  --> src\assets.rs:22:12
+   |
+22 | pub struct AssetManifest {
+   |            ^^^^^^^^^^^^^
+
+warning: function `decode_png_file` is never used
+   --> src\assets.rs:119:8
+    |
+119 | pub fn decode_png_file(path: &Path) -> anyhow::Result<DecodedImage> {
+    |        ^^^^^^^^^^^^^^^
+
+warning: function `sha256_hex` is never used
+   --> src\assets.rs:123:4
+    |
+123 | fn sha256_hex(bytes: &[u8]) -> String {
+    |    ^^^^^^^^^^
+
+warning: function `scan` is never used
+   --> src\assets.rs:139:8
+    |
+139 | pub fn scan(root: &Path) -> anyhow::Result<Vec<PathBuf>> {
+    |        ^^^^
+
+warning: function `build_manifest` is never used
+   --> src\assets.rs:160:8
+    |
+160 | pub fn build_manifest(root: &Path) -> anyhow::Result<AssetManifest> {
+    |        ^^^^^^^^^^^^^^
+
+warning: constant `EGL_PBUFFER_BIT` is never used
+   --> src\render.rs:643:11
+    |
+643 |     const EGL_PBUFFER_BIT: c_int = 0x0001;
+    |           ^^^^^^^^^^^^^^^
+
+warning: constant `EGL_WIDTH` is never used
+   --> src\render.rs:651:11
+    |
+651 |     const EGL_WIDTH: c_int = 0x3057;
+    |           ^^^^^^^^^
+
+warning: constant `EGL_HEIGHT` is never used
+   --> src\render.rs:652:11
+    |
+652 |     const EGL_HEIGHT: c_int = 0x3056;
+    |           ^^^^^^^^^^
+
+warning: constant `GL_SCISSOR_TEST` is never used
+   --> src\render.rs:656:11
+    |
+656 |     const GL_SCISSOR_TEST: c_uint = 0x0C11;
+    |           ^^^^^^^^^^^^^^^
+
+warning: fields `surface_kind` and `windowed` are never read
+   --> src\render.rs:827:9
+    |
+823 |     struct Gl {
+    |            -- fields in this struct
+...
+827 |         surface_kind: &'static str,
+    |         ^^^^^^^^^^^^
+...
+831 |         windowed: bool,
+    |         ^^^^^^^^
+
+warning: associated function `create` is never used
+   --> src\render.rs:853:12
+    |
+852 |     impl Gl {
+    |     ------- associated function in this implementation
+853 |         fn create(width: u32, height: u32) -> anyhow::Result<Self> {
+    |            ^^^^^^
+
+warning: function `render` is never used
+    --> src\render.rs:1507:19
+     |
+1507 |     pub(super) fn render(frames: u32, width: u32, height: u32, draws: &[DrawCommand]) -> 
+anyhow::Result<RenderStats> {
+     |                   ^^^^^^
+
+warning: function `eglCreatePbufferSurface` is never used
+   --> src\render.rs:699:12
+    |
+699 |         fn eglCreatePbufferSurface(dpy: EGLDisplay, config: EGLConfig, attribs: *const c_int) -> EGLSurface;
+    |            ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `glScissor` is never used
+   --> src\render.rs:718:12
+    |
+718 |         fn glScissor(x: c_int, y: c_int, w: c_int, h: c_int);
+    |            ^^^^^^^^^
+
+warning: function `glDisable` is never used
+   --> src\render.rs:720:12
+    |
+720 |         fn glDisable(cap: c_uint);
+    |            ^^^^^^^^^
+
+warning: function `glGetError` is never used
+   --> src\render.rs:723:12
+    |
+723 |         fn glGetError() -> c_uint;
+    |            ^^^^^^^^^^
+
+warning: function `glUniform1f` is never used
+   --> src\render.rs:738:12
+    |
+738 |         fn glUniform1f(loc: c_int, v: f32);
+    |            ^^^^^^^^^^^
+
+warning: field `close` is never read
+   --> src\audio.rs:228:5
+    |
+211 | struct Aaudio {
+    |        ------ field in this struct
+...
+228 |     close: StreamClose,
+    |     ^^^^^
+
+warning: `slotbound-engine` (lib) generated 24 warnings
+    Finished `release` profile [optimized] target(s) in 21.55s

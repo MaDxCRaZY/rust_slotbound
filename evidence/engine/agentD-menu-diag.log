@@ -1,0 +1,32 @@
+-- Agent D host-side menu-flow diagnostic (run via: slotbound-engine diag <root> this-file)
+local OUT = 'D:/NativePort2/slotbound-engine/evidence/'
+local function frames(n)
+  for _ = 1, n do
+    if love.update then love.update(1/60) end
+    if love.draw then love.draw() end
+  end
+end
+local function tap(x, y)
+  if love.mousepressed then love.mousepressed(x, y, 1, false, 1) end
+  if love.mousereleased then love.mousereleased(x, y, 1, false, 1) end
+end
+local function dump(tag)
+  return __sb_draw_diag_dump(OUT .. 'agentD-flow-' .. tag .. '.txt')
+end
+
+local report = {}
+frames(240)
+report[#report+1] = 'menu:' .. dump('menu')
+tap(1440, 780)   -- PLAY
+frames(60)
+report[#report+1] = 'mode:' .. dump('mode')
+tap(1440, 864)   -- CAMPAIGN
+frames(60)
+report[#report+1] = 'stage:' .. dump('stage')
+tap(988, 750)    -- first stage card
+frames(60)
+report[#report+1] = 'diff:' .. dump('diff')
+tap(1440, 900)   -- first difficulty card (guess)
+frames(60)
+report[#report+1] = 'after-diff:' .. dump('afterdiff')
+return table.concat(report, ' | ')
