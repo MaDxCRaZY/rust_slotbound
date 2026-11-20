@@ -17,15 +17,16 @@ repository (`MaDxCRaZY/rust-anything`) and is intentionally not vendored here.
 
 - Rust with the `aarch64-linux-android` target
 - Android SDK (build-tools, platform) and NDK
-- A LuaJIT 2.1 **static** archive for each target
+- LuaJIT 2.1 static archives — **vendored** in `third_party/luajit/`, no download needed
 - The release signing keystore (not committed, supplied out-of-band)
+
+See **`HOW-TO-COMPILE.md`** for the full prerequisite list and exact commands.
 
 ## Environment (PowerShell)
 
 ```powershell
-# LuaJIT static libs (one per target)
-$env:SLOTBOUND_LUAJIT_LIB_DIR = 'D:\path\to\luajit\static\lib'
-# optional: override archive stem (defaults: luajit on Android, lua51 on Windows)
+# LuaJIT static libs are vendored; override only if needed:
+# $env:SLOTBOUND_LUAJIT_LIB_DIR = 'D:\path\to\luajit\static\lib'
 # $env:SLOTBOUND_LUAJIT_LIB_NAME = 'luajit'
 
 # Android SDK / NDK
@@ -45,10 +46,9 @@ $env:SLOTBOUND_KEYSTORE = 'D:\path\to\slotbound-release.jks'
 $env:SLOTBOUND_KS_PASS = '<password>'
 ```
 
-`engine/android-libs/` is optional: if your toolchain needs a local unwind
-archive, drop `libunwind.a` there (NDK 26.3 ships an aarch64 variant under
-`toolchains/llvm/prebuilt/windows-x86_64/lib/clang/<ver>/lib/linux/aarch64/`).
-`build.rs` only adds the search path when the directory exists.
+`third_party/luajit/android/arm64-v8a/libunwind.a` is already vendored and its
+directory is added to the linker search path by `build.rs`. No manual drop is
+needed.
 
 ## Build
 

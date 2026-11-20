@@ -1,39 +1,37 @@
-//! Link the prebuilt LuaJIT static library.
+//! Link the LuaJIT static library.
 //!
-//! Nothing in this repo is machine-specific: the LuaJIT archive is supplied by
-//! the environment so the same tree builds on any host/NDK combination.
+//! Prebuilt archives are vendored in `third_party/luajit/`, so a fresh checkout
+//! links without any machine-specific setup:
 //!
-//!   Android arm64: SLOTBOUND_LUAJIT_LIB_DIR=<dir containing libluajit.a>
-//!   Windows x64:   SLOTBOUND_LUAJIT_LIB_DIR=<dir containing lua51.lib>
+//!   Android arm64: ../third_party/luajit/android/arm64-v8a/libluajit.a
+//!   Windows x64:   ../third_party/luajit/windows-x64/lua51.lib
 //!
-//! Optional overrides: SLOTBOUND_LUAJIT_LIB_NAME (default luajit / lua51).
+//! Override with SLOTBOUND_LUAJIT_LIB_DIR and (optionally)
+//! SLOTBOUND_LUAJIT_LIB_NAME if your toolchain needs different archives.
 
 fn main() {
     let target = std::env::var("CARGO_CFG_TARGET_ARCH").unwrap_or_default();
     let os = std::env::var("CARGO_CFG_TARGET_OS").unwrap_or_default();
 
-    let (default_lib, kind) = if os == "android" && target == "aarch64" {
-        ("luajit", "android")
+    let (vendored, default_lib, kind) = if os == "android" && target == "aarch64" {
+        ("../third_party/luajit/android/arm64-v8a", "luajit", "android")
     } else if os == "windows" && target == "x86_64" {
-        ("lua51", "windows")
+        ("../third_party/luajit/windows-x64", "lua51", "windows")
     } else {
         println!("cargo:warning=unsupported target {os}/{target}; Lua VM will not link");
         return;
     };
 
-    let Ok(dir) = std::env::var("SLOTBOUND_LUAJIT_LIB_DIR") else {
-        panic!(
-            "SLOTBOUND_LUAJIT_LIB_DIR must point to the directory containing \
-             lib{default_lib}.a ({kind} LuaJIT); see engine/README.md"
-        );
-    };
+    let manifest = std::env::var("CARGO_MANIFEST_DIR").unwrap_or_else(|_| ".".to_string());
+    let dir = std::env::var("SLOTBOUND_LUAJIT_LIB_DIR")
+        .unwrap_or_else(|_| format!("{manifest}/{vendored}"));
     let lib = std::env::var("SLOTBOUND_LUAJIT_LIB_NAME").unwrap_or_else(|_| default_lib.to_string());
 
     println!("cargo:rustc-link-search=native={dir}");
     println!("cargo:rustc-link-lib=static={lib}");
-    // Optional: some toolchains need an unwind static archive on the link path.
-    // The repo does not ship prebuilt binaries; drop one here locally if needed.
-    if kind == "android" && std::path::Path::new("android-libs").is_dir() {
-        println!("cargo:rustc-link-search=native=android-libs");
+
+    if kind == "android" {
+        println!("cargo:rustc-link-search=native={dir}");
+        println!("cargo:rustc-link-search=native={manifest}/../third_party/luajit/android/arm64-v8a");
     }
 }
