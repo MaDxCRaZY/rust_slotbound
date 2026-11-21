@@ -140,3 +140,52 @@ PC hides it (splash "text leak"); fade/scale of canvases not applied to labels.
 RC1/RC2/RC3 are all *text-system* causes and interact: fixing widths (RC1) alone
 moves the marquee/spacing, fixing RC2 alone fixes sizes/centering, RC3 fixes the
 vertical offset. They must land together and be verified per symptom.
+
+---
+
+## UPDATE 2026-11-21 — ground-truth integration + fix status
+
+The geometry extraction agent (GROUND-TRUTH.md) corrected/completed the map:
+
+- **Splash screen has NO text** (flow.lua:378-525: logo-only, 3.17 s). The
+  "v1.0.0 (8)" version string lives permanently bottom-left of the MAIN MENU
+  (mainmenu.lua:6873-6902). The Telegram item is port-added branding
+  (`make_telegram_icon.py`); the PC game ships Discord only. → the user's
+  "splash text misalignment" = the menu's version/credit/Discord/Telegram
+  texts rendered under the same broken text system (RC1/RC2/RC3).
+- **Bottom icons**: chain is right-anchored; gaps = 28 px + push-apart padding
+  computed from `font:getWidth(label)*1.1` (mainmenu.lua:7084-7106) → RC1
+  inflated widths exploded the spacing. Icons 32×32 @1.5×.
+- **Options panel** (main.lua:17164-17410): content box x=337 w=236 y+154
+  h=248 virtual; row viewport top 108 px; rows 26 px; value anchors
+  `barX=x+w-110+shift, barW=100-shift, pctRight=barX-6`; percent right-aligned
+  via `pctRight - getWidth(pct)` (17403); rows print with plain
+  `love.graphics.print` (no scale args) at the CURRENT font → size comes from
+  the font object (RC3 getHeight + RC1 FileData chain), vertical centering
+  uses `font:getHeight()` (17192).
+- **printf**: only "center"/"left" aligns appear in the game (18 sites).
+- **Menu buttons**: per-frame scale lerp 0.913 pressed / 1.1304 hover / 1.0
+  rest (mainmenu.lua:941-949); labels printed with a centred origin +
+  labelScale (mainmenu.lua:911) → RC2 dropped args broke label size/centering;
+  press animation also depends on hit rects derived from layout + widths (RC1).
+- **Virtual resolution**: 640×360; 2880×1800 → scale 4.5, offsets (0,90);
+  input passes raw surface pixels and the game's own toVirtual converts —
+  correct by design (engine must NOT rescale input).
+
+## Fix status (C-commits on main)
+
+| Root cause | Fix commit | Verified |
+|---|---|---|
+| RC1 FileData fonts → fake getWidth | a89313b (newFileData shim + newFont(FileData)) | diag_c1: handle 1, w('100%')=116 real, text_fit('Max FPS') no scroll |
+| RC2 print drops scale/origin; printf drops align | a89313b (capture block transform; printf center/right) | diag_c1: printf center px=142 exact; 27/27 tests |
+| RC3 getHeight wrong | a89313b (sb_font_line_height = BMFont lineHeight) | diag_c1: getHeight=8 |
+| RC4a rectangle("line") solid | 049597f (mode recovery + outline stroke + setLineWidth) | parse test + stream probe |
+| RC4b vector shapes invisible | 62053d8 (Shape capture + fan/stroke renderer) | parse test + stream probe |
+| RC5 text exempt from canvas | 41e53e0 (inline rasterisation at print) | 27/27 tests; device check pending |
+| RC6 procedural audio silent | 9c1f09e (SoundData voices + setPitch/seek/tell/duration/clone) | diag 13/14 (tell needs device mixer) |
+| RC7 fake RNG | a4e13ef (splitmix64 + generator + noise) | diag 5/5 |
+| RC8 scroll/touch freeze | not yet fixed — needs on-device logcat reproduction (suspects listed above) | PENDING DEVICE |
+
+Signed APK with C1–C6: `apk/slotbound-engine-arm64.apk`
+sha256 `21dc233c2206dbb1b068e326ece2173a416770822322ffaa82d46b76fa8eeddd`
+(v1/v2/v3 verified, build tools 36.0.0, platform android-34).
