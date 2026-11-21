@@ -657,7 +657,21 @@ pub fn parse_draws(text: &str) -> Vec<DrawCommand> {
                 "origin" => rect("origin".into(), 0.0, 0.0, 0.0, 0.0),
                 // print|len (x,y in x,y; font size in h)
                 "print" => rect(format!("print|{}", n(2, 0.0)), n(0, 0.0), n(1, 0.0), 0.0, n(3, 12.0)),
-                "rectangle" => rect(String::new(), n(0, 0.0), n(1, 0.0), n(2, 0.0), n(3, 0.0)),
+                "rectangle" => {
+                    // LÖVE rectangle(mode, x, y, w, h): the first argument is a
+                    // non-numeric mode token that the nums filter skips, so it
+                    // must be recovered from the raw line or "line" outlines
+                    // collapse into filled quads (options +/− boxes, panels).
+                    let tail = line.splitn(2, ',').nth(1).unwrap_or("");
+                    let mode = tail.split(',').next().unwrap_or("fill").trim().to_string();
+                    let rnums: Vec<f32> = tail.split(',')
+                        .skip(1)
+                        .filter_map(|s| s.trim().parse::<f32>().ok())
+                        .collect();
+                    let rx = |i: usize, d: f32| -> f32 { rnums.get(i).copied().unwrap_or(d) };
+                    rect(mode, rx(0, 0.0), rx(1, 0.0), rx(2, 0.0), rx(3, 0.0))
+                }
+                "linewidth" => rect("linewidth".into(), n(0, 1.0), 0.0, 0.0, 0.0),
                 _ => None,
             }
         })
@@ -905,6 +919,8 @@ mod imp {
         bound_canvas: u64,
         target_w: i32,
         target_h: i32,
+        /// LÖVE setLineWidth, consumed by rectangle("line") outline strokes.
+        line_width: f32,
     }
 
     impl Gl {
@@ -968,6 +984,7 @@ mod imp {
                     pipeline_ready: false,
                     cur_color: [1.0; 4], transform: Mat::identity(), stack: Vec::new(),
                     bound_canvas: 0, target_w: width as i32, target_h: height as i32,
+                    line_width: 1.0,
                 })
             }
         }
@@ -1024,6 +1041,7 @@ mod imp {
                     pipeline_ready: false,
                     cur_color: [1.0; 4], transform: Mat::identity(), stack: Vec::new(),
                     bound_canvas: 0, target_w: w, target_h: h,
+                    line_width: 1.0,
                 })
             }
         }
@@ -1505,6 +1523,29 @@ mod imp {
                                         canvas: self.bound_canvas,
                                     });
                                 }
+                                "linewidth" => {
+                                    self.line_width = *x;
+                                }
+                                "line" => {
+                                    // LÖVE rectangle("line", x, y, w, h) strokes the
+                                    // outline centred on the boundary; rendering it as
+                                    // a filled quad turned every outline into a solid
+                                    // block (options +/− boxes, panel borders).
+                                    let lw = self.line_width.max(0.5);
+                                    if *w > 0.0 && *h > 0.0 {
+                                        let (x0, y0) = (*x - lw * 0.5, *y - lw * 0.5);
+                                        let (x1, y1) = (*x + *w + lw * 0.5, *y + *h + lw * 0.5);
+                                        let uv = [0.0, 0.0, 1.0, 1.0];
+                                        self.draw_quad(x0, y0, x1 - x0, lw, self.white_tex,
+                                            self.transform, self.cur_color, uv);
+                                        self.draw_quad(x0, y1 - lw, x1 - x0, lw, self.white_tex,
+                                            self.transform, self.cur_color, uv);
+                                        self.draw_quad(x0, y0, lw, y1 - y0, self.white_tex,
+                                            self.transform, self.cur_color, uv);
+                                        self.draw_quad(x1 - lw, y0, lw, y1 - y0, self.white_tex,
+                                            self.transform, self.cur_color, uv);
+                                    }
+                                }
                                 "draw" => {
                                     // Agent F: parse the four draw fields straight from
                                     // the split iterator. The old code collected a
@@ -1782,6 +1823,28 @@ char id=0x4e2d x=20 y=4 width=11 height=11 xoffset=0 yoffset=1 xadvance=12 page=
         text_queue().lock().unwrap().clear();
     }
 
+    #[test]
+    fn rectangle_line_mode_is_preserved_by_parse_draws() {
+        // LÖVE rectangle(mode, x, y, w, h): the non-numeric mode token must
+        // survive the numeric filter or "line" outlines collapse into filled
+        // quads (options +/- boxes rendered as solid blocks).
+        let draws = parse_draws("setColor,1,0,0,1\nlinewidth,2\nrectangle,line,10,10,50,30\nrectangle,fill,100,10,50,30");
+        let mut got_line = false;
+        let mut got_fill = false;
+        for d in &draws {
+            if let DrawCommand::Rectangle { mode, x, y, w, h } = d {
+                if *x == 10.0 && *y == 10.0 {
+                    assert_eq!((mode.as_str(), *w, *h), ("line", 50.0, 30.0), "line mode must survive parsing");
+                    got_line = true;
+                }
+                if *x == 100.0 {
+                    assert_eq!((mode.as_str(), *w, *h), ("fill", 50.0, 30.0), "fill mode must survive parsing");
+                    got_fill = true;
+                }
+            }
+        }
+        assert!(got_line && got_fill);
+    }
     #[test]
     fn sb_tex_declare_reads_ihdr_only_and_defers_decode() {
         let dir = std::env::temp_dir().join(format!("sb-render-texdecl-{}", std::process::id()));

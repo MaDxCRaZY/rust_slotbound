@@ -113,6 +113,13 @@ love.graphics.setColor = function(a, b, c, d)
 end
 love.graphics.clear = function(...) rec('clear', ...) end
 love.graphics.rectangle = function(...) rec('rectangle', ...) end
+-- LÖVE line width (default 1): drives rectangle("line") outline stroke width.
+__SB_LINE_WIDTH = 1
+love.graphics.setLineWidth = function(w)
+  __SB_LINE_WIDTH = tonumber(w) or 1
+  rec('linewidth', __SB_LINE_WIDTH)
+end
+love.graphics.getLineWidth = function() return __SB_LINE_WIDTH end
 -- The shim's newCanvas() is a stub, so canvas-targeted clears would otherwise
 -- paint the default framebuffer white. Track setCanvas depth so the engine can
 -- discard those primitives and present only screen-space draws.
