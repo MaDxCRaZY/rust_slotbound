@@ -604,17 +604,6 @@ pub fn quad_draw_size(iw: f32, ih: f32, mode: &str) -> (f32, f32) {
     (uv[2] * iw, uv[3] * ih)
 }
 
-/// Framebuffer that LÖVE text glyphs are presented to. The game composites its
-/// two offscreen canvases (`scene` -> `master` -> default framebuffer) within
-/// the same `love.draw()`, while the engine rasterises captured text AFTER the
-/// whole recorded stream. Drawing into the print-time canvas therefore wrote
-/// glyphs into an already-composited target and made every dynamic label vanish
-/// (settings labels / menu credits); only text printed after the final
-/// `setCanvas()` was visible. Always present text to the default framebuffer.
-fn text_target_canvas(_print_canvas: u64) -> u64 {
-    0
-}
-
 /// Parse lines of `name,arg,arg,...` produced by the Lua draw recorder.
 /// Non-numeric arguments are ignored; text strings are reduced to their length.
 pub fn parse_draws(text: &str) -> Vec<DrawCommand> {
@@ -906,13 +895,6 @@ mod imp {
         fn gl(&self) -> [f32; 9] {
             [self.a, self.b, 0.0, self.c, self.d, 0.0, self.tx, self.ty, 1.0]
         }
-    }
-
-    /// Transform + framebuffer in effect when a `print` command was recorded.
-    #[derive(Clone, Copy)]
-    struct TextCtx {
-        m: Mat,
-        canvas: u64,
     }
 
     struct Gl {
@@ -1522,107 +1504,87 @@ mod imp {
         /// unaffected because they are replayed in stream order, before the
         /// composites. Fix: always present glyphs to the default framebuffer
         /// using the transform recorded at print time.
-        fn render_text(&mut self, ctx: &[TextCtx]) {
-            let queued: Vec<TextDraw> = {
+        /// Rasterise ONE queued text draw INLINE at its print command (C6).
+        /// `m` is the transform recorded at the print; glyphs land in the
+        /// currently-bound framebuffer exactly where LÖVE would have drawn
+        /// them, so the game's own canvas composites (scene -> master ->
+        /// screen, main.lua:18473-18500) carry the text with every canvas
+        /// scale/fade applied. This replaces both the Agent E
+        /// `text_target_canvas()` default-framebuffer hack and the
+        /// post-stream rasterisation that exempted text from canvas
+        /// animations and drew it above all art.
+        fn raster_text(&mut self, td: &TextDraw, m: Mat) {
+            let font = {
+                let store = font_store().lock().unwrap();
+                let key = if store.fonts.contains_key(&td.font) {
+                    td.font
+                } else {
+                    // Fall back to any loaded font when the capture could not
+                    // map one; visible text beats silently dropped labels.
+                    store.fonts.keys().copied().next().unwrap_or(0)
+                };
+                store.fonts.get(&key).cloned()
+            };
+            let Some(font) = font else { return; };
+            let atlas_tex = {
+                let h = font.atlas_handles.first().copied().unwrap_or(0);
+                if h == 0 { 0 } else {
+                    let store = texture_store().lock().unwrap();
+                    store.textures.get(&h).map(|t| t.gl_tex).unwrap_or(0)
+                }
+            };
+            if atlas_tex == 0 { return; }
+            let (aw, ah) = (font.scale_w as f32, font.scale_h as f32);
+            let mut pen_x = 0.0f32;
+            // LÖVE print block transform: T(x,y) * R(rot) * S(sx,sy) * T(-ox,-oy),
+            // then glyphs advance inside that block. Origin applies to the whole
+            // text run (mainmenu.lua:911 centres labels with ox = rawTextW*0.5).
+            let block = Mat::translate(td.x, td.y)
+                .mul(if td.rot != 0.0 { Mat::rotate(td.rot) } else { Mat::identity() })
+                .mul(if td.sx != 1.0 || td.sy != 1.0 { Mat::scale(td.sx, td.sy) } else { Mat::identity() })
+                .mul(if td.ox != 0.0 || td.oy != 0.0 { Mat::translate(-td.ox, -td.oy) } else { Mat::identity() });
+            let block_m = m.mul(block);
+            for ch in td.text.chars() {
+                let cp = ch as u32;
+                if let Some(g) = font.glyphs.get(&cp) {
+                    if g.width > 0 && g.height > 0 {
+                        let gx = g.x as f32;
+                        let gy = g.y as f32;
+                        let uv = [
+                            gx / aw,
+                            1.0 - (gy + g.height as f32) / ah,
+                            g.width as f32 / aw,
+                            g.height as f32 / ah,
+                        ];
+                        let local = Mat::translate(pen_x + g.xoffset as f32,
+                                                   g.yoffset as f32);
+                        let gm = block_m.mul(local);
+                        self.draw_glyph(g.width as f32, g.height as f32, atlas_tex,
+                                        gm, td.color, uv);
+                    }
+                    pen_x += g.xadvance as f32;
+                } else {
+                    // Unknown glyph (e.g. an uncovered CJK codepoint): skip it
+                    // but keep a plausible advance and report the count.
+                    TEXT_UNKNOWN_GLYPHS.fetch_add(1, Ordering::Relaxed);
+                    pen_x += font.size.max(1) as f32 * 0.6;
+                }
+            }
+        }
+
+        /// Drain captures whose print command never appeared in the parsed
+        /// stream (recorder/parse mismatch would otherwise leak captures into
+        /// the next frame). Mismatched counts are logged as a bug signal.
+        fn drain_text_leftovers(&mut self) {
+            let leftovers: Vec<TextDraw> = {
                 let mut q = text_queue().lock().unwrap();
                 std::mem::take(&mut *q)
             };
-            if queued.is_empty() { return; }
-
-            let diag = self.frame_no == 1 || self.frame_no % 300 == 0;
-            if diag {
+            if !leftovers.is_empty() && self.frame_no % 300 == 1 {
                 eprintln!(
-                    "AGENTE_TEXT frame={} queued={} ctx={}",
-                    self.frame_no, queued.len(), ctx.len()
+                    "render: frame {} drained {} text capture(s) without a matching print command",
+                    self.frame_no, leftovers.len()
                 );
-            }
-
-            let unknown_before = text_unknown_glyphs();
-            for (i, td) in queued.iter().enumerate() {
-                // Fall back to any loaded font when the caller could not map one;
-                // a default font is preferable to silently dropping all text.
-                let font = {
-                    let store = font_store().lock().unwrap();
-                    let key = if store.fonts.contains_key(&td.font) {
-                        td.font
-                    } else {
-                        store.fonts.keys().copied().next().unwrap_or(0)
-                    };
-                    store.fonts.get(&key).cloned()
-                };
-                let Some(font) = font else { continue; };
-
-                let atlas_tex = {
-                    let h = font.atlas_handles.first().copied().unwrap_or(0);
-                    if h == 0 { 0 } else {
-                        let store = texture_store().lock().unwrap();
-                        store.textures.get(&h).map(|t| t.gl_tex).unwrap_or(0)
-                    }
-                };
-                if atlas_tex == 0 { continue; } // uploaded on a later frame if just declared
-
-                let c = ctx.get(i).copied().unwrap_or(TextCtx { m: Mat::identity(), canvas: 0 });
-                // Present to the default framebuffer, not the offscreen canvas
-                // that was bound when LÖVE emitted the print (see root cause above).
-                self.bind_canvas(text_target_canvas(c.canvas));
-
-                let (aw, ah) = (font.scale_w as f32, font.scale_h as f32);
-                let mut pen_x = 0.0f32;
-                let mut glyphs = 0usize;
-                let mut first_screen = (0.0f32, 0.0f32);
-                // LÖVE print block transform: T(x,y) * R(rot) * S(sx,sy) * T(-ox,-oy),
-                // then glyphs advance inside that block. Origin applies to the whole
-                // text run (mainmenu.lua:911 centres labels with ox = rawTextW*0.5).
-                let block = Mat::translate(td.x, td.y)
-                    .mul(if td.rot != 0.0 { Mat::rotate(td.rot) } else { Mat::identity() })
-                    .mul(if td.sx != 1.0 || td.sy != 1.0 { Mat::scale(td.sx, td.sy) } else { Mat::identity() })
-                    .mul(if td.ox != 0.0 || td.oy != 0.0 { Mat::translate(-td.ox, -td.oy) } else { Mat::identity() });
-                let block_m = c.m.mul(block);
-                for ch in td.text.chars() {
-                    let cp = ch as u32;
-                    if let Some(g) = font.glyphs.get(&cp) {
-                        if g.width > 0 && g.height > 0 {
-                            let gx = g.x as f32;
-                            let gy = g.y as f32;
-                            let uv = [
-                                gx / aw,
-                                1.0 - (gy + g.height as f32) / ah,
-                                g.width as f32 / aw,
-                                g.height as f32 / ah,
-                            ];
-                            let local = Mat::translate(pen_x + g.xoffset as f32,
-                                                       g.yoffset as f32);
-                            let m = block_m.mul(local);
-                            if glyphs == 0 {
-                                first_screen = (m.tx, m.ty);
-                            }
-                            self.draw_glyph(g.width as f32, g.height as f32, atlas_tex,
-                                            m, td.color, uv);
-                            glyphs += 1;
-                        }
-                        pen_x += g.xadvance as f32;
-                    } else {
-                        // Unknown glyph (e.g. an uncovered CJK codepoint): skip it
-                        // but keep a plausible advance and report the count.
-                        TEXT_UNKNOWN_GLYPHS.fetch_add(1, Ordering::Relaxed);
-                        pen_x += font.size.max(1) as f32 * 0.6;
-                    }
-                }
-                if diag && i < 8 {
-                    let preview: String = td.text.chars().take(24).collect();
-                    eprintln!(
-                        "AGENTE_TEXT i={} text='{}' font={} atlas_tex={} print_canvas={} m=({:.3},{:.3},{:.3},{:.3},{:.1},{:.1}) glyphs={} first_xy=({:.1},{:.1}) color=({:.2},{:.2},{:.2},{:.2})",
-                        i, preview, td.font, atlas_tex, c.canvas,
-                        c.m.a, c.m.b, c.m.c, c.m.d, c.m.tx, c.m.ty,
-                        glyphs, first_screen.0, first_screen.1,
-                        td.color[0], td.color[1], td.color[2], td.color[3]
-                    );
-                }
-            }
-            self.bind_canvas(0); // restore the default framebuffer for presentation
-            let unknown = text_unknown_glyphs() - unknown_before;
-            if unknown > 0 {
-                eprintln!("render: text skipped {unknown} unknown glyph(s) this frame");
             }
         }
 
@@ -1664,7 +1626,12 @@ mod imp {
                 self.cur_color = [1.0; 4];
                 self.transform = Mat::identity();
                 self.stack.clear();
-                let mut text_ctx: Vec<TextCtx> = Vec::new();
+                // C6: text captures are rasterised inline at each print
+                // command, into the canvas bound at that moment (see
+                // raster_text). The queue is fully populated before the frame
+                // runs: print_line records the CSV command and queues the
+                // capture 1:1 during love.draw(), before __sb_drain_draws.
+                let mut text_queue_missing = 0usize;
 
                 for cmd in draws {
                     match cmd {
@@ -1705,14 +1672,17 @@ mod imp {
                                 }
                                 "print" => {
                                     // The recorder only carries the string length; the
-                                    // actual UTF-8 text is queued by `sb_text_capture`.
-                                    // Remember the render state so glyphs land where
-                                    // LÖVE's print would have drawn them.
-                                    let _ = (payload, x, y, h);
-                                    text_ctx.push(TextCtx {
-                                        m: self.transform,
-                                        canvas: self.bound_canvas,
-                                    });
+                                    // actual UTF-8 text was queued by `sb_text_capture`
+                                    // at the same call site. Rasterise it now, into
+                                    // the bound canvas with the live transform.
+                                    if let Ok(mut q) = text_queue().lock() {
+                                        if q.is_empty() {
+                                            text_queue_missing += 1;
+                                        } else {
+                                            let td = q.remove(0);
+                                            self.raster_text(&td, self.transform);
+                                        }
+                                    }
                                 }
                                 "linewidth" => {
                                     self.line_width = *x;
@@ -1834,9 +1804,16 @@ mod imp {
                         distinct, uploaded, art_ok
                     );
                 }
-                // Dynamic LÖVE text (version, labels, credits) is rasterised after
-                // the recorded command stream, using the captured print transforms.
-                self.render_text(&text_ctx);
+                // C6: anything still queued had no matching print command
+                // (recorder/parse mismatch) — drain it so captures never leak
+                // into the next frame, and report if that ever happens.
+                if text_queue_missing > 0 && self.frame_no % 300 == 1 {
+                    eprintln!(
+                        "render: frame {} had {} print command(s) without a queued capture",
+                        self.frame_no, text_queue_missing
+                    );
+                }
+                self.drain_text_leftovers();
                 // Agent F: the former glFinish() forced a full CPU<->GPU sync on
                 // every frame and capped throughput at the GPU's slowest stage.
                 // `eglSwapBuffers` (called by NativeRenderer::draw_frame right
@@ -2134,16 +2111,6 @@ line,1,2,3,4");
         let set = visible_handles(&draws);
         assert!(set.contains(&7));
         assert_eq!(set.len(), 1, "text/color commands must not add image handles");
-    }
-
-    /// Agent E: text captured inside the game's offscreen canvases must be
-    /// presented to the default framebuffer, otherwise the canvas has already
-    /// been composited by the time render_text() runs and every label is lost.
-    #[test]
-    fn text_is_presented_to_default_framebuffer() {
-        assert_eq!(text_target_canvas(37), 0, "scene canvas must not receive text");
-        assert_eq!(text_target_canvas(36), 0, "master canvas must not receive text");
-        assert_eq!(text_target_canvas(0), 0, "default framebuffer stays default");
     }
 
     /// Menu-art regression: a quad draw (sprite sheet) and a canvas-bound draw
