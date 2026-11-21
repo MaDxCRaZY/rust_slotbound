@@ -19,6 +19,8 @@ mod love_api;
 mod render;
 #[path = "audio.rs"]
 mod audio;
+#[path = "rng.rs"]
+mod rng;
 
 use std::collections::HashMap;
 use std::ffi::CString;
@@ -109,7 +111,9 @@ end
 love.graphics.setColor = function(a, b, c, d)
   if __sb_set_color then __sb_set_color(a, b, c, d) end
   if type(a) == 'table' then a, b, c, d = a[1], a[2], a[3], a[4] end
-  rec('setColor', a, b, c, d)
+  -- Coerce nils so the CSV never carries 'nil' fields (the parser would drop
+  -- the whole line and later draws would inherit a stale colour).
+  rec('setColor', a or 1, b or 1, c or 1, d or 1)
 end
 love.graphics.clear = function(...) rec('clear', ...) end
 love.graphics.rectangle = function(...) rec('rectangle', ...) end
@@ -154,6 +158,7 @@ love.mouse.getY = function() return __SB_MOUSE_Y end
 love.mouse.isDown = function(b) return __SB_MOUSE_DOWN[b or 1] == true end
 
 function __sb_input(kind, a, b, c, d, e)
+  if __SB_HANGDOG_ARM then __SB_HANGDOG_ARM(20000000) end
   local diag = ''
   if kind == 'tpress' then
     __SB_MOUSE_X, __SB_MOUSE_Y = b, c
@@ -426,6 +431,39 @@ return 'ok'
     }
     perf_phase("jit_hack", t);
 
+    // Hang watchdog (diagnostic, gated by hangdog.on): with the game running
+    // in the INTERPRETER (no_jit_hack.on present), a count hook fires every
+    // 50M instructions and raises an error carrying a full traceback. A true
+    // infinite loop in game Lua therefore breaks out after ~1-2 s and the
+    // existing error paths log the exact function/line, instead of the main
+    // thread spinning in a JIT trace until Android ANR-kills the process.
+    let t = Instant::now();
+    match lua.eval(r#"
+do
+  local hd = io.open('/sdcard/Android/data/com.slotbound.engine/files/hangdog.on', 'r')
+  if hd then
+    hd:close()
+    __SB_HANGDOG_FN = function()
+      -- re-arm so a pcall that swallows this error and keeps looping
+      -- re-fires with the same traceback
+      debug.sethook(__SB_HANGDOG_FN, '', 20000000)
+      error('SB_WATCHDOG ' .. debug.traceback('fired after 100M VM instructions since last frame/event boundary', 2), 2)
+    end
+    -- Boot budget: love.load legitimately runs hundreds of millions of VM
+    -- instructions (asset pipeline). Per-frame/per-event budget (100M, re-armed
+    -- at every boundary) is ~50-100ms of pure compute - interpreter speed ~30M instr/s -> fires ~0.7s into a stuck handler; far above any real
+    -- handler, far below Android's 5s input-dispatch ANR.
+    debug.sethook(__SB_HANGDOG_FN, '', 50000000000)
+    __SB_HANGDOG = true
+  end
+end
+return 'ok'
+"#) {
+        Ok(_) => alog(LOG_INFO, "PERF hangdog install ok"),
+        Err(e) => alog(LOG_ERROR, &format!("PERF hangdog install FAILED: {e:#}")),
+    }
+    perf_phase("hangdog", t);
+
     // DIAGNOSTIC (temporary): wrap text_fit.fit to capture the REAL values the
     // game uses for each option row, instead of guessing at them.
     let t = Instant::now();
@@ -520,6 +558,9 @@ return 'ok'
 
     let t = Instant::now();
     lua.eval("if love.load then love.load() end")?;
+    // Boot done: switch the hang watchdog from the boot budget to the tight
+    // per-frame/per-event budget (see the hangdog install block).
+    lua.eval("if __SB_HANGDOG_ARM then __SB_HANGDOG_ARM(20000000) end")?;
     perf_phase("love_load", t);
 
     // DIAGNOSTIC (temporary): report actual paper dimensions and font widths in
@@ -793,10 +834,10 @@ fn android_main(app: AndroidApp) {
             // xpcall keeps the Lua stack intact so a crash inside the game's UI
             // reports the exact call site instead of only the error message.
             let t = Instant::now();
-            lua.eval("local ok,err=xpcall(function() if love.update then love.update(__SB_DT) end end,debug.traceback); if not ok then error(err,0) end")?;
+            lua.eval("if __SB_HANGDOG_ARM then __SB_HANGDOG_ARM(20000000) end; local ok,err=xpcall(function() if love.update then love.update(__SB_DT) end end,debug.traceback); if not ok then error(err,0) end")?;
             perf_upd_ns += t.elapsed().as_nanos();
             let t = Instant::now();
-            lua.eval("local ok,err=xpcall(function() if love.draw then love.draw() end end,debug.traceback); if not ok then error(err,0) end")?;
+            lua.eval("if __SB_HANGDOG_ARM then __SB_HANGDOG_ARM(20000000) end; local ok,err=xpcall(function() if love.draw then love.draw() end end,debug.traceback); if not ok then error(err,0) end")?;
             perf_draw_ns += t.elapsed().as_nanos();
             let t = Instant::now();
             let text = lua.eval("return __sb_drain_draws()")?;

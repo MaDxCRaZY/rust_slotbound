@@ -211,6 +211,18 @@ love.graphics.getWidth = function() return 2880 end
 love.graphics.getHeight = function() return 1800 end
 love.graphics.getDimensions = function() return 2880, 1800 end
 love.graphics.getDPIScale = function() return 1 end
+-- LÖVE getColor() returns the four components of the current colour. The game
+-- alpha-modulates it for fades - flow.lua:8139 fadePlate does
+-- setColor(getColor()) with a scaled alpha during the menu wall transition.
+-- The metatable fallback returned only 1, so the game called
+-- setColor(1, nil, nil, nil*fade): the nils coerced to 1 (opaque white) and
+-- the CSV recorder dropped the line - the wall rendered as a solid block.
+love.graphics.getColor = function()
+  local c = __SB_CUR_COLOR
+  if type(c) ~= 'table' then return 1, 1, 1, 1 end
+  return tonumber(c[1]) or 1, tonumber(c[2]) or 1,
+         tonumber(c[3]) or 1, tonumber(c[4]) or 1
+end
 love.graphics.getCanvasFormats = function()
   return { rgba8 = true, rgba16f = true, rgba32f = true,
            depth24stencil8 = true, stencil8 = true }
@@ -637,8 +649,14 @@ __SB_CUR_FONT = nil
 __SB_CUR_COLOR = __SB_CUR_COLOR or {{ 1, 1, 1, 1 }}
 function __sb_set_color(a, b, c, d)
   if type(a) == 'table' then a, b, c, d = a[1], a[2], a[3], a[4] end
-  __SB_CUR_COLOR = {{ tonumber(a) or 1, tonumber(b) or 1,
-                      tonumber(c) or 1, tonumber(d) or 1 }}
+  -- Coerce nils here too: a partial setColor (e.g. from a broken upstream
+  -- call) must never reach the CSV stream as 'nil' fields, which the parser
+  -- drops, leaving stale colours on later draws.
+  a = tonumber(a) or 1
+  b = tonumber(b) or 1
+  c = tonumber(c) or 1
+  d = tonumber(d) or 1
+  __SB_CUR_COLOR = {{ a, b, c, d }}
 end
 
 local function drawable_object(handle)
