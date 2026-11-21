@@ -759,6 +759,7 @@ mod imp {
     const GL_LINK_STATUS: c_uint = 0x8B82;
     const GL_ARRAY_BUFFER: c_uint = 0x8892;
     const GL_STATIC_DRAW: c_uint = 0x88E4;
+    const GL_STREAM_DRAW: c_uint = 0x88E0;
     const GL_TRIANGLES: c_uint = 0x0004;
     const GL_FRAMEBUFFER: c_uint = 0x8D40;
     const GL_COLOR_ATTACHMENT0: c_uint = 0x8CE0;

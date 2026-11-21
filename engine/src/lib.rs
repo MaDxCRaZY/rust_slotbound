@@ -871,6 +871,7 @@ fn android_main(app: AndroidApp) {
                                 render::DrawCommand::SetColor { .. } => colors += 1,
                                 render::DrawCommand::Clear => clears += 1,
                                 render::DrawCommand::Rectangle { .. } => rects += 1,
+                                render::DrawCommand::Shape { .. } => rects += 1,
                                 render::DrawCommand::PushCanvas | render::DrawCommand::PopCanvas => {}
                             }
                         }
