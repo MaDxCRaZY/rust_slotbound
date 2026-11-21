@@ -419,6 +419,38 @@ return 'ok'
     }
     perf_phase("jit_hack", t);
 
+    // DIAGNOSTIC (temporary): wrap text_fit.fit to capture the REAL values the
+    // game uses for each option row, instead of guessing at them.
+    let t = Instant::now();
+    match lua.eval(r#"
+do
+  __SB_FIT_LOG = {}
+  local ok, w = pcall(require, 'src.ui.widgets')
+  if ok and w and w.text_fit then
+    local orig = w.text_fit.fit
+    w.text_fit.fit = function(text, maxw, font, opts)
+      local r = orig(text, maxw, font, opts)
+      if #__SB_FIT_LOG < 40 then
+        local tw = -1
+        if font and font.getWidth then tw = font:getWidth(tostring(text)) end
+        __SB_FIT_LOG[#__SB_FIT_LOG + 1] = string.format(
+          'fit t=%s maxw=%s gw=%s fh=%s scroll=%s scale=%s lines=%d',
+          tostring(text), tostring(maxw), tostring(tw),
+          tostring(font and font.__sb_font or 'nil'),
+          tostring(r and r.scroll), tostring(r and r.scale),
+          r and r.lines and #r.lines or -1)
+      end
+      return r
+    end
+  end
+end
+return 'ok'
+"#) {
+        Ok(_) => alog(LOG_INFO, "FITDIAG wrapper installed"),
+        Err(e) => alog(LOG_ERROR, &format!("FITDIAG wrapper FAILED: {e:#}")),
+    }
+    perf_phase("fitdiag", t);
+
     let t = Instant::now();
     love_api::install(&mut lua, root)?;
     perf_phase("love_install", t);
@@ -482,6 +514,27 @@ return 'ok'
     let t = Instant::now();
     lua.eval("if love.load then love.load() end")?;
     perf_phase("love_load", t);
+
+    // DIAGNOSTIC (temporary): report actual paper dimensions and font widths in
+    // the Rust VM. Logged via Rust alog because Lua print is buffered.
+    match lua.eval(r#"
+local out = {}
+local paper = loadedAssets and loadedAssets.ui and loadedAssets.ui.optionPaperBackground
+out[#out + 1] = 'paper=' .. tostring(paper) ..
+  ' w=' .. tostring(paper and paper.getWidth and paper:getWidth() or 'nil') ..
+  ' h=' .. tostring(paper and paper.getHeight and paper:getHeight() or 'nil')
+local f = ui and ui.font
+out[#out + 1] = 'ui.font=' .. tostring(f) ..
+  ' fh=' .. tostring(f and f.__sb_font or 'nil') ..
+  ' size=' .. tostring(f and f.__sb_size or 'nil')
+for _, s in ipairs({'Max FPS', 'BGM', '100%', 'Maximum', 'General SFX'}) do
+  out[#out + 1] = 'w(' .. s .. ')=' .. tostring(f and f.getWidth and f:getWidth(s) or 'nil')
+end
+return table.concat(out, '\n')
+"#) {
+        Ok(v) => alog(LOG_INFO, &format!("FITDIAG boot:\n{v}")),
+        Err(e) => alog(LOG_ERROR, &format!("FITDIAG boot FAILED: {e:#}")),
+    }
 
     // Agent F: expose the filesystem-probe counters accumulated during boot.
     // If `love_load` dominates the 5 s startup and getinfo/read counts are in the
@@ -756,6 +809,12 @@ fn android_main(app: AndroidApp) {
                     perf_gl_ns += tg.elapsed().as_nanos();
                     frames += 1;
                     perf_frames += 1;
+                    if frames == 600 {
+                        match lua.eval("return table.concat(__SB_FIT_LOG or {}, '\\n')") {
+                            Ok(v) => alog(LOG_INFO, &format!("FITDIAG rows:\n{v}")),
+                            Err(e) => alog(LOG_ERROR, &format!("FITDIAG rows FAILED: {e:#}")),
+                        }
+                    }
                     if frames == 1200 {
                         let _ = lua.eval("if __SB_PROF_KIND == 'jit.p' then require('jit.p').stop() end; return 'ok'");
                     }
