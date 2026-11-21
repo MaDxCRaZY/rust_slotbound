@@ -256,13 +256,122 @@ love.timer.getDelta = function() return __SB_DT or 1/60 end
 love.timer.getFPS = function() return __SB_FPS or 60 end
 
 love.system.getOS = function() return 'Android' end
-love.math.random = function(a, b)
-  if a == nil then return 0.5 end
-  if b == nil then return 1 end
-  return a
+-- Real PRNG (splitmix64 through the LuaJIT ffi uint64 type). The previous
+-- stub returned 0.5/1/a, which degenerated every menu particle and random
+-- effect into fixed values (a single "cloud" animation). Seeded from wall
+-- clock + a boot counter; save/restore state keeps save determinism usable.
+local ffi_math = require('ffi')
+__SB_RNG_STATE = __SB_RNG_STATE or ffi_math.new('uint64_t[1]')
+do
+  local t0 = love.timer.getTime()
+  __SB_RNG_STATE[0] = (math.floor(t0 * 1000000) % 4294967296) * 2862933555777941757ULL + 1410199ULL
 end
-love.math.newRandomGenerator = function()
-  return setmetatable({}, {__index=function() return noop end})
+local function sb_splitmix()
+  local s = __SB_RNG_STATE[0]
+  s = s + 0x9E3779B97F4A7C15ULL
+  __SB_RNG_STATE[0] = s
+  local z = s
+  z = (z ~ (z >> 30)) * 0xBF58476D1CE4E5B9ULL
+  z = (z ~ (z >> 27)) * 0x94D049BB133111EBULL
+  z = z ~ (z >> 31)
+  return z
+end
+local function sb_rng_u01()
+  -- top 53 bits into a double in [0, 1)
+  return tonumber(sb_splitmix() >> 11) / 9007199254740992.0
+end
+love.math.random = function(a, b)
+  if a == nil then return sb_rng_u01() end
+  if b == nil then
+    a = math.floor(tonumber(a) or 1)
+    if a <= 1 then return 1 end
+    return 1 + tonumber(sb_splitmix() % (a - 1 + 1ULL)) % a
+  end
+  a, b = math.floor(tonumber(a) or 1), math.floor(tonumber(b) or a)
+  if b < a then a, b = b, a end
+  local span = b - a + 1
+  if span <= 0 then return a end
+  return a + (tonumber(sb_splitmix() % (span - 1 + 1ULL)) % span)
+end
+-- Parse a decimal string into uint64 exactly (tonumber would lose bits
+-- above 2^53); used by setRandomState round-trips.
+local function sb_parse_u64(str)
+  local v = 0ULL
+  for c in (tostring(str or '')):gmatch('%d') do
+    v = v * 10ULL + tonumber(c)
+  end
+  return v
+end
+love.math.setRandomState = function(state)
+  __SB_RNG_STATE[0] = sb_parse_u64(state)
+  return true
+end
+love.math.getRandomState = function()
+  return tostring(__SB_RNG_STATE[0])
+end
+love.math.noise = function(x, y)
+  -- Compact value noise with smoothstep interpolation: smooth, deterministic,
+  -- lattice-aligned — close enough for the game's three decorative call sites.
+  local h1 = function(n)
+    local z = math.floor(n) % 40503 + 1
+    return (math.sin(z * 12.9898 + x * 78.233) * 43758.5453) % 1
+  end
+  local ix = math.floor(x)
+  local fx = x - ix
+  local sx = fx * fx * (3 - 2 * fx)
+  local a, b = h1(ix), h1(ix + 1)
+  local v = a + (b - a) * sx
+  if y ~= nil then
+    local iy = math.floor(y)
+    local fy = y - iy
+    local sy = fy * fy * (3 - 2 * fy)
+    local c = h1(ix + iy * 57 + 1)
+    local d = h1(ix + 1 + iy * 57 + 1)
+    local v2 = c + (d - c) * sx
+    v = v + (v2 - v) * sy
+  end
+  return v - 0.5
+end
+love.math.newRandomGenerator = function(seed)
+  local st = ffi_math.new('uint64_t[1]')
+  local function mix_in(v)
+    st[0] = st[0] + 0x9E3779B97F4A7C15ULL
+    local z = st[0] ~ (tonumber(v) or 0) * 0x2545F4914F6CDD1DULL
+    z = (z ~ (z >> 30)) * 0xBF58476D1CE4E5B9ULL
+    z = (z ~ (z >> 27)) * 0x94D049BB133111EBULL
+    st[0] = z ~ (z >> 31)
+  end
+  if seed ~= nil then mix_in(seed) else mix_in(__SB_RNG_STATE[0]) end
+  local function gen_u01()
+    local s = st[0]
+    s = s + 0x9E3779B97F4A7C15ULL
+    st[0] = s
+    local z = s
+    z = (z ~ (z >> 30)) * 0xBF58476D1CE4E5B9ULL
+    z = (z ~ (z >> 27)) * 0x94D049BB133111EBULL
+    return tonumber((z ~ (z >> 31)) >> 11) / 9007199254740992.0
+  end
+  local function gen_int(lo, hi)
+    if hi == nil then
+      hi = lo
+      lo = 1
+    end
+    local span = hi - lo + 1
+    if span <= 0 then return lo end
+    return lo + math.floor(gen_u01() * span) % span
+  end
+  local gen = {}
+  gen.random = function(_, a, b)
+    if a == nil then return gen_u01() end
+    return gen_int(math.floor(tonumber(a) or 1), b and math.floor(tonumber(b)) or nil)
+  end
+  gen.randomNoSeed = gen.random
+  gen.setSeed = function(_, v) st[0] = (tonumber(v) or 1) * 0x2545F4914F6CDD1DULL end
+  gen.getSeed = function() return tonumber(st[0]) end
+  gen.getRandomSeed = function() return tonumber(st[0]) end
+  gen.setRandomState = function(_, s) st[0] = sb_parse_u64(s) end
+  gen.getRandomState = function() return tostring(st[0]) end
+  return setmetatable(gen, {__index = function() return noop end})
 end
 
 love.filesystem.getIdentity = function() return 'slotbound_full' end
