@@ -256,62 +256,44 @@ love.timer.getDelta = function() return __SB_DT or 1/60 end
 love.timer.getFPS = function() return __SB_FPS or 60 end
 
 love.system.getOS = function() return 'Android' end
--- Real PRNG (splitmix64 through the LuaJIT ffi uint64 type). The previous
--- stub returned 0.5/1/a, which degenerated every menu particle and random
--- effect into fixed values (a single "cloud" animation). Seeded from wall
--- clock + a boot counter; save/restore state keeps save determinism usable.
-local ffi_math = require('ffi')
-__SB_RNG_STATE = __SB_RNG_STATE or ffi_math.new('uint64_t[1]')
-do
-  local t0 = love.timer.getTime()
-  __SB_RNG_STATE[0] = (math.floor(t0 * 1000000) % 4294967296) * 2862933555777941757ULL + 1410199ULL
-end
-local function sb_splitmix()
-  local s = __SB_RNG_STATE[0]
-  s = s + 0x9E3779B97F4A7C15ULL
-  __SB_RNG_STATE[0] = s
-  local z = s
-  z = (z ~ (z >> 30)) * 0xBF58476D1CE4E5B9ULL
-  z = (z ~ (z >> 27)) * 0x94D049BB133111EBULL
-  z = z ~ (z >> 31)
-  return z
-end
-local function sb_rng_u01()
-  -- top 53 bits into a double in [0, 1)
-  return tonumber(sb_splitmix() >> 11) / 9007199254740992.0
-end
+-- Real PRNG, mixing done in Rust (src/rng.rs): the device LuaJIT is a Lua 5.1
+-- parser, so a pure-Lua splitmix64 with 5.2 bitwise operators cannot compile
+-- there. The previous stub returned 0.5/1/a, degenerating every menu particle
+-- and random effect into fixed values. State round-trips through an exact
+-- hi/lo pair so no 64-bit value passes through a rounding Lua double.
+__SB_RNG_STASH = nil
 love.math.random = function(a, b)
-  if a == nil then return sb_rng_u01() end
+  if a == nil then return __SB_RNG_U01() end
   if b == nil then
     a = math.floor(tonumber(a) or 1)
     if a <= 1 then return 1 end
-    return 1 + tonumber(sb_splitmix() % (a - 1 + 1ULL)) % a
+    return 1 + math.floor(__SB_RNG_U01() * a) % a
   end
   a, b = math.floor(tonumber(a) or 1), math.floor(tonumber(b) or a)
   if b < a then a, b = b, a end
   local span = b - a + 1
   if span <= 0 then return a end
-  return a + (tonumber(sb_splitmix() % (span - 1 + 1ULL)) % span)
-end
--- Parse a decimal string into uint64 exactly (tonumber would lose bits
--- above 2^53); used by setRandomState round-trips.
-local function sb_parse_u64(str)
-  local v = 0ULL
-  for c in (tostring(str or '')):gmatch('%d') do
-    v = v * 10ULL + tonumber(c)
-  end
-  return v
+  return a + math.floor(__SB_RNG_U01() * span) % span
 end
 love.math.setRandomState = function(state)
-  __SB_RNG_STATE[0] = sb_parse_u64(state)
+  if __SB_RNG_STASH and __SB_RNG_STASH[3] == state then
+    __SB_RNG_SET_STATE(__SB_RNG_STASH[1], __SB_RNG_STASH[2])
+  else
+    local v = math.floor(tonumber(state) or 0)
+    local hi = math.floor(v / 4294967296.0)
+    local lo = v - hi * 4294967296.0
+    __SB_RNG_SET_STATE(hi, lo)
+  end
   return true
 end
 love.math.getRandomState = function()
-  return tostring(__SB_RNG_STATE[0])
+  local hi, lo = __SB_RNG_STATE_HI(), __SB_RNG_STATE_LO()
+  __SB_RNG_STASH = { hi, lo, hi * 4294967296.0 + lo }
+  return __SB_RNG_STASH[3]
 end
 love.math.noise = function(x, y)
   -- Compact value noise with smoothstep interpolation: smooth, deterministic,
-  -- lattice-aligned — close enough for the game's three decorative call sites.
+  -- lattice-aligned - close enough for the game's three decorative call sites.
   local h1 = function(n)
     local z = math.floor(n) % 40503 + 1
     return (math.sin(z * 12.9898 + x * 78.233) * 43758.5453) % 1
@@ -333,44 +315,25 @@ love.math.noise = function(x, y)
   return v - 0.5
 end
 love.math.newRandomGenerator = function(seed)
-  local st = ffi_math.new('uint64_t[1]')
-  local function mix_in(v)
-    st[0] = st[0] + 0x9E3779B97F4A7C15ULL
-    local z = st[0] ~ (tonumber(v) or 0) * 0x2545F4914F6CDD1DULL
-    z = (z ~ (z >> 30)) * 0xBF58476D1CE4E5B9ULL
-    z = (z ~ (z >> 27)) * 0x94D049BB133111EBULL
-    st[0] = z ~ (z >> 31)
-  end
-  if seed ~= nil then mix_in(seed) else mix_in(__SB_RNG_STATE[0]) end
-  local function gen_u01()
-    local s = st[0]
-    s = s + 0x9E3779B97F4A7C15ULL
-    st[0] = s
-    local z = s
-    z = (z ~ (z >> 30)) * 0xBF58476D1CE4E5B9ULL
-    z = (z ~ (z >> 27)) * 0x94D049BB133111EBULL
-    return tonumber((z ~ (z >> 31)) >> 11) / 9007199254740992.0
-  end
-  local function gen_int(lo, hi)
-    if hi == nil then
-      hi = lo
-      lo = 1
-    end
-    local span = hi - lo + 1
-    if span <= 0 then return lo end
-    return lo + math.floor(gen_u01() * span) % span
-  end
+  local h = __SB_RNG_GEN_NEW(seed and tonumber(seed) or (0 / 0))
   local gen = {}
   gen.random = function(_, a, b)
-    if a == nil then return gen_u01() end
-    return gen_int(math.floor(tonumber(a) or 1), b and math.floor(tonumber(b)) or nil)
+    if a == nil then return __SB_RNG_GEN_U01(h) end
+    a = math.floor(tonumber(a) or 1)
+    if b == nil then
+      if a <= 1 then return 1 end
+      return 1 + math.floor(__SB_RNG_GEN_U01(h) * a) % a
+    end
+    b = math.floor(tonumber(b) or a)
+    if b < a then a, b = b, a end
+    local span = b - a + 1
+    if span <= 0 then return a end
+    return a + math.floor(__SB_RNG_GEN_U01(h) * span) % span
   end
   gen.randomNoSeed = gen.random
-  gen.setSeed = function(_, v) st[0] = (tonumber(v) or 1) * 0x2545F4914F6CDD1DULL end
-  gen.getSeed = function() return tonumber(st[0]) end
-  gen.getRandomSeed = function() return tonumber(st[0]) end
-  gen.setRandomState = function(_, s) st[0] = sb_parse_u64(s) end
-  gen.getRandomState = function() return tostring(st[0]) end
+  gen.setSeed = function(_, v) __SB_RNG_GEN_SEED(h, tonumber(v) or 1) end
+  gen.getSeed = function() return __SB_RNG_GEN_STATE(h) end
+  gen.getRandomSeed = gen.getSeed
   return setmetatable(gen, {__index = function() return noop end})
 end
 
@@ -464,6 +427,34 @@ return 'ok'
         i18n::sb_i18n_lua_chunk as *const () as usize,
     ))?;
 
+    // C3/RNG: love.math shims call these; the mixing lives in Rust because
+    // the device LuaJIT is a 5.1 parser (5.2 bitwise operators fail to load).
+    lua.eval(&format!(
+        r#"
+local ffi_rng = require('ffi')
+local cast = ffi_rng.cast
+__SB_RNG_U01        = cast('double (*)()', {})
+__SB_RNG_SET_SEED   = cast('void (*)(double)', {})
+__SB_RNG_STATE_HI   = cast('uint32_t (*)()', {})
+__SB_RNG_STATE_LO   = cast('uint32_t (*)()', {})
+__SB_RNG_SET_STATE  = cast('void (*)(uint32_t, uint32_t)', {})
+__SB_RNG_GEN_NEW    = cast('uint64_t (*)(double)', {})
+__SB_RNG_GEN_U01    = cast('double (*)(uint64_t)', {})
+__SB_RNG_GEN_SEED   = cast('void (*)(uint64_t, double)', {})
+__SB_RNG_GEN_STATE  = cast('double (*)(uint64_t)', {})
+return 'ok'
+"#,
+        crate::rng::sb_rng_u01 as *const () as usize,
+        crate::rng::sb_rng_set_seed as *const () as usize,
+        crate::rng::sb_rng_state_hi as *const () as usize,
+        crate::rng::sb_rng_state_lo as *const () as usize,
+        crate::rng::sb_rng_set_state as *const () as usize,
+        crate::rng::sb_rng_gen_new as *const () as usize,
+        crate::rng::sb_rng_gen_u01 as *const () as usize,
+        crate::rng::sb_rng_gen_seed as *const () as usize,
+        crate::rng::sb_rng_gen_state as *const () as usize,
+    ))?;
+
     install_render_bindings(lua)?;
     install_audio_bindings(lua)?;
     Ok(())
@@ -506,21 +497,24 @@ local function audio_source(h)
     play       = function() __SB_AUDIO_PLAY(h) end,
     stop       = function() __SB_AUDIO_STOP(h) end,
     pause      = function() __SB_AUDIO_PAUSE(h) end,
-    setVolume  = function(v)
-      v = tonumber(v) or 1
+    -- Method-call convention: the game calls src:setVolume(v) (62 colon
+    -- sites). function(v) bound SELF to v, tonumber(self)=nil -> volume
+    -- locked at 1 -> the BGM/SFX sliders changed nothing audibly.
+    setVolume  = function(a, b)
+      local v = tonumber(b ~= nil and b or a) or 1
       if last_vol ~= v then last_vol = v; __SB_AUDIO_VOL(h, v) end
     end,
-    setLooping = function(v)
-      local l = v and 1 or 0
+    setLooping = function(a, b)
+      local l = (b ~= nil and b or a) and 1 or 0
       if last_loop ~= l then last_loop = l; __SB_AUDIO_LOOP(h, l) end
     end,
     isPlaying  = function() return __SB_AUDIO_ISPLAY(h) ~= 0 end,
     getVolume  = function() return last_vol or 1 end,
-    setPitch   = function(v) __SB_AUDIO_PITCH(h, tonumber(v) or 1) end,
+    setPitch   = function(a, b) __SB_AUDIO_PITCH(h, tonumber(b ~= nil and b or a) or 1) end,
     getPitch   = function() return 1 end,
     -- play() keeps pos when the voice is mid-stream, so it doubles as resume.
     resume     = function() __SB_AUDIO_PLAY(h) end,
-    seek       = function(t) __SB_AUDIO_SEEK(h, tonumber(t) or 0) end,
+    seek       = function(a, b) __SB_AUDIO_SEEK(h, tonumber(b ~= nil and b or a) or 0) end,
     tell       = function() return __SB_AUDIO_TELL(h) end,
     getDuration= function() return __SB_AUDIO_DUR(h) end,
     clone      = function()
@@ -781,8 +775,14 @@ local font_meta = {{ __index = function(t, k)
     return function() return 1 end
   end
   if k == 'getWidth' then
-    return function(s)
-      local str = tostring(s or '')
+    -- Method-call convention: the game invokes font:getWidth(text) (760
+    -- colon-call sites). The previous closure was function(s), so a colon
+    -- call bound the FONT TABLE to s and measured tostring(font_table)
+    -- (~107px, constant per object) for every string - that constant is what
+    -- kept text_fit in scroll mode and misplaced pctRight - getWidth('100%').
+    -- Accept both conventions: (self, text) or (text).
+    return function(a, b)
+      local str = tostring((b ~= nil and b) or a or '')
       local fh = tonumber(t.__sb_font) or 0
       if fh ~= 0 and __SB_FONT_TEXT_WIDTH then
         local w = tonumber(__SB_FONT_TEXT_WIDTH(fh, str, #str)) or 0
@@ -800,7 +800,10 @@ local font_meta = {{ __index = function(t, k)
     -- LÖVE Font:getWrap(text, limit) -> wrapped lines, maxWidth. Used by the
     -- stove/notice blocks (src/ui/flow.lua:9640) which draw the lines
     -- manually. Greedy word wrap on the resolved atlas widths.
-    return function(text, limit)
+    return function(a, b, c)
+      -- (self, text, limit) or (text, limit)
+      local text = (b ~= nil and b) or a
+      local limit = (b ~= nil and c) or b
       local str = tostring(text or '')
       limit = tonumber(limit) or 0
       if limit <= 0 then return {{ str }}, #str * 9 end
