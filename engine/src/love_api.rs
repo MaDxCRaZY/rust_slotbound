@@ -268,6 +268,34 @@ end
 love.filesystem.getIdentity = function() return 'slotbound_full' end
 love.filesystem.getSaveDirectory = function() return '.' end
 love.filesystem.isFused = function() return false end
+-- The game loads every UI font as FileData: love.filesystem.read(fnt) ->
+-- newFileData(text, path) -> love.graphics.newFont(fileData)
+-- (src/ui/config.lua:1526-1547), and font_resolver.lua:182 calls
+-- fileData:getFilename(). Without this shim those fonts came back as
+-- handle-0 tables and every width-dependent layout (text_fit scroll flag,
+-- right-aligned "100%", bottom-icon gaps) used the fake #str*9 width.
+love.filesystem.newFileData = function(content, filename)
+  if type(content) ~= 'string' or type(filename) ~= 'string' or filename == '' then
+    return nil
+  end
+  -- NOTE: this Lua chunk is embedded as a plain raw Rust string (no Rust
+  -- format!), so single braces are literal here.
+  local fd = { __sb_fd = content, __sb_fd_path = filename }
+  return setmetatable(fd, { __index = function(t, k)
+    if k == 'getFilename' then
+      return function() return rawget(t, '__sb_fd_path') end
+    elseif k == 'getSize' then
+      return function() return #rawget(t, '__sb_fd') end
+    elseif k == 'getString' or k == 'getData' or k == 'getStringData' then
+      return function() return rawget(t, '__sb_fd') end
+    elseif k == 'getExtension' then
+      return function() return (rawget(t, '__sb_fd_path'):match('%.(%w+)$') or '') end
+    elseif k == 'typeOf' then
+      return function(_, s) return s == 'Data' or s == 'FileData' end
+    end
+    return noop
+  end})
+end
 love.filesystem.write = function() return true end
 
 love.audio.newSource = engine_obj
@@ -428,10 +456,15 @@ __SB_TEX_W = cast('uint32_t (*)(uint64_t)', {})
 __SB_TEX_H = cast('uint32_t (*)(uint64_t)', {})
 -- Agent B FFI: BMFont parsing + per-frame dynamic text capture.
 __SB_FONT_NEW = cast('uint64_t (*)(const char*, size_t)', {})
-__SB_TEXT_CAPTURE = cast('void (*)(const char*, size_t, uint64_t, float, float, float, float, float, float)', {})
+-- rot/sx/sy/ox/oy carry the LÖVE print block transform (menu-button labels
+-- print with a centred origin + labelScale; text_fit prints with fit scales).
+__SB_TEXT_CAPTURE = cast('void (*)(const char*, size_t, uint64_t, float, float, float, float, float, float, float, float, float, float, float)', {})
 -- Exact BMFont advance width so the game's right/centre-aligned labels land
 -- where it computes them (the #chars*size approximation overlapped "100%").
 __SB_FONT_TEXT_WIDTH = cast('float (*)(uint64_t, const char*, size_t)', {})
+-- BMFont `common lineHeight` in atlas pixels; LÖVE Font:getHeight() returns it
+-- and the game centres option rows on that value (main.lua:17192).
+__SB_FONT_LINE_HEIGHT = cast('float (*)(uint64_t)', {})
 -- Current font/colour tracked so print() can supply font handle and tint.
 __SB_CUR_FONT = nil
 __SB_CUR_COLOR = __SB_CUR_COLOR or {{ 1, 1, 1, 1 }}
@@ -555,8 +588,24 @@ end
 -- newFont(number) used to keep handle 0, which made every dynamic label
 -- invisible; map it to a real shipped .fnt atlas instead.
 local font_meta = {{ __index = function(t, k)
-  if k == 'getHeight' or k == 'getLineHeight' then
-    return function() return tonumber(t.__sb_size) or 12 end
+  if k == 'getHeight' then
+    return function()
+      -- LÖVE Font:getHeight() returns the font's line height in pixels. For
+      -- resolved BMFont atlases that is the fnt `common lineHeight` (8 for
+      -- every shipped Galmuri atlas); the game centres option rows on it
+      -- (main.lua:17192). Size-only fallback fonts approximate the default
+      -- TTF height with the requested size.
+      local fh = tonumber(t.__sb_font) or 0
+      if fh ~= 0 and __SB_FONT_LINE_HEIGHT then
+        local lh = tonumber(__SB_FONT_LINE_HEIGHT(fh)) or 0
+        if lh > 0 then return lh end
+      end
+      return tonumber(t.__sb_size) or 12
+    end
+  end
+  if k == 'getLineHeight' then
+    -- LÖVE getLineHeight() is the multiplier (default 1.0), not pixels.
+    return function() return 1 end
   end
   if k == 'getWidth' then
     return function(s)
@@ -572,6 +621,38 @@ local font_meta = {{ __index = function(t, k)
       -- (e.g. 88 -> 211 px for "100%"), pushing right-aligned volume readouts
       -- on top of the row captions (main.lua:17403).
       return #str * 9
+    end
+  end
+  if k == 'getWrap' then
+    -- LÖVE Font:getWrap(text, limit) -> wrapped lines, maxWidth. Used by the
+    -- stove/notice blocks (src/ui/flow.lua:9640) which draw the lines
+    -- manually. Greedy word wrap on the resolved atlas widths.
+    return function(text, limit)
+      local str = tostring(text or '')
+      limit = tonumber(limit) or 0
+      if limit <= 0 then return {{ str }}, #str * 9 end
+      local words = {{}}
+      for word in str:gmatch('%S+') do words[#words + 1] = word end
+      if #words == 0 then return {{ str }}, 0 end
+      local lines, width = {{}}, 0
+      local cur = nil
+      for _, word in ipairs(words) do
+        local cand = cur and (cur .. ' ' .. word) or word
+        local w = t:getWidth(cand)
+        if cur and w > limit then
+          lines[#lines + 1] = cur
+          if w > width then width = t:getWidth(cur) end
+          cur = word
+        else
+          cur = cand
+        end
+      end
+      if cur then
+        lines[#lines + 1] = cur
+        local lw = t:getWidth(cur)
+        if lw > width then width = lw end
+      end
+      return lines, width
     end
   end
   if k == 'getPadding' then return function() return 0, 0, 0, 0 end end
@@ -611,6 +692,25 @@ end
 
 love.graphics.newFont = function(a, b)
   local size = tonumber(b) or tonumber(a) or 12
+  -- FileData fonts (config.lua:1545 newFont(fileData)): resolve the recorded
+  -- game path under the root and parse the same on-disk .fnt. Keep the
+  -- requested size on the object for the size-only fallback height.
+  if type(a) == 'table' and rawget(a, '__sb_fd_path') then
+    local rel = tostring(rawget(a, '__sb_fd_path'))
+    local full = rel
+    if not full:match('^/') then full = SLOTBOUND_ROOT .. '/' .. full end
+    local probe = io.open(full, 'rb')
+    if probe then
+      probe:close()
+      local f = font_from_path(full, size)
+      if f.__sb_font ~= 0 then return f end
+    end
+    -- Path missing/unparseable: fall back to the universal shipped atlas so
+    -- the font still resolves to a real handle and real glyph widths.
+    local p = size_font_path()
+    if p then return font_from_path(p, size) end
+    return setmetatable({{ __sb_size = size, __sb_font = 0 }}, font_meta)
+  end
   if type(a) == 'number' then
     local p = size_font_path()
     if p then return font_from_path(p, a) end
@@ -748,19 +848,37 @@ love.graphics.draw = function(img, a, b, c, d, e, f, g, h8)
     tonumber(__SB_TEX_W(handle)) or 0, tonumber(__SB_TEX_H(handle)) or 0), __SB_DRAW_DIAG)
 end
 
-love.graphics.push = function(...) rec('push') end
-love.graphics.pop = function(...) rec('pop') end
+-- LÖVE push("all") saves the whole graphics state; the game relies on pop()
+-- restoring colour/font after state changes inside push blocks (e.g. the
+-- settings marquee sets the font inside push("all"), src/ui/widgets.lua:2169).
+-- Transform state is replayed by the renderer from the recorded stream; the
+-- Lua-visible colour/font are restored here.
+local __SB_GSTATE = {{}}
+love.graphics.push = function(...)
+  __SB_GSTATE[#__SB_GSTATE + 1] = {{ c = __SB_CUR_COLOR, f = __SB_CUR_FONT }}
+  rec('push')
+end
+love.graphics.pop = function(...)
+  local st = table.remove(__SB_GSTATE)
+  if st then
+    __SB_CUR_COLOR = st.c
+    __SB_CUR_FONT = st.f
+  end
+  rec('pop')
+end
 love.graphics.translate = function(x, y) rec('translate', x or 0, y or 0) end
 love.graphics.scale = function(x, y) rec('scale', x or 1, y == nil and x or y) end
 love.graphics.rotate = function(a) rec('rotate', a or 0) end
 love.graphics.origin = function() rec('origin') end
 
-local function print_rec(x, y, s, size)
-  x, y = tonumber(x) or 0, tonumber(y) or 0
-  local str = type(s) == 'string' and s or (s == nil and '' or tostring(s))
-  -- Keep the existing recorded primitive intact for the command stream.
+-- One captured text line. `rec('print')` and `__SB_TEXT_CAPTURE` are emitted
+-- 1:1 per line so the renderer's positional pairing (render_text pairs the
+-- capture queue with the print command contexts by index) stays intact.
+-- rot/sx/sy/ox/oy carry the LÖVE print block transform; the renderer applies
+-- T(x,y)*R(rot)*S(sx,sy)*T(-ox,-oy) to the glyph run (mainmenu.lua:911 centres
+-- button labels with ox = rawTextW*0.5 and a label scale).
+local function print_line(x, y, str, size, rot, sx, sy, ox, oy)
   rec('print', x, y, #str, size or 12)
-  -- Also capture the real string into Agent B's per-frame text queue.
   local fh = 0
   if type(__SB_CUR_FONT) == 'table' then fh = tonumber(__SB_CUR_FONT.__sb_font) or 0 end
   -- A font created before the shim was installed (or from a FileData object)
@@ -777,7 +895,9 @@ local function print_rec(x, y, s, size)
   local col = __SB_CUR_COLOR or {{ 1, 1, 1, 1 }}
   __SB_TEXT_CAPTURE(str, #str, fh, x, y,
     tonumber(col[1]) or 1, tonumber(col[2]) or 1,
-    tonumber(col[3]) or 1, tonumber(col[4]) or 1)
+    tonumber(col[3]) or 1, tonumber(col[4]) or 1,
+    tonumber(rot) or 0, tonumber(sx) or 1, tonumber(sy) or 1,
+    tonumber(ox) or 0, tonumber(oy) or 0)
   diag(string.format('T|%s|%d|%.1f|%.1f|%.3f|%.3f|%.3f|%.3f|%s',
     (str:gsub('|', '/')):sub(1, 120), fh, x, y,
     tonumber(col[1]) or 1, tonumber(col[2]) or 1,
@@ -785,9 +905,75 @@ local function print_rec(x, y, s, size)
     tostring(type(__SB_CUR_FONT) == 'table' and __SB_CUR_FONT.__sb_path or nil)),
     __SB_TEXT_DIAG)
 end
-love.graphics.print = function(s, x, y, ...) print_rec(x, y, s, 12) end
-love.graphics.printf = function(s, x, y, limit, align, ...)
-  print_rec(x, y, s, 12)
+
+-- Current font line height in pixels: the BMFont lineHeight for resolved
+-- atlases (8 for the shipped Galmuri fonts), the requested size otherwise.
+local function cur_font_line_height()
+  if type(__SB_CUR_FONT) == 'table' and type(__SB_CUR_FONT.getHeight) == 'function' then
+    local ok, h = pcall(__SB_CUR_FONT.getHeight, __SB_CUR_FONT)
+    if ok and tonumber(h) and tonumber(h) > 0 then return tonumber(h) end
+  end
+  return 12
+end
+
+local function print_rec(x, y, s, rot, sx, sy, ox, oy)
+  x, y = tonumber(x) or 0, tonumber(y) or 0
+  local str = type(s) == 'string' and s or (s == nil and '' or tostring(s))
+  local size = (type(__SB_CUR_FONT) == 'table' and tonumber(__SB_CUR_FONT.__sb_size)) or 12
+  -- LÖVE draws embedded newlines as separate lines with line-height spacing;
+  -- capturing them as one string previously hit the unknown-glyph path and
+  -- concatenated the lines.
+  if str:find('\n', 1, true) then
+    local lh = cur_font_line_height()
+    local line_no = 0
+    for line in (str .. '\n'):gmatch('([^\n]*)\n') do
+      print_line(x, y + line_no * lh, line, size, rot, sx, sy, ox, oy)
+      line_no = line_no + 1
+    end
+    return
+  end
+  print_line(x, y, str, size, rot, sx, sy, ox, oy)
+end
+
+love.graphics.print = function(s, x, y, rot, sx, sy, ox, oy)
+  print_rec(x, y, s, rot, sx, sy, ox, oy)
+end
+
+-- LÖVE printf(s, x, y, limit, align): draw text aligned inside [x, x+limit].
+-- The game uses only "center" and "left" (18 printf sites; GROUND-TRUTH.md §6)
+-- and centres most labels through print origin args instead. Right-aligned
+-- readouts are computed manually via getWidth (main.lua:17403), so "right"
+-- is implemented the same way for completeness. Multi-line text wraps are not
+-- produced by the game through printf (it wraps via getWrap + explicit loops).
+love.graphics.printf = function(s, x, y, limit, align, rot, sx, sy, ox, oy)
+  x, y = tonumber(x) or 0, tonumber(y) or 0
+  limit = tonumber(limit) or 0
+  local str = type(s) == 'string' and s or (s == nil and '' or tostring(s))
+  if limit <= 0 or (align ~= 'center' and align ~= 'right') then
+    return print_rec(x, y, str, rot, sx, sy, ox, oy)
+  end
+  local sxv, syv = tonumber(sx) or 1, tonumber(sy) or 1
+  local lh = cur_font_line_height()
+  local line_no = 0
+  for line in (str .. '\n'):gmatch('([^\n]*)\n') do
+    local w = 0
+    if type(__SB_CUR_FONT) == 'table' and type(__SB_CUR_FONT.getWidth) == 'function' then
+      local ok, lw = pcall(__SB_CUR_FONT.getWidth, __SB_CUR_FONT, line)
+      -- Align on the UNSCALED width; the sx/sy block scale applies afterwards
+      -- (LÖVE alignment happens in transform-local units).
+      if ok and tonumber(lw) then w = tonumber(lw) end
+    end
+    local px = x
+    if align == 'center' then
+      px = x + math.floor((limit - w) * 0.5 + 0.5)
+    else
+      px = x + limit - w
+    end
+    print_line(px, y + line_no * lh, line,
+      (type(__SB_CUR_FONT) == 'table' and tonumber(__SB_CUR_FONT.__sb_size)) or 12,
+      rot, sxv, syv, ox, oy)
+    line_no = line_no + 1
+  end
 end
 
 -- lib.rs installs its own `setCanvas` recorder AFTER this function runs. Wrap it
@@ -844,6 +1030,7 @@ return 'ok'
         crate::render::sb_font_new as *const () as usize,
         crate::render::sb_text_capture as *const () as usize,
         crate::render::sb_font_text_width as *const () as usize,
+        crate::render::sb_font_line_height as *const () as usize,
     ))?;
     Ok(())
 }

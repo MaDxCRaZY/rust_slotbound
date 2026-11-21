@@ -403,6 +403,16 @@ pub struct TextDraw {
     pub x: f32,
     pub y: f32,
     pub color: [f32; 4],
+    /// LÖVE `love.graphics.print(text, x, y, rotation, sx, sy, ox, oy)` block
+    /// transform. The game's menu-button labels pass a scale + a centred origin
+    /// (mainmenu.lua:911 `print(t, x, y, 0, labelScale, labelScale,
+    /// rawTextW*0.5, 0)`), and text_fit consumers print with the fit scale, so
+    /// dropping these made labels oversized and off-centre.
+    pub rot: f32,
+    pub sx: f32,
+    pub sy: f32,
+    pub ox: f32,
+    pub oy: f32,
 }
 
 static TEXT_QUEUE: OnceLock<Mutex<Vec<TextDraw>>> = OnceLock::new();
@@ -493,13 +503,28 @@ pub extern "C" fn sb_font_text_width(font: u64, text: *const u8, len: usize) -> 
 pub extern "C" fn sb_text_capture(
     text: *const u8, text_len: usize, font: u64,
     x: f32, y: f32, r: f32, g: f32, b: f32, a: f32,
+    rot: f32, sx: f32, sy: f32, ox: f32, oy: f32,
 ) {
     if text.is_null() || text_len == 0 || text_len > 1 << 16 { return; }
     let bytes = unsafe { std::slice::from_raw_parts(text, text_len) };
     let s = match std::str::from_utf8(bytes) { Ok(v) => v.to_string(), Err(_) => return };
     text_queue().lock().unwrap().push(TextDraw {
         text: s, font, x, y, color: [r, g, b, a],
+        rot, sx: if sx != 0.0 { sx } else { 1.0 },
+        sy: if sy != 0.0 { sy } else { 1.0 },
+        ox, oy,
     });
+}
+
+/// `sb_font_line_height` — the BMFont `common lineHeight` in atlas pixels
+/// (8 for every shipped Galmuri atlas). LÖVE's `Font:getHeight()` returns this,
+/// and the game centres option rows on it (main.lua:17192
+/// `var_420_6 = font:getHeight()`), so reporting the requested size instead
+/// shifted every settings label up by (size - lineHeight) / 2.
+#[unsafe(no_mangle)]
+pub extern "C" fn sb_font_line_height(font: u64) -> f32 {
+    let store = font_store().lock().unwrap();
+    store.fonts.get(&font).map(|f| f.line_height.max(1) as f32).unwrap_or(0.0)
 }
 
 /// `sb_tex_declare` — declare an image by path with an IHDR-sized read only.
@@ -1339,6 +1364,14 @@ mod imp {
                 let mut pen_x = 0.0f32;
                 let mut glyphs = 0usize;
                 let mut first_screen = (0.0f32, 0.0f32);
+                // LÖVE print block transform: T(x,y) * R(rot) * S(sx,sy) * T(-ox,-oy),
+                // then glyphs advance inside that block. Origin applies to the whole
+                // text run (mainmenu.lua:911 centres labels with ox = rawTextW*0.5).
+                let block = Mat::translate(td.x, td.y)
+                    .mul(if td.rot != 0.0 { Mat::rotate(td.rot) } else { Mat::identity() })
+                    .mul(if td.sx != 1.0 || td.sy != 1.0 { Mat::scale(td.sx, td.sy) } else { Mat::identity() })
+                    .mul(if td.ox != 0.0 || td.oy != 0.0 { Mat::translate(-td.ox, -td.oy) } else { Mat::identity() });
+                let block_m = c.m.mul(block);
                 for ch in td.text.chars() {
                     let cp = ch as u32;
                     if let Some(g) = font.glyphs.get(&cp) {
@@ -1351,9 +1384,9 @@ mod imp {
                                 g.width as f32 / aw,
                                 g.height as f32 / ah,
                             ];
-                            let local = Mat::translate(td.x + pen_x + g.xoffset as f32,
-                                                       td.y + g.yoffset as f32);
-                            let m = c.m.mul(local);
+                            let local = Mat::translate(pen_x + g.xoffset as f32,
+                                                       g.yoffset as f32);
+                            let m = block_m.mul(local);
                             if glyphs == 0 {
                                 first_screen = (m.tx, m.ty);
                             }
@@ -1735,13 +1768,16 @@ char id=0x4e2d x=20 y=4 width=11 height=11 xoffset=0 yoffset=1 xadvance=12 page=
         q.clear();
         drop(q);
         let s = "SlotBound 1.0 — Telegram";
-        sb_text_capture(s.as_ptr(), s.len(), 42, 10.0, 20.0, 0.1, 0.2, 0.3, 0.4);
+        sb_text_capture(s.as_ptr(), s.len(), 42, 10.0, 20.0, 0.1, 0.2, 0.3, 0.4,
+                        0.0, 2.0, 2.0, 12.0, 0.0);
         let q = text_queue().lock().unwrap();
         assert_eq!(q.len(), 1);
         assert_eq!(q[0].text, s);
         assert_eq!(q[0].font, 42);
         assert_eq!((q[0].x, q[0].y), (10.0, 20.0));
         assert_eq!(q[0].color, [0.1, 0.2, 0.3, 0.4]);
+        assert_eq!((q[0].sx, q[0].sy, q[0].ox, q[0].oy), (2.0, 2.0, 12.0, 0.0));
+        assert_eq!(q[0].rot, 0.0);
         drop(q);
         text_queue().lock().unwrap().clear();
     }

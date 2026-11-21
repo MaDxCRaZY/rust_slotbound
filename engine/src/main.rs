@@ -301,6 +301,10 @@ fn main() -> anyhow::Result<()> {
         Command::DiagScript { root, script } => {
             let mut lua = lua_vm::Lua::new()?;
             love_api::install(&mut lua, &root)?;
+            // The draw/text recorder (rec + __sb_drain_draws) is part of the
+            // diagnosable surface: probe scripts assert on the captured
+            // command stream exactly like the renderer consumes it.
+            install_draw_recorder(&mut lua)?;
             lua.eval(&format!("assert(loadfile('{}'))()", conf_lua(&root)))?;
             lua.eval("if love.conf then love.conf({window={},modules={}}) end")?;
             lua.eval(&format!("assert(loadfile('{}'))()", main_lua(&root)))?;
