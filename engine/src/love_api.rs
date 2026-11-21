@@ -1027,6 +1027,25 @@ end
 -- Transform state is replayed by the renderer from the recorded stream; the
 -- Lua-visible colour/font are restored here.
 local __SB_GSTATE = {{}}
+
+-- LÖVE vector shapes (278 game call sites: option rings, arrows, glow discs).
+-- Captured as CSV; render.rs fans/strokes them with the active transform.
+love.graphics.circle = function(mode, x, y, r, seg)
+  rec('circle', tostring(mode or 'fill'), x or 0, y or 0, r or 0, seg or 0)
+end
+love.graphics.ellipse = function(mode, x, y, rx, ry, seg)
+  rec('ellipse', tostring(mode or 'fill'), x or 0, y or 0, rx or 0, ry or 0, seg or 0)
+end
+love.graphics.arc = function(mode, x, y, r, a0, a1, seg)
+  rec('arc', tostring(mode or 'fill'), x or 0, y or 0, r or 0, a0 or 0, a1 or 0, seg or 0)
+end
+love.graphics.line = function(...)
+  rec('line', ...)
+end
+love.graphics.polygon = function(mode, ...)
+  rec('polygon', tostring(mode or 'fill'), ...)
+end
+
 love.graphics.push = function(...)
   __SB_GSTATE[#__SB_GSTATE + 1] = {{ c = __SB_CUR_COLOR, f = __SB_CUR_FONT }}
   rec('push')
