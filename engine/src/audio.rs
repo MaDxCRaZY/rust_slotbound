@@ -50,10 +50,11 @@ fn alog(prio: c_int, msg: &str) {
 // ---------------------------------------------------------------------------
 // Mixer state
 // ---------------------------------------------------------------------------
+#[derive(Clone)]
 struct Voice {
     id: u64,
     path: Option<String>, // kept until the first play() decodes it in a worker
-    pcm: Arc<Vec<f32>>,   // interleaved stereo, -1.0..1.0, at `rate`
+    pcm: Arc<Mutex<Vec<f32>>>, // interleaved stereo, -1.0..1.0, at `rate`
     frames: usize,        // stereo frame count (0 until decoded)
     rate: f64,
     pos: f64,             // fractional stereo frame index
@@ -306,10 +307,11 @@ fn mix_frame(voices: &mut [Voice], master: f32) -> (f32, f32) {
         let frac = (v.pos - i as f64) as f32;
         let i0 = i.min(v.frames - 1);
         let i1 = if v.looping { (i0 + 1) % v.frames } else { (i0 + 1).min(v.frames - 1) };
-        let l0 = v.pcm[i0 * 2];
-        let r0 = v.pcm[i0 * 2 + 1];
-        let l1 = v.pcm[i1 * 2];
-        let r1 = v.pcm[i1 * 2 + 1];
+        let buf = v.pcm.lock().unwrap();
+        let l0 = buf[i0 * 2];
+        let r0 = buf[i0 * 2 + 1];
+        let l1 = buf[i1 * 2];
+        let r1 = buf[i1 * 2 + 1];
         l += (l0 + (l1 - l0) * frac) * v.volume;
         r += (r0 + (r1 - r0) * frac) * v.volume;
 
@@ -459,11 +461,118 @@ pub extern "C" fn sb_audio_new(path: *const u8, len: usize) -> u64 {
         let id = s.next_id;
         s.next_id += 1;
         s.voices.push(Voice {
-            id, path: Some(name), pcm: Arc::new(Vec::new()), frames: 0,
+            id, path: Some(name), pcm: Arc::new(Mutex::new(Vec::new())), frames: 0,
             rate: 48_000.0, pos: 0.0, volume: 1.0,
             looping: false, playing: false, loading: false, want_play: false,
         });
         id
+    })
+}
+
+/// `sb_audio_new_pcm` — allocate an in-memory procedural voice for
+/// `love.sound.newSoundData` (mono 16-bit synth sources; the mixer upmixes by
+/// writing both stereo lanes). Registered stopped; Lua fills samples via
+/// `sb_audio_pcm_set` and plays it like any decoded voice.
+#[unsafe(no_mangle)]
+pub extern "C" fn sb_audio_new_pcm(frames: usize, rate: f32, channels: u32) -> u64 {
+    if frames == 0 || frames > 48_000 * 60 || !(8_000.0..=192_000.0).contains(&rate) {
+        return 0;
+    }
+    let _ = channels; // the game synthesises mono; the stereo buffer is shared
+    with_state(|s| {
+        let id = s.next_id;
+        s.next_id += 1;
+        s.voices.push(Voice {
+            id, path: None,
+            pcm: Arc::new(Mutex::new(vec![0.0f32; frames * 2])),
+            frames, rate: rate as f64, pos: 0.0,
+            volume: 1.0, looping: false, playing: false,
+            loading: false, want_play: false,
+        });
+        id
+    })
+}
+
+/// `sb_audio_pcm_set` — write one (mono) sample; the game's synth fills
+/// buffers sample-by-sample (procedural_audio.lua `:setSample(i, v)`).
+#[unsafe(no_mangle)]
+pub extern "C" fn sb_audio_pcm_set(id: u64, i: usize, v: f32) {
+    with_state(|s| {
+        if let Some(voice) = s.voices.iter_mut().find(|v| v.id == id) {
+            if i < voice.frames {
+                let c = v.clamp(-1.0, 1.0);
+                let mut buf = voice.pcm.lock().unwrap();
+                buf[i * 2] = c;
+                buf[i * 2 + 1] = c;
+            }
+        }
+    });
+}
+
+/// `sb_audio_pcm_get` — read back one (mono) sample for SoundData:getSample.
+#[unsafe(no_mangle)]
+pub extern "C" fn sb_audio_pcm_get(id: u64, i: usize) -> f32 {
+    with_state(|s| {
+        s.voices.iter().find(|v| v.id == id).and_then(|voice| {
+            if i < voice.frames { Some(voice.pcm.lock().unwrap()[i * 2]) } else { None }
+        })
+    })
+    .unwrap_or(0.0)
+}
+
+/// `sb_audio_set_pitch` — real playback-rate pitch shift; the mixer already
+/// resamples with linear interpolation (`pos += rate / 48_000`).
+#[unsafe(no_mangle)]
+pub extern "C" fn sb_audio_set_pitch(id: u64, pitch: f32) {
+    with_state(|s| {
+        if let Some(voice) = s.voices.iter_mut().find(|v| v.id == id) {
+            voice.rate = 48_000.0 * pitch.clamp(0.25, 4.0) as f64;
+        }
+    });
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn sb_audio_tell(id: u64) -> f64 {
+    with_state(|s| {
+        s.voices.iter().find(|v| v.id == id).map(|v| v.pos / v.rate).unwrap_or(0.0)
+    })
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn sb_audio_seek(id: u64, seconds: f64) {
+    with_state(|s| {
+        if let Some(voice) = s.voices.iter_mut().find(|v| v.id == id) {
+            voice.pos = seconds.max(0.0) * voice.rate;
+        }
+    });
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn sb_audio_duration(id: u64) -> f64 {
+    with_state(|s| {
+        s.voices.iter().find(|v| v.id == id).map(|v| v.frames as f64 / v.rate).unwrap_or(0.0)
+    })
+}
+
+/// `sb_audio_clone` — LÖVE `Source:clone()`: a fresh, stopped voice sharing
+/// the PCM buffer (synth sources are fully written before cloning).
+#[unsafe(no_mangle)]
+pub extern "C" fn sb_audio_clone(id: u64) -> u64 {
+    with_state(|s| {
+        let src = s.voices.iter().find(|v| v.id == id).cloned();
+        if let Some(mut voice) = src {
+            let id = s.next_id;
+            s.next_id += 1;
+            voice.id = id;
+            voice.pos = 0.0;
+            voice.playing = false;
+            voice.want_play = false;
+            voice.loading = false;
+            s.voices.push(voice);
+            id
+        } else {
+            0
+        }
     })
 }
 
@@ -500,7 +609,7 @@ pub extern "C" fn sb_audio_play(id: u64) {
                         v.loading = false;
                         match decoded {
                             Some((pcm, frames, rate)) => {
-                                v.pcm = Arc::new(pcm);
+                                v.pcm = Arc::new(Mutex::new(pcm));
                                 v.frames = frames;
                                 v.rate = rate as f64;
                                 v.playing = v.want_play;
@@ -605,7 +714,7 @@ mod tests {
 
     #[test]
     fn mixer_advances_and_stops_finite_voice() {
-        let pcm = Arc::new(vec![1.0f32, 0.0, 0.5, 0.0]);
+        let pcm = Arc::new(Mutex::new(vec![1.0f32, 0.0, 0.5, 0.0]));
         let mut voices = vec![Voice {
             id: 1, path: None, pcm, frames: 2, rate: 48_000.0, pos: 0.0,
             volume: 1.0, looping: false, playing: true,

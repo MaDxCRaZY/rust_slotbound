@@ -486,6 +486,14 @@ __SB_AUDIO_LOOP     = cast('void (*)(uint64_t, int32_t)', {})
 __SB_AUDIO_ISPLAY   = cast('int32_t (*)(uint64_t)', {})
 __SB_AUDIO_MASTER   = cast('void (*)(float)', {})
 __SB_AUDIO_STOPALL  = cast('void (*)()', {})
+__SB_AUDIO_NEW_PCM  = cast('uint64_t (*)(uint64_t, float, uint32_t)', {})
+__SB_AUDIO_PCM_SET  = cast('void (*)(uint64_t, size_t, float)', {})
+__SB_AUDIO_PCM_GET  = cast('float (*)(uint64_t, size_t)', {})
+__SB_AUDIO_PITCH    = cast('void (*)(uint64_t, float)', {})
+__SB_AUDIO_TELL     = cast('double (*)(uint64_t)', {})
+__SB_AUDIO_SEEK     = cast('void (*)(uint64_t, double)', {})
+__SB_AUDIO_DUR      = cast('double (*)(uint64_t)', {})
+__SB_AUDIO_CLONE    = cast('uint64_t (*)(uint64_t)', {})
 
 local function audio_source(h)
   -- Cache the method closures ONCE per source. The previous __index allocated a
@@ -508,6 +516,18 @@ local function audio_source(h)
     end,
     isPlaying  = function() return __SB_AUDIO_ISPLAY(h) ~= 0 end,
     getVolume  = function() return last_vol or 1 end,
+    setPitch   = function(v) __SB_AUDIO_PITCH(h, tonumber(v) or 1) end,
+    getPitch   = function() return 1 end,
+    -- play() keeps pos when the voice is mid-stream, so it doubles as resume.
+    resume     = function() __SB_AUDIO_PLAY(h) end,
+    seek       = function(t) __SB_AUDIO_SEEK(h, tonumber(t) or 0) end,
+    tell       = function() return __SB_AUDIO_TELL(h) end,
+    getDuration= function() return __SB_AUDIO_DUR(h) end,
+    clone      = function()
+      local nh = tonumber(__SB_AUDIO_CLONE(h)) or 0
+      if nh == 0 then return nil end
+      return audio_source(nh)
+    end,
     getType    = function() return 'static' end,
   }}
   return setmetatable({{ __sb_audio = h }}, {{ __index = methods }})
@@ -516,6 +536,9 @@ end
 love.audio = love.audio or {{}}
 love.audio.newSource = function(p, kind)
   if type(p) == 'table' and p.__sb_audio then return p end
+  -- Procedural sources: love.sound.newSoundData(...) fills a real mixer voice
+  -- (sb_audio_new_pcm); the game then plays it with the normal method set.
+  if type(p) == 'table' and p.__sb_pcm_id then return audio_source(p.__sb_pcm_id) end
   if type(p) ~= 'string' or p == '' then return nil end
   local full = p
   if not full:match('^/') then full = SLOTBOUND_ROOT .. '/' .. full end
@@ -525,6 +548,39 @@ love.audio.newSource = function(p, kind)
 end
 love.audio.setVolume = function(v) __SB_AUDIO_MASTER(tonumber(v) or 1) end
 love.audio.stop = function() __SB_AUDIO_STOPALL() end
+
+-- love.sound.newSoundData(frames, rate, bits, channels) -> SoundData backed by
+-- a real mixer voice buffer; procedural_audio.lua synthesises UI/battle SFX
+-- with setSample() and then plays them through newSource(sd, 'static').
+love.sound = love.sound or {{}}
+love.sound.newSoundData = function(frames, rate, bits, channels)
+  local h = tonumber(__SB_AUDIO_NEW_PCM(
+    tonumber(frames) or 0, tonumber(rate) or 44100, tonumber(channels) or 1)) or 0
+  if h == 0 then return nil end
+  local sd = {{ __sb_pcm_id = h }}
+  return setmetatable(sd, {{
+    __index = function(t, k)
+      if k == 'setSample' then
+        return function(_, i, v) __SB_AUDIO_PCM_SET(h, tonumber(i) or 0, tonumber(v) or 0) end
+      elseif k == 'getSample' then
+        return function(_, i) return __SB_AUDIO_PCM_GET(h, tonumber(i) or 0) end
+      elseif k == 'getSampleCount' then
+        return function() return math.floor(tonumber(frames) or 0) end
+      elseif k == 'getSampleRate' then
+        return function() return tonumber(rate) or 44100 end
+      elseif k == 'getChannels' then
+        return function() return tonumber(channels) or 1 end
+      elseif k == 'getBitDepth' then
+        return function() return tonumber(bits) or 16 end
+      elseif k == 'typeOf' then
+        return function(_, s) return s == 'SoundData' or s == 'Data' end
+      end
+      -- Unknown keys MUST be nil: newSource() probes `p.__sb_audio` first and
+      -- a truthy fallback would make it treat the SoundData itself as a source.
+      return nil
+    end,
+  }})
+end
 return 'ok'
 "#,
         crate::audio::sb_audio_new as *const () as usize,
@@ -536,6 +592,14 @@ return 'ok'
         crate::audio::sb_audio_is_playing as *const () as usize,
         crate::audio::sb_audio_set_master as *const () as usize,
         crate::audio::sb_audio_stop_all as *const () as usize,
+        crate::audio::sb_audio_new_pcm as *const () as usize,
+        crate::audio::sb_audio_pcm_set as *const () as usize,
+        crate::audio::sb_audio_pcm_get as *const () as usize,
+        crate::audio::sb_audio_set_pitch as *const () as usize,
+        crate::audio::sb_audio_tell as *const () as usize,
+        crate::audio::sb_audio_seek as *const () as usize,
+        crate::audio::sb_audio_duration as *const () as usize,
+        crate::audio::sb_audio_clone as *const () as usize,
     ))?;
     Ok(())
 }
