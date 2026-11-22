@@ -116,6 +116,17 @@ love.graphics.setColor = function(a, b, c, d)
   rec('setColor', a or 1, b or 1, c or 1, d or 1)
 end
 love.graphics.clear = function(...) rec('clear', ...) end
+-- LÖVE setBlendMode drives the real glBlendFunc; the master->screen composite
+-- uses ("replace","premultiplied") (main.lua:1181) and the menu path
+-- ("alpha","alphamultiply") (screen.lua:289). getBlendMode returns the tracked
+-- state for game logic that reads it back.
+__SB_BLEND = { 'alpha', 'alphamultiply' }
+love.graphics.setBlendMode = function(mode, multiply)
+  __SB_BLEND[1] = tostring(mode or 'alpha')
+  __SB_BLEND[2] = tostring(multiply or 'alphamultiply')
+  rec('blend', __SB_BLEND[1], __SB_BLEND[2])
+end
+love.graphics.getBlendMode = function() return __SB_BLEND[1], __SB_BLEND[2] end
 love.graphics.rectangle = function(...) rec('rectangle', ...) end
 -- LÖVE line width (default 1): drives rectangle("line") outline stroke width.
 __SB_LINE_WIDTH = 1
@@ -905,14 +916,22 @@ fn android_main(app: AndroidApp) {
                         diag_dumped = true;
                         dump_draw_diag(&mut lua, "/sdcard/Android/data/com.slotbound.engine/files/agentD-drawdiag-menu.txt");
                     }
+                    // Rolling draw-stream dump every 1800 frames (~15 s at
+                    // 120 fps): captures whatever screen is live, including
+                    // the battle, without needing an F9 key.
+                    if frames % 1800 == 0 && frames > 0 {
+                        dump_draw_diag(&mut lua, "/sdcard/Android/data/com.slotbound.engine/files/agentD-drawdiag-roll.txt");
+
+                    }
                     if frames % 120 == 0 {
                         let (mut colors, mut clears, mut rects) = (0usize, 0usize, 0usize);
                         for d in &draws {
                             match d {
                                 render::DrawCommand::SetColor { .. } => colors += 1,
-                                render::DrawCommand::Clear => clears += 1,
+                                render::DrawCommand::Clear { .. } => clears += 1,
                                 render::DrawCommand::Rectangle { .. } => rects += 1,
                                 render::DrawCommand::Shape { .. } => rects += 1,
+                                render::DrawCommand::Blend { .. } => rects += 1,
                                 render::DrawCommand::PushCanvas | render::DrawCommand::PopCanvas => {}
                             }
                         }
