@@ -5,6 +5,8 @@ mod audio;
 mod headless;
 mod lua_vm;
 mod love_api;
+#[path = "rng.rs"]
+mod rng;
 mod render;
 
 use std::path::PathBuf;
