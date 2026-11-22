@@ -32,8 +32,16 @@ pub extern "C" fn sb_tex_new_image(path: *const c_char, len: usize) -> u64 {
 }
 
 #[unsafe(no_mangle)]
-pub extern "C" fn sb_tex_new_canvas(w: u32, h: u32) -> u64 {
-    crate::render::declare_canvas(w.max(1), h.max(1))
+pub extern "C" fn sb_tex_new_canvas(w: u32, h: u32, dpi: f32) -> u64 {
+    crate::render::declare_canvas(w.max(1), h.max(1), dpi)
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn sb_tex_dpi(handle: u64) -> f32 {
+    match crate::render::texture_store().lock().unwrap().textures.get(&handle) {
+        Some(t) if t.is_canvas && t.dpi_scale > 0.0 => t.dpi_scale,
+        _ => 1.0,
+    }
 }
 
 #[unsafe(no_mangle)]
@@ -630,9 +638,10 @@ local function diag(line, t)
   if #t < 3000 then t[#t + 1] = line end
 end
 __SB_NEW_IMAGE = cast('uint64_t (*)(const char*, size_t)', {})
-__SB_NEW_CANVAS = cast('uint64_t (*)(uint32_t, uint32_t)', {})
+__SB_NEW_CANVAS = cast('uint64_t (*)(uint32_t, uint32_t, float)', {})
 __SB_TEX_W = cast('uint32_t (*)(uint64_t)', {})
 __SB_TEX_H = cast('uint32_t (*)(uint64_t)', {})
+__SB_TEX_DPI = cast('float (*)(uint64_t)', {})
 -- Agent B FFI: BMFont parsing + per-frame dynamic text capture.
 __SB_FONT_NEW = cast('uint64_t (*)(const char*, size_t)', {})
 -- rot/sx/sy/ox/oy carry the LÖVE print block transform (menu-button labels
@@ -677,6 +686,30 @@ local function drawable_object(handle)
       return function() return tonumber(__SB_TEX_H(handle)) end
     elseif k == 'getDimensions' then
       return function() return tonumber(__SB_TEX_W(handle)), tonumber(__SB_TEX_H(handle)) end
+    elseif k == 'getDPIScale' then
+      -- GameplayCanvas.getDensity (screen.lua:131-143) pcall-calls this; the
+      -- generic get* fallback returned 1 for a dpiscale=4.5 canvas, so
+      -- canvasMatches (screen.lua:160-181) failed and `ensure` recreated the
+      -- gameplay canvas on every updateScreenScale, and
+      -- __slotGameplayCanvasDensity collapsed to 1 instead of the PC 4.5.
+      return function() return tonumber(__SB_TEX_DPI(handle)) or 1 end
+    elseif k == 'getPixelDimensions' then
+      -- screen.lua:172-178 requires these to equal floor(W*d+0.5), floor(H*d+0.5).
+      return function()
+        local d = tonumber(__SB_TEX_DPI(handle)) or 1
+        return math.floor(tonumber(__SB_TEX_W(handle)) * d + 0.5),
+               math.floor(tonumber(__SB_TEX_H(handle)) * d + 0.5)
+      end
+    elseif k == 'getPixelWidth' then
+      return function()
+        local d = tonumber(__SB_TEX_DPI(handle)) or 1
+        return math.floor(tonumber(__SB_TEX_W(handle)) * d + 0.5)
+      end
+    elseif k == 'getPixelHeight' then
+      return function()
+        local d = tonumber(__SB_TEX_DPI(handle)) or 1
+        return math.floor(tonumber(__SB_TEX_H(handle)) * d + 0.5)
+      end
     elseif k == 'release' or k == 'setFilter' or k == 'setWrap' or k == 'setMipmapRange' then
       return function() end
     elseif k == 'getType' then
@@ -704,7 +737,7 @@ love.graphics.newImage = function(p)
       end
     end
     -- Procedurally generated ImageData: allocate a same-sized GPU texture.
-    local hh = tonumber(__SB_NEW_CANVAS(w, h))
+    local hh = tonumber(__SB_NEW_CANVAS(w, h, 1.0))
     if hh and hh ~= 0 then
       __SB_TEX_PATHS[hh] = string.format('procedural:%dx%d', w, h)
       return drawable_object(hh)
@@ -745,9 +778,14 @@ end
 love.graphics.newCanvas = function(w, h, opts)
   w = math.max(1, math.floor(tonumber(w) or 1))
   h = math.max(1, math.floor(tonumber(h) or 1))
-  local handle = tonumber(__SB_NEW_CANVAS(w, h))
+  -- LÖVE dpiscale option (screen.lua:186-200 passes it; canvasMatches compares
+  -- getPixelDimensions() to W*d/H*d). The Rust side allocates the FBO at the
+  -- physical size and keeps the logical dims in drawable_object.
+  local d = tonumber(opts and opts.dpiscale) or 1
+  if not (d > 0) then d = 1 end
+  local handle = tonumber(__SB_NEW_CANVAS(w, h, d))
   if not handle or handle == 0 then return nil end
-  __SB_TEX_PATHS[handle] = string.format('canvas:%dx%d', w, h)
+  __SB_TEX_PATHS[handle] = string.format('canvas:%dx%d@%s', w, h, tostring(d))
   return drawable_object(handle)
 end
 
@@ -985,7 +1023,7 @@ local function handle_of(o)
   -- Canvas/ImageData-like object carrying only explicit dimensions.
   local w, hh = tonumber(rawget(o, '__sb_width')), tonumber(rawget(o, '__sb_height'))
   if w and hh and w > 0 and hh > 0 then
-    h = tonumber(__SB_NEW_CANVAS(math.max(1, math.floor(w)), math.max(1, math.floor(hh)))) or 0
+    h = tonumber(__SB_NEW_CANVAS(math.max(1, math.floor(w)), math.max(1, math.floor(hh)), 1.0)) or 0
     if h ~= 0 then
       rawset(o, '__sb_handle', h)
       __SB_TEX_PATHS[h] = string.format('procedural:%dx%d', w, hh)
@@ -1240,6 +1278,7 @@ return 'ok'
         sb_tex_new_canvas as *const () as usize,
         sb_tex_w as *const () as usize,
         sb_tex_h as *const () as usize,
+        sb_tex_dpi as *const () as usize,
         crate::render::sb_font_new as *const () as usize,
         crate::render::sb_text_capture as *const () as usize,
         crate::render::sb_font_text_width as *const () as usize,

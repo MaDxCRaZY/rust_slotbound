@@ -66,6 +66,10 @@ pub struct Texture {
     pub force_upload: bool,
     /// True for `newCanvas` objects: backed by a real GL framebuffer.
     pub is_canvas: bool,
+    /// LÖVE canvas DPI scale (screen.lua:186-200 allocates W×d × H×d physical
+    /// pixels and reports getDPIScale()==d). width/height here are PHYSICAL;
+    /// the logical size is width/dpi_scale × height/dpi_scale. 1.0 for images.
+    pub dpi_scale: f32,
     /// GL texture name, 0 until the render thread uploads it.
     pub gl_tex: u32,
     /// Framebuffer name for canvases, 0 until created on the render thread.
@@ -99,7 +103,7 @@ pub fn declare_image(path: &str, png_bytes: Vec<u8>, width: u32, height: u32) ->
     store.by_path.insert(path.to_string(), h);
     store.textures.insert(h, Texture {
         width, height, png_bytes: Some(png_bytes), source_path: None,
-        force_upload: false, is_canvas: false, gl_tex: 0, fbo: 0,
+        force_upload: false, is_canvas: false, dpi_scale: 1.0, gl_tex: 0, fbo: 0,
     });
     h
 }
@@ -169,20 +173,28 @@ pub fn declare_image_lazy(path: &str, width: u32, height: u32, force_upload: boo
     store.by_path.insert(path.to_string(), h);
     store.textures.insert(h, Texture {
         width, height, png_bytes: None, source_path: Some(path.to_string()),
-        force_upload, is_canvas: false, gl_tex: 0, fbo: 0,
+        force_upload, is_canvas: false, dpi_scale: 1.0, gl_tex: 0, fbo: 0,
     });
     h
 }
 
-/// Declare a canvas (`newCanvas`) with real dimensions. The GL framebuffer is
-/// created lazily by the render thread. Returns a stable non-zero handle.
-pub fn declare_canvas(width: u32, height: u32) -> u64 {
+/// Declare a canvas (`newCanvas`) with real dimensions. `dpi` is the LÖVE
+/// dpiscale option: the GL texture/FBO is allocated at PHYSICAL size
+/// (w×dpi × h×dpi) while the logical size stays w×h — exactly what
+/// screen.lua:186-200 (`love.graphics.newCanvas(W, H, {dpiscale=d})`) expects
+/// and what canvasMatches (screen.lua:172-178) verifies via getPixelDimensions.
+/// The GL framebuffer is created lazily by the render thread. Returns a stable
+/// non-zero handle.
+pub fn declare_canvas(width: u32, height: u32, dpi: f32) -> u64 {
+    let dpi = if dpi.is_finite() && dpi > 0.0 { dpi } else { 1.0 };
+    let phys_w = ((width as f32) * dpi).round().max(1.0) as u32;
+    let phys_h = ((height as f32) * dpi).round().max(1.0) as u32;
     let mut store = texture_store().lock().unwrap();
     let h = store.next + 1;
     store.next = h;
     store.textures.insert(h, Texture {
-        width, height, png_bytes: None, source_path: None, force_upload: true,
-        is_canvas: true, gl_tex: 0, fbo: 0,
+        width: phys_w, height: phys_h, png_bytes: None, source_path: None,
+        force_upload: true, is_canvas: true, dpi_scale: dpi, gl_tex: 0, fbo: 0,
     });
     h
 }
@@ -565,7 +577,12 @@ pub struct RenderStats {
 #[derive(Debug, Clone)]
 pub enum DrawCommand {
     SetColor { r: f32, g: f32, b: f32, a: f32 },
-    Clear,
+    /// love.graphics.clear() with no args clears with the current colour;
+    /// with (r,g,b,a) it clears with THOSE values (main.lua:18469/18478 clear
+    /// the master and gameplay canvases with explicit colours every frame).
+    Clear { r: f32, g: f32, b: f32, a: f32 },
+    /// love.graphics.setBlendMode(mode, multiply) — drives glBlendFunc.
+    Blend { mode: String, multiply: String },
     Rectangle { mode: String, x: f32, y: f32, w: f32, h: f32 },
     /// Vector shapes the game draws with real geometry: circle/ellipse/arc
     /// (mode token + numeric params, encoded flat in `pts`) and line/polygon
@@ -628,7 +645,11 @@ pub fn parse_draws(text: &str) -> Vec<DrawCommand> {
                 "setColor" if nums.len() >= 4 => Some(DrawCommand::SetColor {
                     r: n(0, 1.0), g: n(1, 1.0), b: n(2, 1.0), a: n(3, 1.0),
                 }),
-                "clear" => Some(DrawCommand::Clear),
+                "clear" => Some(DrawCommand::Clear { r: n(0, 0.0), g: n(1, 0.0), b: n(2, 0.0), a: n(3, 1.0) }),
+                "blend" => Some(DrawCommand::Blend {
+                    mode: line.splitn(2, ',').nth(1).and_then(|t| t.split(',').next()).map(|t| t.trim().to_string()).unwrap_or_default(),
+                    multiply: line.splitn(3, ',').nth(2).and_then(|t| t.split(',').next()).map(|t| t.trim().to_string()).unwrap_or_else(|| "alphamultiply".into()),
+                }),
                 "pushCanvas" => Some(DrawCommand::PushCanvas),
                 "popCanvas" => Some(DrawCommand::PopCanvas),
                 // canvas|handle
@@ -742,6 +763,9 @@ mod imp {
     const GL_BLEND: c_uint = 0x0BE2;
     const GL_SRC_ALPHA: c_uint = 0x0302;
     const GL_ONE_MINUS_SRC_ALPHA: c_uint = 0x0303;
+    const GL_ONE: c_uint = 0x0001;
+    const GL_ZERO: c_uint = 0x0000;
+    const GL_DST_COLOR: c_uint = 0x0306;
     const GL_TEXTURE_2D: c_uint = 0x0DE1;
     const GL_TEXTURE0: c_uint = 0x84C0;
     const GL_TEXTURE_MIN_FILTER: c_uint = 0x2801;
@@ -797,6 +821,7 @@ mod imp {
         fn glViewport(x: c_int, y: c_int, w: c_int, h: c_int);
         fn glClearColor(r: f32, g: f32, b: f32, a: f32);
         fn glClear(mask: c_uint);
+        fn glReadPixels(x: c_int, y: c_int, w: c_int, h: c_int, fmt: c_uint, ty: c_uint, data: *mut c_void);
         fn glScissor(x: c_int, y: c_int, w: c_int, h: c_int);
         fn glEnable(cap: c_uint);
         fn glDisable(cap: c_uint);
@@ -927,8 +952,20 @@ mod imp {
         target_h: i32,
         /// LÖVE setLineWidth, consumed by rectangle("line") outline strokes.
         line_width: f32,
+        /// Blend state (mode, multiply) — setBlendMode drives glBlendFunc;
+        /// push/pop save and restore it.
+        blend: (String, String),
         /// Dynamic VBO for CPU-transformed vector-shape triangles (C5).
         shape_vbo: u32,
+        /// Static unit-quad VBO. Vertex attribute 0's SOURCE BUFFER is captured
+        /// at glVertexAttribPointer time and is NOT restored by
+        /// glBindBuffer(GL_ARRAY_BUFFER, 0) — draw_vertices must hand attribute
+        /// 0 back to this VBO or every later draw_quad/draw_glyph renders the
+        /// stale shape vertices (the blank battle screen, see
+        /// evidence/ui/BATTLE-BLANK-ROOT-CAUSE.md).
+        quad_vbo: u32,
+        /// Saved blend states for push/pop.
+        blend_stack: Vec<(String, String)>,
     }
 
     impl Gl {
@@ -993,7 +1030,10 @@ mod imp {
                     cur_color: [1.0; 4], transform: Mat::identity(), stack: Vec::new(),
                     bound_canvas: 0, target_w: width as i32, target_h: height as i32,
                     line_width: 1.0,
+                    blend: ("alpha".into(), "alphamultiply".into()),
+                    blend_stack: Vec::new(),
                     shape_vbo: 0,
+                    quad_vbo: 0,
                 })
             }
         }
@@ -1051,7 +1091,10 @@ mod imp {
                     cur_color: [1.0; 4], transform: Mat::identity(), stack: Vec::new(),
                     bound_canvas: 0, target_w: w, target_h: h,
                     line_width: 1.0,
+                    blend: ("alpha".into(), "alphamultiply".into()),
+                    blend_stack: Vec::new(),
                     shape_vbo: 0,
+                    quad_vbo: 0,
                 })
             }
         }
@@ -1122,6 +1165,7 @@ mod imp {
                     quad.as_ptr() as *const c_void, GL_STATIC_DRAW);
                 glEnableVertexAttribArray(0);
                 glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 0, std::ptr::null());
+                self.quad_vbo = vbo;
 
                 let mut white = 0;
                 glGenTextures(1, &mut white);
@@ -1280,13 +1324,22 @@ mod imp {
         }
 
         fn bind_canvas(&mut self, handle: u64) {
-            let (fbo, w, h) = {
+            let (fbo, w, h, gl_tex, dpi) = {
                 let store = texture_store().lock().unwrap();
                 match store.textures.get(&handle) {
-                    Some(t) if t.is_canvas => (t.fbo, t.width as i32, t.height as i32),
-                    _ => (0, self.width, self.height),
+                    Some(t) if t.is_canvas => (t.fbo, t.width as i32, t.height as i32, t.gl_tex, t.dpi_scale),
+                    _ => (0, self.width, self.height, 0u32, 1.0f32),
                 }
             };
+            if self.frame_no % 1800 == 0 {
+                eprintln!("CTRACE bind_canvas f={} handle={} fbo={} gl_tex={} {}x{} dpi={}", self.frame_no, handle, fbo, gl_tex, w, h, dpi);
+            }
+            // LÖVE setCanvas: resets the graphics state, then scales drawing by
+            // the target's DPI scale so the game's logical coordinates land in
+            // physical pixels (the game draws 0..640 virtual coords into a
+            // 2880x1620 dpiscale=4.5 gameplay canvas and expects them mapped).
+            self.transform = Mat::identity().mul(Mat::scale(dpi, dpi));
+            self.stack.clear();
             unsafe { glBindFramebuffer(GL_FRAMEBUFFER, fbo); }
             self.bound_canvas = handle;
             self.target_w = w;
@@ -1300,6 +1353,13 @@ mod imp {
             unsafe {
                 glActiveTexture(GL_TEXTURE0);
                 glBindTexture(GL_TEXTURE_2D, if tex != 0 { tex } else { self.white_tex });
+                // Re-point attribute 0 at the unit quad. glVertexAttribPointer
+                // captures the ARRAY_BUFFER binding at CALL time, and
+                // draw_vertices leaves attribute 0 on shape_vbo — without this
+                // every quad after the first shape renders stale shape
+                // vertices (blank battle screen).
+                glBindBuffer(GL_ARRAY_BUFFER, self.quad_vbo);
+                glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 0, std::ptr::null());
                 let mm = m.gl();
                 glUniformMatrix3fv(self.u_mvp, 1, GL_FALSE, mm.as_ptr());
                 glUniform4f(self.u_rect, x, y, w, h);
@@ -1317,6 +1377,10 @@ mod imp {
             unsafe {
                 glActiveTexture(GL_TEXTURE0);
                 glBindTexture(GL_TEXTURE_2D, tex);
+                // Same attribute-0 ownership rule as draw_quad: glyphs must
+                // sample the unit quad, never a stale shape_vbo.
+                glBindBuffer(GL_ARRAY_BUFFER, self.quad_vbo);
+                glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 0, std::ptr::null());
                 let mm = m.gl();
                 glUniformMatrix3fv(self.u_mvp, 1, GL_FALSE, mm.as_ptr());
                 glUniform4f(self.u_rect, 0.0, 0.0, w, h);
@@ -1333,6 +1397,26 @@ mod imp {
         // were silent no-ops. Vertices are transformed on the CPU with the
         // active Mat and drawn through the same quad program with
         // uRect=(0,0,1,1) and an identity-to-NDC uM.
+
+        /// LÖVE blend modes -> glBlendFunc. multiply=premultiplied assumes the
+        /// source colours already carry alpha (canvas composites); alphamultiply
+        /// is the standard straight-alpha path.
+        fn apply_blend(&self) {
+            let premul = self.blend.1 == "premultiplied";
+            let (sf, df): (c_uint, c_uint) = match self.blend.0.as_str() {
+                "replace" => (GL_ONE, GL_ZERO),
+                "add" => if premul { (GL_ONE, GL_ONE) } else { (GL_SRC_ALPHA, GL_ONE) },
+                "multiply" => (GL_DST_COLOR, GL_ZERO),
+                "subtract" => (GL_SRC_ALPHA, GL_ONE),
+                "screen" => (GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA),
+                // "alpha" and anything unknown: standard alpha blending
+                _ => if premul { (GL_ONE, GL_ONE_MINUS_SRC_ALPHA) } else { (GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA) },
+            };
+            unsafe {
+                glEnable(GL_BLEND);
+                glBlendFunc(sf, df);
+            }
+        }
 
         fn draw_vertices(&mut self, verts: &[f32]) {
             if verts.is_empty() { return; }
@@ -1364,7 +1448,15 @@ mod imp {
                 glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 8, std::ptr::null());
                 glEnableVertexAttribArray(0);
                 glDrawArrays(GL_TRIANGLES, 0, (verts.len() / 2) as i32);
-                glBindBuffer(GL_ARRAY_BUFFER, 0);
+                // Give attribute 0 back to the unit quad. Unbinding
+                // GL_ARRAY_BUFFER alone does NOT do this: the attribute's
+                // source buffer was captured at the glVertexAttribPointer call
+                // above, and every later draw_quad/draw_glyph would otherwise
+                // rasterise the LAST shape's stale vertices.
+                if self.quad_vbo != 0 {
+                    glBindBuffer(GL_ARRAY_BUFFER, self.quad_vbo);
+                    glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 0, std::ptr::null());
+                }
             }
         }
 
@@ -1634,14 +1726,49 @@ mod imp {
                 // capture 1:1 during love.draw(), before __sb_drain_draws.
                 let mut text_queue_missing = 0usize;
 
+                // One-frame command-sequence trace (gated by frame_no % 1800):
+                // every canvas bind, clear, transform and canvas-draw in order,
+                // with the color state at each clear. Diagnosis for the battle
+                // white-screen: shows exactly which target each draw lands in.
+                if self.frame_no % 1800 == 0 {
+                    for cmd in draws {
+                        match cmd {
+                            DrawCommand::Rectangle { mode, x, y, w, h } => {
+                                let tag = mode.splitn(2, '|').next().unwrap_or("");
+                                match tag {
+                                    "canvas" => eprintln!("CMD setcanvas {}", mode),
+                                    "draw" => eprintln!("CMD draw {} at {:.1},{:.1} scale {:.2},{:.2} mode={}", mode.splitn(2, '|').nth(1).unwrap_or(""), x, y, w, h, mode),
+                                    "translate" => eprintln!("CMD translate {:.1},{:.1}", x, y),
+                                    "scale" => eprintln!("CMD scale {:.3},{:.3}", w, h),
+                                    "rotate" => eprintln!("CMD rotate {:.3}", x),
+                                    "origin" => eprintln!("CMD origin"),
+                                    "push" | "pop" | "pushCanvas" | "popCanvas" | "linewidth" => {}
+                                    _ => {}
+                                }
+                            }
+                            DrawCommand::Clear { r, g, b, a } => {
+                                eprintln!("CMD clear args=({:.3},{:.3},{:.3},{:.3})", r, g, b, a);
+                            }
+                            DrawCommand::SetColor { r, g, b, a } => {
+                                eprintln!("CMD setColor {:.3},{:.3},{:.3},{:.3}", r, g, b, a);
+                            }
+                            _ => {}
+                        }
+                    }
+                }
+                let mut cmd_i = 0usize;
                 for cmd in draws {
+                    cmd_i += 1;
                     match cmd {
                         DrawCommand::PushCanvas | DrawCommand::PopCanvas => {}
                         DrawCommand::SetColor { r, g, b, a } => self.cur_color = [*r, *g, *b, *a],
-                        DrawCommand::Clear => {
-                            let c = self.cur_color;
-                            glClearColor(c[0], c[1], c[2], c[3]);
+                        DrawCommand::Clear { r, g, b, a } => {
+                            glClearColor(*r, *g, *b, *a);
                             glClear(GL_COLOR_BUFFER_BIT);
+                        }
+                        DrawCommand::Blend { mode, multiply } => {
+                            self.blend = (mode.clone(), multiply.clone());
+                            self.apply_blend();
                         }
                         DrawCommand::Shape { kind, mode, pts } => {
                             self.draw_shape(kind, mode, pts);
@@ -1654,9 +1781,13 @@ mod imp {
                                 "canvas" => {
                                     self.bind_canvas(payload.parse::<u64>().unwrap_or(0));
                                 }
-                                "push" => self.stack.push(self.transform),
+                                "push" => {
+                                    self.stack.push(self.transform);
+                                    self.blend_stack.push(self.blend.clone());
+                                }
                                 "pop" => {
                                     if let Some(m) = self.stack.pop() { self.transform = m; }
+                                    if let Some(b) = self.blend_stack.pop() { self.blend = b; self.apply_blend(); }
                                 }
                                 "translate" => {
                                     self.transform = self.transform.mul(Mat::translate(*x, *y));
@@ -1722,19 +1853,65 @@ mod imp {
                                     let rot = pv.next().unwrap_or(0.0);
                                     let ox = pv.next().unwrap_or(0.0);
                                     let oy = pv.next().unwrap_or(0.0);
-                                    let (iw, ih, gl_tex) = {
+                                    // iw/ih are the PHYSICAL texture dims (canvases are
+                                    // allocated W*d × H*d); lw/lh are the LOGICAL dims a
+                                    // love.graphics.draw(canvas) quad occupies (screen.lua
+                                    // contract: getPixelDimensions==W*d but draw renders
+                                    // the logical 640x360 quad).
+                                    let (iw, ih, lw, lh, gl_tex, is_c, fbo_c) = {
                                         let store = texture_store().lock().unwrap();
                                         match store.textures.get(&handle) {
-                                            Some(t) => (t.width as f32, t.height as f32, t.gl_tex),
-                                            None => (0.0, 0.0, 0),
+                                            Some(t) => {
+                                                let d = if t.is_canvas && t.dpi_scale > 0.0 { t.dpi_scale } else { 1.0 };
+                                                let pw = t.width as f32;
+                                                let ph = t.height as f32;
+                                                (pw, ph, pw / d, ph / d, t.gl_tex, t.is_canvas, t.fbo)
+                                            }
+                                            None => (0.0, 0.0, 0.0, 0.0, 0, false, 0u32),
                                         }
                                     };
+                                    if self.frame_no % 1800 == 0 && is_c {
+                                        // Measure the source canvas content
+                                        // directly: center + corner pixels of the
+                                        // FBO attachment at composite time.
+                                        if fbo_c != 0 && gl_tex != 0 {
+                                            unsafe {
+                                                glBindFramebuffer(GL_FRAMEBUFFER, fbo_c);
+                                                let mut px = [0u8; 4];
+                                                glReadPixels((iw as i32) / 2, (ih as i32) / 2, 1, 1,
+                                                    GL_RGBA, GL_UNSIGNED_BYTE, px.as_mut_ptr() as *mut c_void);
+                                                let mut corner = [0u8; 4];
+                                                glReadPixels(2, 2, 1, 1,
+                                                    GL_RGBA, GL_UNSIGNED_BYTE, corner.as_mut_ptr() as *mut c_void);
+                                                eprintln!("CTRACE draw-canvas f={} handle={} gl_tex={} fbo={} bound={} {}x{} dpi-log={:.0}x{:.0} center=rgba({},{},{},{}) corner=rgba({},{},{},{})",
+                                                    self.frame_no, handle, gl_tex, fbo_c, self.bound_canvas, iw, ih, lw, lh,
+                                                    px[0], px[1], px[2], px[3], corner[0], corner[1], corner[2], corner[3]);
+                                                // Restore the target we were about to draw to
+                                                // — the CURRENT canvas's FBO, never the probed
+                                                // source (rebinding fbo_c here would redirect
+                                                // every following draw of this frame into the
+                                                // source canvas).
+                                                let (tf, tw, th) = {
+                                                    let st = texture_store().lock().unwrap();
+                                                    match st.textures.get(&self.bound_canvas) {
+                                                        Some(t) if t.is_canvas => (t.fbo, t.width as i32, t.height as i32),
+                                                        _ => (0, self.width, self.height),
+                                                    }
+                                                };
+                                                glBindFramebuffer(GL_FRAMEBUFFER, tf);
+                                                glViewport(0, 0, tw, th);
+                                            }
+                                        } else {
+                                            eprintln!("CTRACE draw-canvas f={} handle={} gl_tex={} fbo={} bound={} {}x{} EMPTY",
+                                                self.frame_no, handle, gl_tex, fbo_c, self.bound_canvas, iw, ih);
+                                        }
+                                    }
                                     // Never substitute the white 1x1 texture for a
                                     // missing sprite: that paints a misleading block
                                     // over menu art. Skip and let the frame diagnostic
                                     // report `no_gl_texture` instead.
                                     if gl_tex == 0 { continue; }
-                                    if iw > 0.0 && ih > 0.0 {
+                                    if lw > 0.0 && lh > 0.0 {
                                         // love.graphics.draw: T(x,y)*R(r)*S(sx,sy)*T(-ox,-oy)
                                         let local = Mat::translate(*x, *y)
                                             .mul(if rot != 0.0 { Mat::rotate(rot) } else { Mat::identity() })
@@ -1745,12 +1922,10 @@ mod imp {
                                         // quad's viewport, at the quad's pixel size — not
                                         // the whole image. The recorder carries the source
                                         // rect as normalized (u,v,uw,uh); multiplying back
-                                        // by the image size recovers qw/qh. Using iw×ih here
-                                        // made a 3177×286 sheet ~20,000px wide at 6.3× scale,
-                                        // so only a zoomed slice landed on screen (the
-                                        // stretched background + 68% seam regression).
+                                        // by the LOGICAL size recovers qw/qh (canvases are
+                                        // allocated physical W*d but drawn at logical W).
                                         let uv = draw_mode_uv(mode);
-                                        let (qw, qh) = quad_draw_size(iw, ih, mode);
+                                        let (qw, qh) = quad_draw_size(lw, lh, mode);
                                         self.draw_quad(0.0, 0.0, qw, qh, gl_tex, m,
                                                        self.cur_color, uv);
                                     }
