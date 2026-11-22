@@ -1,0 +1,1520 @@
+11-22 23:30:04.604 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=113400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:30:04.604 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=113400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:30:04.604 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=113400 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:30:04.604 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=113400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:30:04.604 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=113400 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:30:04.604 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=113400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:30:04.604 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=113400 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:30:19.605 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=115200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:30:19.605 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=115200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:30:19.605 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=115200 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:30:19.605 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=115200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:30:19.605 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=115200 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:30:19.605 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=115200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:30:19.605 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=115200 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:30:34.601 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=117000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:30:34.601 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=117000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:30:34.601 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=117000 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:30:34.601 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=117000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:30:34.601 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=117000 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:30:34.602 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=117000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:30:34.602 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=117000 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:30:49.601 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=118800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:30:49.601 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=118800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:30:49.601 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=118800 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:30:49.602 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=118800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:30:49.602 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=118800 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:30:49.602 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=118800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:30:49.602 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=118800 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:31:04.602 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=120600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:31:04.602 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=120600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:31:04.602 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=120600 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:31:04.602 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=120600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:31:04.602 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=120600 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:31:04.602 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=120600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:31:04.602 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=120600 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:31:19.602 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=122400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:31:19.602 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=122400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:31:19.602 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=122400 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:31:19.602 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=122400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:31:19.602 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=122400 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:31:19.602 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=122400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:31:19.602 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=122400 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:31:34.602 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=124200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:31:34.602 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=124200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:31:34.602 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=124200 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:31:34.602 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=124200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:31:34.602 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=124200 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:31:34.602 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=124200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:31:34.602 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=124200 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:31:49.601 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=126000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:31:49.601 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=126000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:31:49.601 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=126000 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:31:49.601 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=126000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:31:49.601 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=126000 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:31:49.602 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=126000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:31:49.602 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=126000 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:32:04.601 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=127800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:32:04.601 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=127800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:32:04.601 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=127800 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:32:04.602 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=127800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:32:04.602 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=127800 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:32:04.602 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=127800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:32:04.602 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=127800 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:32:19.611 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=129600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:32:19.611 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=129600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:32:19.611 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=129600 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:32:19.611 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=129600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:32:19.611 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=129600 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:32:19.611 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=129600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:32:19.611 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=129600 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:32:34.614 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=131400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:32:34.614 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=131400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:32:34.614 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=131400 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:32:34.614 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=131400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:32:34.614 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=131400 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:32:34.614 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=131400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:32:34.614 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=131400 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:32:49.610 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=133200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:32:49.610 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=133200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:32:49.610 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=133200 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:32:49.610 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=133200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:32:49.610 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=133200 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:32:49.610 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=133200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:32:49.610 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=133200 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:33:04.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=135000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:33:04.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=135000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:33:04.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=135000 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:33:04.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=135000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:33:04.619 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=135000 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:33:04.619 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=135000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:33:04.619 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=135000 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:33:19.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=136800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:33:19.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=136800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:33:19.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=136800 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:33:19.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=136800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:33:19.618 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=136800 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:33:19.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=136800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:33:19.618 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=136800 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:33:34.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=138600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:33:34.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=138600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:33:34.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=138600 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:33:34.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=138600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:33:34.618 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=138600 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:33:34.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=138600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:33:34.618 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=138600 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:33:49.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=140400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:33:49.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=140400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:33:49.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=140400 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:33:49.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=140400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:33:49.618 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=140400 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:33:49.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=140400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:33:49.618 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=140400 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:34:04.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=142200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:34:04.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=142200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:34:04.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=142200 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:34:04.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=142200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:34:04.618 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=142200 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:34:04.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=142200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:34:04.618 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=142200 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:34:19.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=144000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:34:19.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=144000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:34:19.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=144000 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:34:19.619 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=144000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:34:19.619 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=144000 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:34:19.619 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=144000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:34:19.619 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=144000 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:34:34.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=145800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:34:34.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=145800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:34:34.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=145800 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:34:34.619 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=145800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:34:34.619 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=145800 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:34:34.619 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=145800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:34:34.619 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=145800 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:34:49.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=147600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:34:49.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=147600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:34:49.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=147600 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:34:49.619 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=147600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:34:49.619 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=147600 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:34:49.619 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=147600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:34:49.619 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=147600 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:35:04.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=149400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:35:04.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=149400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:35:04.618 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=149400 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:35:04.619 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=149400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:35:04.619 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=149400 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:35:04.619 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=149400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:35:04.619 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=149400 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:35:19.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=151200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:35:19.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=151200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:35:19.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=151200 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:35:19.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=151200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:35:19.627 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=151200 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:35:19.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=151200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:35:19.627 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=151200 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:35:34.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=153000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:35:34.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=153000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:35:34.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=153000 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:35:34.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=153000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:35:34.627 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=153000 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:35:34.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=153000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:35:34.627 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=153000 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:35:49.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=154800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:35:49.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=154800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:35:49.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=154800 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:35:49.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=154800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:35:49.627 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=154800 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:35:49.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=154800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:35:49.627 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=154800 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:36:04.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=156600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:36:04.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=156600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:36:04.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=156600 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:36:04.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=156600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:36:04.627 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=156600 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:36:04.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=156600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:36:04.627 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=156600 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:36:19.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=158400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:36:19.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=158400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:36:19.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=158400 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:36:19.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=158400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:36:19.627 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=158400 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:36:19.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=158400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:36:19.627 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=158400 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:36:34.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=160200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:36:34.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=160200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:36:34.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=160200 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:36:34.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=160200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:36:34.627 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=160200 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:36:34.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=160200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:36:34.627 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=160200 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:36:49.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=162000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:36:49.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=162000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:36:49.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=162000 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:36:49.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=162000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:36:49.627 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=162000 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:36:49.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=162000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:36:49.627 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=162000 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:37:04.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=163800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:37:04.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=163800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:37:04.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=163800 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:37:04.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=163800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:37:04.626 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=163800 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:37:04.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=163800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:37:04.627 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=163800 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:37:19.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=165600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:37:19.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=165600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:37:19.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=165600 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:37:19.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=165600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:37:19.627 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=165600 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:37:19.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=165600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:37:19.627 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=165600 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:37:34.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=167400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:37:34.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=167400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:37:34.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=167400 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:37:34.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=167400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:37:34.627 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=167400 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:37:34.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=167400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:37:34.627 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=167400 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:37:49.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=169200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:37:49.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=169200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:37:49.626 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=169200 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:37:49.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=169200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:37:49.627 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=169200 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:37:49.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=169200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:37:49.627 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=169200 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:38:04.628 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=171000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:38:04.628 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=171000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:38:04.628 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=171000 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:38:04.628 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=171000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:38:04.628 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=171000 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:38:04.628 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=171000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:38:04.628 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=171000 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:38:19.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=172800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:38:19.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=172800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:38:19.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=172800 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:38:19.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=172800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:38:19.627 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=172800 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:38:19.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=172800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:38:19.627 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=172800 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:38:34.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=174600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:38:34.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=174600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:38:34.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=174600 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:38:34.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=174600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:38:34.627 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=174600 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:38:34.627 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=174600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:38:34.627 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=174600 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:38:49.635 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=176400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:38:49.635 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=176400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:38:49.635 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=176400 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:38:49.635 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=176400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:38:49.635 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=176400 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:38:49.636 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=176400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:38:49.636 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=176400 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:39:19.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=180000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:39:19.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=180000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:39:19.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=180000 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:39:19.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=180000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:39:19.643 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=180000 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:39:19.644 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=180000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:39:19.644 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=180000 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:39:34.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=181800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:39:34.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=181800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:39:34.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=181800 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:39:34.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=181800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:39:34.643 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=181800 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:39:34.644 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=181800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:39:34.644 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=181800 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:39:49.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=183600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:39:49.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=183600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:39:49.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=183600 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:39:49.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=183600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:39:49.643 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=183600 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:39:49.644 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=183600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:39:49.644 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=183600 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:40:04.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=185400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:40:04.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=185400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:40:04.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=185400 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:40:04.644 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=185400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:40:04.644 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=185400 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:40:04.644 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=185400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:40:04.644 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=185400 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:40:19.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=187200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:40:19.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=187200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:40:19.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=187200 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:40:19.644 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=187200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:40:19.644 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=187200 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:40:19.644 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=187200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:40:19.644 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=187200 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:40:34.644 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=189000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:40:34.644 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=189000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:40:34.644 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=189000 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:40:34.644 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=189000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:40:34.644 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=189000 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:40:34.644 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=189000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:40:34.644 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=189000 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:40:49.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=190800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:40:49.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=190800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:40:49.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=190800 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:40:49.644 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=190800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:40:49.644 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=190800 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:40:49.644 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=190800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:40:49.644 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=190800 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:41:04.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=192600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:41:04.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=192600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:41:04.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=192600 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:41:04.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=192600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:41:04.643 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=192600 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:41:04.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=192600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:41:04.643 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=192600 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:41:19.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=194400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:41:19.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=194400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:41:19.643 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=194400 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:41:19.644 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=194400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:41:19.644 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=194400 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:41:19.644 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=194400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:41:19.644 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=194400 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:41:34.652 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=196200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:41:34.652 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=196200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:41:34.652 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=196200 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:41:34.652 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=196200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:41:34.652 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=196200 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:41:34.652 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=196200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:41:34.652 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=196200 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:41:49.652 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=198000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:41:49.652 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=198000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:41:49.652 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=198000 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:41:49.652 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=198000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:41:49.652 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=198000 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:41:49.652 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=198000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:41:49.652 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=198000 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:42:04.651 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=199800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:42:04.651 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=199800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:42:04.652 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=199800 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:42:04.652 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=199800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:42:04.652 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=199800 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:42:04.652 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=199800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:42:04.652 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=199800 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:42:19.651 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=201600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:42:19.651 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=201600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:42:19.651 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=201600 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:42:19.652 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=201600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:42:19.652 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=201600 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:42:19.652 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=201600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:42:19.652 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=201600 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:42:34.652 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=203400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:42:34.652 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=203400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:42:34.652 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=203400 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:42:34.652 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=203400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:42:34.652 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=203400 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:42:34.652 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=203400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:42:34.652 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=203400 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:42:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=205200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:42:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=205200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:42:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=205200 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:42:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=205200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:42:49.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=205200 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:42:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=205200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:42:49.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=205200 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:43:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=207000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:43:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=207000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:43:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=207000 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:43:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=207000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:43:04.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=207000 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:43:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=207000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:43:04.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=207000 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:43:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=208800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:43:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=208800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:43:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=208800 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:43:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=208800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:43:19.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=208800 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:43:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=208800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:43:19.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=208800 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:43:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=210600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:43:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=210600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:43:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=210600 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:43:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=210600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:43:34.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=210600 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:43:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=210600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:43:34.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=210600 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:43:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=212400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:43:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=212400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:43:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=212400 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:43:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=212400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:43:49.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=212400 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:43:49.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=212400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:43:49.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=212400 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:44:04.662 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=214200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:44:04.662 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=214200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:44:04.662 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=214200 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:44:04.662 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=214200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:44:04.662 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=214200 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:44:04.662 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=214200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:44:04.662 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=214200 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:44:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=216000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:44:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=216000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:44:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=216000 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:44:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=216000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:44:19.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=216000 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:44:19.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=216000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:44:19.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=216000 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:44:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=217800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:44:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=217800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:44:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=217800 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:44:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=217800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:44:34.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=217800 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:44:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=217800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:44:34.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=217800 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:44:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=219600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:44:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=219600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:44:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=219600 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:44:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=219600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:44:49.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=219600 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:44:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=219600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:44:49.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=219600 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:45:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=221400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:45:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=221400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:45:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=221400 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:45:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=221400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:45:04.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=221400 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:45:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=221400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:45:04.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=221400 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:45:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=223200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:45:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=223200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:45:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=223200 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:45:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=223200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:45:19.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=223200 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:45:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=223200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:45:19.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=223200 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:45:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=225000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:45:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=225000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:45:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=225000 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:45:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=225000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:45:34.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=225000 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:45:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=225000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:45:34.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=225000 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:45:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=226800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:45:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=226800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:45:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=226800 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:45:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=226800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:45:49.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=226800 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:45:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=226800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:45:49.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=226800 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:46:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=228600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:46:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=228600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:46:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=228600 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:46:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=228600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:46:04.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=228600 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:46:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=228600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:46:04.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=228600 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:46:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=230400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:46:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=230400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:46:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=230400 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:46:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=230400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:46:19.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=230400 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:46:19.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=230400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:46:19.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=230400 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:46:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=232200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:46:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=232200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:46:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=232200 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:46:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=232200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:46:34.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=232200 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:46:34.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=232200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:46:34.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=232200 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:46:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=234000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:46:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=234000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:46:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=234000 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:46:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=234000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:46:49.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=234000 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:46:49.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=234000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:46:49.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=234000 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:47:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=235800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:47:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=235800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:47:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=235800 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:47:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=235800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:47:04.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=235800 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:47:04.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=235800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:47:04.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=235800 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:47:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=237600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:47:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=237600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:47:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=237600 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:47:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=237600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:47:19.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=237600 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:47:19.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=237600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:47:19.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=237600 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:47:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=239400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:47:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=239400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:47:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=239400 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:47:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=239400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:47:34.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=239400 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:47:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=239400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:47:34.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=239400 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:47:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=241200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:47:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=241200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:47:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=241200 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:47:49.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=241200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:47:49.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=241200 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:47:49.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=241200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:47:49.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=241200 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:48:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=243000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:48:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=243000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:48:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=243000 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:48:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=243000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:48:04.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=243000 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:48:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=243000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:48:04.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=243000 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:48:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=244800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:48:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=244800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:48:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=244800 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:48:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=244800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:48:19.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=244800 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:48:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=244800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:48:19.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=244800 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:48:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=246600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:48:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=246600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:48:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=246600 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:48:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=246600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:48:34.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=246600 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:48:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=246600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:48:34.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=246600 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:48:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=248400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:48:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=248400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:48:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=248400 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:48:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=248400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:48:49.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=248400 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:48:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=248400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:48:49.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=248400 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:49:04.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=250200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:49:04.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=250200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:49:04.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=250200 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:49:04.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=250200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:49:04.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=250200 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:49:04.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=250200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:49:04.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=250200 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:49:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=252000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:49:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=252000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:49:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=252000 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:49:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=252000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:49:19.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=252000 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:49:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=252000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:49:19.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=252000 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:49:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=253800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:49:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=253800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:49:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=253800 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:49:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=253800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:49:34.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=253800 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:49:34.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=253800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:49:34.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=253800 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:49:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=255600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:49:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=255600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:49:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=255600 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:49:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=255600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:49:49.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=255600 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:49:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=255600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:49:49.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=255600 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:50:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=257400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:50:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=257400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:50:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=257400 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:50:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=257400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:50:04.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=257400 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:50:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=257400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:50:04.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=257400 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:50:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=259200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:50:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=259200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:50:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=259200 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:50:19.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=259200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:50:19.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=259200 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:50:19.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=259200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:50:19.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=259200 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:50:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=261000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:50:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=261000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:50:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=261000 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:50:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=261000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:50:34.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=261000 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:50:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=261000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:50:34.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=261000 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:50:49.665 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=262800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:50:49.665 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=262800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:50:49.665 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=262800 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:50:49.665 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=262800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:50:49.665 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=262800 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:50:49.665 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=262800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:50:49.665 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=262800 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:51:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=264600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:51:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=264600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:51:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=264600 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:51:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=264600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:51:04.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=264600 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:51:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=264600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:51:04.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=264600 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:51:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=266400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:51:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=266400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:51:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=266400 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:51:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=266400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:51:19.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=266400 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:51:19.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=266400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:51:19.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=266400 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:51:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=268200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:51:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=268200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:51:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=268200 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:51:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=268200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:51:34.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=268200 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:51:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=268200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:51:34.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=268200 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:51:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=270000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:51:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=270000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:51:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=270000 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:51:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=270000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:51:49.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=270000 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:51:49.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=270000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:51:49.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=270000 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:52:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=271800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:52:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=271800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:52:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=271800 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:52:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=271800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:52:04.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=271800 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:52:04.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=271800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:52:04.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=271800 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:52:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=273600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:52:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=273600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:52:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=273600 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:52:19.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=273600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:52:19.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=273600 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:52:19.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=273600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:52:19.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=273600 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:52:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=275400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:52:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=275400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:52:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=275400 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:52:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=275400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:52:34.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=275400 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:52:34.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=275400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:52:34.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=275400 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:52:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=277200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:52:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=277200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:52:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=277200 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:52:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=277200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:52:49.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=277200 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:52:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=277200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:52:49.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=277200 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:53:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=279000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:53:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=279000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:53:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=279000 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:53:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=279000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:53:04.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=279000 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:53:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=279000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:53:04.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=279000 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:53:19.662 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=280800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:53:19.662 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=280800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:53:19.662 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=280800 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:53:19.662 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=280800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:53:19.662 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=280800 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:53:19.662 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=280800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:53:19.662 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=280800 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:53:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=282600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:53:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=282600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:53:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=282600 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:53:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=282600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:53:34.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=282600 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:53:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=282600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:53:34.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=282600 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:53:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=284400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:53:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=284400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:53:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=284400 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:53:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=284400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:53:49.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=284400 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:53:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=284400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:53:49.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=284400 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:54:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=286200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:54:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=286200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:54:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=286200 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:54:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=286200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:54:04.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=286200 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:54:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=286200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:54:04.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=286200 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:54:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=288000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:54:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=288000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:54:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=288000 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:54:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=288000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:54:19.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=288000 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:54:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=288000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:54:19.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=288000 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:54:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=289800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:54:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=289800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:54:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=289800 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:54:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=289800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:54:34.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=289800 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:54:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=289800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:54:34.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=289800 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:54:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=291600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:54:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=291600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:54:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=291600 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:54:49.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=291600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:54:49.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=291600 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:54:49.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=291600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:54:49.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=291600 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:55:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=293400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:55:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=293400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:55:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=293400 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:55:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=293400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:55:04.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=293400 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:55:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=293400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:55:04.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=293400 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:55:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=295200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:55:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=295200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:55:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=295200 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:55:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=295200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:55:19.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=295200 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:55:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=295200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:55:19.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=295200 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:55:34.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=297000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:55:34.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=297000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:55:34.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=297000 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:55:34.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=297000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:55:34.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=297000 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:55:34.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=297000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:55:34.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=297000 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:55:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=298800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:55:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=298800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:55:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=298800 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:55:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=298800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:55:49.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=298800 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:55:49.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=298800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:55:49.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=298800 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:56:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=300600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:56:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=300600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:56:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=300600 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:56:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=300600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:56:04.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=300600 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:56:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=300600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:56:04.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=300600 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:56:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=302400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:56:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=302400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:56:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=302400 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:56:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=302400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:56:19.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=302400 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:56:19.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=302400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:56:19.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=302400 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:56:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=304200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:56:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=304200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:56:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=304200 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:56:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=304200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:56:34.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=304200 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:56:34.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=304200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:56:34.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=304200 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:56:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=306000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:56:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=306000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:56:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=306000 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:56:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=306000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:56:49.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=306000 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:56:49.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=306000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:56:49.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=306000 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:57:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=307800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:57:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=307800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:57:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=307800 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:57:04.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=307800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:57:04.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=307800 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:57:04.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=307800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:57:04.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=307800 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:57:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=309600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:57:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=309600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:57:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=309600 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:57:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=309600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:57:19.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=309600 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:57:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=309600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:57:19.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=309600 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:57:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=311400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:57:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=311400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:57:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=311400 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:57:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=311400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:57:34.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=311400 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:57:34.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=311400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:57:34.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=311400 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:57:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=313200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:57:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=313200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:57:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=313200 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:57:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=313200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:57:49.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=313200 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:57:49.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=313200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:57:49.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=313200 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:58:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=315000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:58:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=315000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:58:04.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=315000 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:58:04.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=315000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:58:04.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=315000 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:58:04.661 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=315000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:58:04.661 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=315000 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:58:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=316800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:58:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=316800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:58:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=316800 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:58:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=316800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:58:19.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=316800 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:58:19.660 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=316800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:58:19.660 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=316800 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:58:34.669 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=318600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:58:34.669 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=318600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:58:34.669 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=318600 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:58:34.669 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=318600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:58:34.669 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=318600 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:58:34.670 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=318600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:58:34.670 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=318600 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:58:49.668 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=320400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:58:49.668 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=320400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:58:49.668 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=320400 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:58:49.668 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=320400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:58:49.668 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=320400 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:58:49.669 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=320400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:58:49.669 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=320400 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:59:04.671 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=322200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:59:04.671 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=322200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:59:04.671 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=322200 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:59:04.671 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=322200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:59:04.671 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=322200 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:59:04.671 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=322200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:59:04.671 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=322200 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:59:19.676 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=324000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:59:19.676 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=324000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:59:19.676 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=324000 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:59:19.677 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=324000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:59:19.677 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=324000 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:59:19.677 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=324000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:59:19.677 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=324000 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:59:34.677 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=325800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:59:34.677 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=325800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:59:34.677 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=325800 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:59:34.677 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=325800 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:59:34.677 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=325800 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:59:34.677 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=325800 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:59:34.677 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=325800 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-22 23:59:49.676 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=327600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:59:49.676 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=327600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:59:49.676 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=327600 handle=41 fbo=3 gl_tex=381 640x400
+11-22 23:59:49.676 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=327600 handle=39 fbo=1 gl_tex=242 2880x1800
+11-22 23:59:49.676 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=327600 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-22 23:59:49.677 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=327600 handle=0 fbo=0 gl_tex=0 2880x1800
+11-22 23:59:49.677 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=327600 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-23 00:00:04.678 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=329400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-23 00:00:04.678 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=329400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-23 00:00:04.678 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=329400 handle=41 fbo=3 gl_tex=381 640x400
+11-23 00:00:04.678 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=329400 handle=39 fbo=1 gl_tex=242 2880x1800
+11-23 00:00:04.678 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=329400 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-23 00:00:04.678 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=329400 handle=0 fbo=0 gl_tex=0 2880x1800
+11-23 00:00:04.678 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=329400 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-23 00:00:19.685 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=331200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-23 00:00:19.685 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=331200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-23 00:00:19.685 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=331200 handle=41 fbo=3 gl_tex=381 640x400
+11-23 00:00:19.685 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=331200 handle=39 fbo=1 gl_tex=242 2880x1800
+11-23 00:00:19.685 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=331200 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-23 00:00:19.685 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=331200 handle=0 fbo=0 gl_tex=0 2880x1800
+11-23 00:00:19.685 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=331200 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-23 00:00:34.693 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=333000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-23 00:00:34.693 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=333000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-23 00:00:34.693 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=333000 handle=41 fbo=3 gl_tex=381 640x400
+11-23 00:00:34.694 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=333000 handle=39 fbo=1 gl_tex=242 2880x1800
+11-23 00:00:34.694 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=333000 handle=41 gl_tex=381 fbo=3 bound_canvas=39 640x400
+11-23 00:00:34.694 15882 18445 I RustStdoutStderr: CTRACE bind_canvas f=333000 handle=0 fbo=0 gl_tex=0 2880x1800
+11-23 00:00:34.694 15882 18445 I RustStdoutStderr: CTRACE draw-canvas f=333000 handle=39 gl_tex=242 fbo=1 bound_canvas=0 2880x1800
+11-23 00:01:16.076 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=1800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:01:16.076 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=1800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:01:16.077 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=1800 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:01:16.077 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=1800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:01:16.077 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=1800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:01:16.087 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=1800 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(62,53,70,255) corner=rgba(58,51,56,255)
+11-23 00:01:31.077 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=3600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:01:31.077 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=3600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:01:31.077 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=3600 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:01:31.077 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=3600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:01:31.077 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=3600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:01:31.087 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=3600 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(62,53,70,255) corner=rgba(58,51,56,255)
+11-23 00:01:46.077 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=5400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:01:46.077 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=5400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:01:46.077 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=5400 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:01:46.077 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=5400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:01:46.077 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=5400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:01:46.087 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=5400 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(62,53,70,255) corner=rgba(58,51,56,255)
+11-23 00:02:01.077 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=7200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:02:01.077 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=7200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:02:01.077 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=7200 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:02:01.077 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=7200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:02:01.077 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=7200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:02:01.087 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=7200 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(62,53,70,255) corner=rgba(58,51,56,255)
+11-23 00:02:16.076 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=9000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:02:16.076 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=9000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:02:16.076 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=9000 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:02:16.076 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=9000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:02:16.077 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=9000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:02:16.086 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=9000 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(62,53,70,255) corner=rgba(58,51,56,255)
+11-23 00:02:31.078 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=10800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:02:31.078 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=10800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:02:31.078 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=10800 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:02:31.078 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=10800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:02:31.078 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=10800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:02:31.087 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=10800 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(49,47,69,255) corner=rgba(20,17,20,197)
+11-23 00:02:46.085 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=12600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:02:46.085 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=12600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:02:46.085 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=12600 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:02:46.085 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=12600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:02:46.085 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=12600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:02:46.094 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=12600 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(42,36,43,197) corner=rgba(20,18,20,197)
+11-23 00:03:01.185 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=14400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:03:01.185 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=14400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:03:01.185 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=14400 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:03:01.185 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=14400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:03:01.193 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=14400 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:03:01.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=14400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:03:01.196 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=14400 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:03:16.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=16200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:03:16.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=16200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:03:16.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=16200 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:03:16.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=16200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:03:16.202 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=16200 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:03:16.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=16200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:03:16.205 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=16200 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:03:31.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=18000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:03:31.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=18000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:03:31.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=18000 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:03:31.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=18000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:03:31.202 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=18000 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:03:31.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=18000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:03:31.205 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=18000 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:03:46.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=19800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:03:46.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=19800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:03:46.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=19800 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:03:46.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=19800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:03:46.202 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=19800 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:03:46.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=19800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:03:46.205 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=19800 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:04:01.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=21600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:04:01.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=21600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:04:01.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=21600 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:04:01.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=21600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:04:01.202 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=21600 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:04:01.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=21600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:04:01.205 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=21600 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:04:16.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=23400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:04:16.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=23400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:04:16.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=23400 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:04:16.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=23400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:04:16.202 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=23400 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:04:16.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=23400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:04:16.205 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=23400 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:04:31.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=25200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:04:31.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=25200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:04:31.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=25200 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:04:31.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=25200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:04:31.203 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=25200 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:04:31.203 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=25200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:04:31.206 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=25200 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:04:46.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=27000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:04:46.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=27000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:04:46.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=27000 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:04:46.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=27000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:04:46.202 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=27000 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:04:46.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=27000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:04:46.205 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=27000 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:05:01.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=28800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:05:01.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=28800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:05:01.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=28800 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:05:01.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=28800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:05:01.202 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=28800 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:05:01.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=28800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:05:01.205 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=28800 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:05:16.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=30600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:05:16.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=30600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:05:16.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=30600 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:05:16.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=30600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:05:16.202 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=30600 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:05:16.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=30600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:05:16.205 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=30600 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:05:31.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=32400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:05:31.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=32400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:05:31.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=32400 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:05:31.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=32400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:05:31.202 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=32400 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:05:31.203 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=32400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:05:31.205 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=32400 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:05:46.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=34200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:05:46.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=34200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:05:46.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=34200 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:05:46.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=34200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:05:46.202 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=34200 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:05:46.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=34200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:05:46.205 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=34200 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:06:01.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=36000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:06:01.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=36000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:06:01.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=36000 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:06:01.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=36000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:06:01.202 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=36000 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:06:01.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=36000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:06:01.205 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=36000 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:06:16.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=37800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:06:16.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=37800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:06:16.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=37800 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:06:16.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=37800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:06:16.202 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=37800 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:06:16.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=37800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:06:16.205 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=37800 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:06:31.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=39600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:06:31.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=39600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:06:31.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=39600 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:06:31.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=39600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:06:31.202 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=39600 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:06:31.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=39600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:06:31.205 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=39600 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:06:46.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=41400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:06:46.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=41400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:06:46.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=41400 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:06:46.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=41400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:06:46.202 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=41400 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:06:46.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=41400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:06:46.205 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=41400 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:07:01.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=43200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:07:01.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=43200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:07:01.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=43200 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:07:01.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=43200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:07:01.202 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=43200 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:07:01.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=43200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:07:01.205 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=43200 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:07:16.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=45000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:07:16.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=45000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:07:16.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=45000 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:07:16.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=45000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:07:16.202 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=45000 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:07:16.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=45000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:07:16.205 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=45000 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:07:31.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=46800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:07:31.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=46800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:07:31.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=46800 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:07:31.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=46800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:07:31.202 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=46800 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:07:31.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=46800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:07:31.205 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=46800 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:07:46.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=48600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:07:46.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=48600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:07:46.193 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=48600 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:07:46.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=48600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:07:46.202 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=48600 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:07:46.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=48600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:07:46.205 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=48600 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:08:01.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=50400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:08:01.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=50400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:08:01.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=50400 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:08:01.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=50400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:08:01.202 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=50400 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:08:01.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=50400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:08:01.205 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=50400 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:08:16.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=52200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:08:16.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=52200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:08:16.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=52200 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:08:16.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=52200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:08:16.202 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=52200 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:08:16.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=52200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:08:16.205 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=52200 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:08:31.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=54000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:08:31.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=54000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:08:31.194 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=54000 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:08:31.195 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=54000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:08:31.202 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=54000 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:08:31.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=54000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:08:31.205 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=54000 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:08:46.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=55800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:08:46.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=55800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:08:46.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=55800 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:08:46.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=55800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:08:46.210 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=55800 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:08:46.211 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=55800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:08:46.213 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=55800 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:09:01.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=57600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:09:01.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=57600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:09:01.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=57600 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:09:01.202 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=57600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:09:01.211 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=57600 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:09:01.211 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=57600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:09:01.213 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=57600 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:09:16.210 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=59400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:09:16.210 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=59400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:09:16.210 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=59400 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:09:16.210 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=59400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:09:16.218 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=59400 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:09:16.219 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=59400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:09:16.221 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=59400 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:09:31.210 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=61200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:09:31.210 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=61200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:09:31.210 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=61200 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:09:31.210 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=61200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:09:31.219 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=61200 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:09:31.219 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=61200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:09:31.221 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=61200 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:09:46.218 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=63000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:09:46.218 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=63000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:09:46.218 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=63000 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:09:46.219 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=63000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:09:46.227 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=63000 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:09:46.227 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=63000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:09:46.230 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=63000 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:10:01.226 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=64800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:10:01.226 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=64800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:10:01.226 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=64800 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:10:01.227 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=64800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:10:01.235 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=64800 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:10:01.235 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=64800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:10:01.238 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=64800 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:10:16.227 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=66600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:10:16.227 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=66600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:10:16.227 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=66600 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:10:16.227 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=66600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:10:16.235 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=66600 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:10:16.236 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=66600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:10:16.238 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=66600 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:10:31.228 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=68400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:10:31.228 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=68400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:10:31.228 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=68400 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:10:31.228 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=68400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:10:31.236 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=68400 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:10:31.236 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=68400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:10:31.238 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=68400 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:10:46.227 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=70200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:10:46.227 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=70200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:10:46.227 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=70200 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:10:46.227 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=70200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:10:46.235 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=70200 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:10:46.235 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=70200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:10:46.238 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=70200 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:11:01.227 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=72000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:11:01.227 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=72000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:11:01.227 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=72000 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:11:01.227 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=72000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:11:01.235 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=72000 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:11:01.236 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=72000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:11:01.238 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=72000 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:11:16.227 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=73800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:11:16.227 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=73800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:11:16.227 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=73800 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:11:16.227 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=73800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:11:16.235 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=73800 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:11:16.236 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=73800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:11:16.238 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=73800 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:11:31.227 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=75600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:11:31.227 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=75600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:11:31.227 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=75600 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:11:31.227 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=75600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:11:31.235 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=75600 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:11:31.236 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=75600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:11:31.238 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=75600 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:11:46.227 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=77400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:11:46.227 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=77400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:11:46.227 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=77400 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:11:46.227 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=77400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:11:46.235 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=77400 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:11:46.235 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=77400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:11:46.238 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=77400 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:12:01.235 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=79200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:12:01.235 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=79200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:12:01.235 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=79200 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:12:01.235 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=79200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:12:01.244 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=79200 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:12:01.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=79200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:12:01.246 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=79200 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:12:16.235 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=81000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:12:16.235 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=81000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:12:16.235 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=81000 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:12:16.236 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=81000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:12:16.244 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=81000 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:12:16.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=81000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:12:16.247 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=81000 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:12:31.235 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=82800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:12:31.235 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=82800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:12:31.235 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=82800 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:12:31.236 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=82800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:12:31.244 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=82800 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:12:31.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=82800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:12:31.246 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=82800 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:12:46.236 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=84600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:12:46.236 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=84600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:12:46.236 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=84600 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:12:46.236 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=84600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:12:46.244 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=84600 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:12:46.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=84600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:12:46.247 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=84600 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:13:01.236 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=86400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:13:01.236 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=86400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:13:01.236 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=86400 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:13:01.236 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=86400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:13:01.244 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=86400 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:13:01.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=86400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:13:01.247 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=86400 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:13:16.236 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=88200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:13:16.236 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=88200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:13:16.236 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=88200 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:13:16.236 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=88200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:13:16.244 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=88200 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:13:16.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=88200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:13:16.247 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=88200 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:13:31.236 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=90000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:13:31.236 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=90000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:13:31.236 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=90000 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:13:31.236 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=90000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:13:31.244 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=90000 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:13:31.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=90000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:13:31.247 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=90000 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:13:46.235 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=91800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:13:46.235 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=91800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:13:46.235 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=91800 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:13:46.235 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=91800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:13:46.244 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=91800 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:13:46.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=91800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:13:46.246 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=91800 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:14:01.235 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=93600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:14:01.235 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=93600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:14:01.235 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=93600 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:14:01.236 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=93600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:14:01.244 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=93600 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:14:01.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=93600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:14:01.247 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=93600 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:14:16.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=95400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:14:16.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=95400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:14:16.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=95400 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:14:16.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=95400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:14:16.252 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=95400 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:14:16.252 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=95400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:14:16.255 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=95400 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:14:31.243 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=97200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:14:31.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=97200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:14:31.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=97200 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:14:31.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=97200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:14:31.252 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=97200 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:14:31.252 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=97200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:14:31.255 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=97200 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:14:46.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=99000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:14:46.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=99000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:14:46.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=99000 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:14:46.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=99000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:14:46.252 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=99000 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:14:46.252 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=99000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:14:46.255 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=99000 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:15:01.248 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=100800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:15:01.248 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=100800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:15:01.248 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=100800 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:15:01.248 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=100800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:15:01.252 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=100800 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:15:01.252 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=100800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:15:01.255 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=100800 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:15:16.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=102600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:15:16.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=102600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:15:16.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=102600 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:15:16.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=102600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:15:16.252 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=102600 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:15:16.253 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=102600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:15:16.255 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=102600 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:15:31.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=104400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:15:31.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=104400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:15:31.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=104400 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:15:31.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=104400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:15:31.253 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=104400 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:15:31.253 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=104400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:15:31.255 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=104400 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:15:46.243 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=106200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:15:46.243 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=106200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:15:46.243 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=106200 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:15:46.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=106200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:15:46.252 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=106200 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:15:46.252 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=106200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:15:46.255 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=106200 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:16:01.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=108000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:16:01.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=108000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:16:01.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=108000 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:16:01.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=108000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:16:01.252 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=108000 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:16:01.252 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=108000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:16:01.255 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=108000 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:16:16.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=109800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:16:16.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=109800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:16:16.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=109800 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:16:16.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=109800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:16:16.253 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=109800 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:16:16.253 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=109800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:16:16.255 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=109800 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:16:31.243 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=111600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:16:31.243 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=111600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:16:31.243 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=111600 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:16:31.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=111600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:16:31.252 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=111600 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:16:31.252 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=111600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:16:31.255 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=111600 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:16:46.243 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=113400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:16:46.243 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=113400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:16:46.243 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=113400 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:16:46.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=113400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:16:46.252 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=113400 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:16:46.252 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=113400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:16:46.255 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=113400 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:17:01.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=115200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:17:01.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=115200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:17:01.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=115200 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:17:01.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=115200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:17:01.252 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=115200 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:17:01.252 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=115200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:17:01.255 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=115200 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:17:16.245 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=117000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:17:16.245 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=117000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:17:16.245 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=117000 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:17:16.245 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=117000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:17:16.252 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=117000 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:17:16.252 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=117000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:17:16.255 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=117000 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:17:31.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=118800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:17:31.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=118800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:17:31.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=118800 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:17:31.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=118800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:17:31.252 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=118800 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:17:31.252 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=118800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:17:31.255 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=118800 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:17:46.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=120600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:17:46.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=120600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:17:46.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=120600 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:17:46.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=120600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:17:46.252 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=120600 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:17:46.252 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=120600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:17:46.255 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=120600 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:18:01.243 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=122400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:18:01.243 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=122400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:18:01.243 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=122400 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:18:01.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=122400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:18:01.255 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=122400 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:18:01.255 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=122400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:18:01.255 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=122400 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:18:16.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=124200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:18:16.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=124200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:18:16.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=124200 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:18:16.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=124200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:18:16.252 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=124200 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:18:16.252 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=124200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:18:16.255 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=124200 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:18:31.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=126000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:18:31.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=126000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:18:31.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=126000 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:18:31.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=126000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:18:31.252 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=126000 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:18:31.252 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=126000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:18:31.255 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=126000 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:18:46.256 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=127800 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:19:01.243 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=129600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:19:01.243 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=129600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:19:01.243 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=129600 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:19:01.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=129600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:19:01.252 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=129600 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:19:01.252 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=129600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:19:01.255 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=129600 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:19:16.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=131400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:19:16.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=131400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:19:16.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=131400 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:19:16.244 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=131400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:19:16.253 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=131400 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:19:16.253 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=131400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:19:16.256 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=131400 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:19:31.245 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=133200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:19:31.245 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=133200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:19:31.245 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=133200 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:19:31.245 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=133200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:19:31.252 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=133200 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:19:31.252 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=133200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:19:31.255 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=133200 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:19:46.252 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=135000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:19:46.252 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=135000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:19:46.252 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=135000 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:19:46.252 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=135000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:19:46.260 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=135000 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:19:46.261 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=135000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:19:46.264 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=135000 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:20:01.268 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=136800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:20:01.268 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=136800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:20:01.268 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=136800 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:20:01.269 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=136800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:20:01.277 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=136800 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:20:01.277 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=136800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:20:01.280 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=136800 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:20:16.285 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=138600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:20:16.285 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=138600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:20:16.285 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=138600 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:20:16.285 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=138600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:20:16.294 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=138600 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:20:16.294 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=138600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:20:16.297 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=138600 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:20:31.285 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=140400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:20:31.285 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=140400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:20:31.285 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=140400 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:20:31.285 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=140400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:20:31.294 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=140400 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:20:31.294 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=140400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:20:31.297 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=140400 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:20:46.293 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=142200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:20:46.293 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=142200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:20:46.293 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=142200 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:20:46.294 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=142200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:20:46.302 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=142200 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:20:46.303 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=142200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:20:46.306 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=142200 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:21:01.303 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=144000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:21:01.303 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=144000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:21:01.303 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=144000 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:21:01.303 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=144000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:21:01.310 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=144000 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:21:01.311 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=144000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:21:01.314 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=144000 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:21:16.301 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=145800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:21:16.301 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=145800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:21:16.301 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=145800 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:21:16.302 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=145800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:21:16.310 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=145800 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:21:16.311 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=145800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:21:16.314 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=145800 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:21:31.302 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=147600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:21:31.302 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=147600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:21:31.302 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=147600 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:21:31.302 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=147600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:21:31.310 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=147600 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:21:31.311 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=147600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:21:31.314 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=147600 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:21:46.302 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=149400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:21:46.302 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=149400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:21:46.302 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=149400 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:21:46.302 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=149400 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:21:46.310 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=149400 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:21:46.311 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=149400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:21:46.314 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=149400 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:22:01.302 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=151200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:22:01.302 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=151200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:22:01.302 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=151200 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:22:01.302 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=151200 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:22:01.310 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=151200 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:22:01.311 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=151200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:22:01.314 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=151200 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:22:16.310 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=153000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:22:16.310 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=153000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:22:16.310 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=153000 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:22:16.311 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=153000 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:22:16.319 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=153000 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:22:16.319 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=153000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:22:16.322 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=153000 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:22:31.310 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=154800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:22:31.310 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=154800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:22:31.310 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=154800 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:22:31.311 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=154800 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:22:31.319 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=154800 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:22:31.319 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=154800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:22:31.322 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=154800 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:22:46.310 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=156600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:22:46.310 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=156600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:22:46.310 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=156600 handle=41 fbo=2 gl_tex=116 2880x1800 dpi=4.5
+11-23 00:22:46.310 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=156600 handle=39 fbo=1 gl_tex=58 2880x1800 dpi=1
+11-23 00:22:46.319 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=156600 handle=41 gl_tex=116 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(46,34,47,255) corner=rgba(46,34,47,255)
+11-23 00:22:46.319 16810 20767 I RustStdoutStderr: CTRACE bind_canvas f=156600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:22:46.322 16810 20767 I RustStdoutStderr: CTRACE draw-canvas f=156600 handle=39 gl_tex=58 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(0,0,0,255) corner=rgba(0,0,0,255)
+11-23 00:23:35.554 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=1800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:23:35.554 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=1800 handle=39 fbo=1 gl_tex=16 2880x1800 dpi=1
+11-23 00:23:35.554 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=1800 handle=41 fbo=2 gl_tex=111 2880x1800 dpi=4.5
+11-23 00:23:35.554 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=1800 handle=39 fbo=1 gl_tex=16 2880x1800 dpi=1
+11-23 00:23:35.563 17755 22019 I RustStdoutStderr: CTRACE draw-canvas f=1800 handle=41 gl_tex=111 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(114,133,94,255) corner=rgba(46,34,47,255)
+11-23 00:23:35.563 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=1800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:23:35.566 17755 22019 I RustStdoutStderr: CTRACE draw-canvas f=1800 handle=39 gl_tex=16 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(21,25,18,195) corner=rgba(34,25,35,207)
+11-23 00:23:50.588 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=3600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:23:50.588 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=3600 handle=39 fbo=1 gl_tex=16 2880x1800 dpi=1
+11-23 00:23:50.588 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=3600 handle=41 fbo=2 gl_tex=111 2880x1800 dpi=4.5
+11-23 00:23:50.588 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=3600 handle=39 fbo=1 gl_tex=16 2880x1800 dpi=1
+11-23 00:23:50.597 17755 22019 I RustStdoutStderr: CTRACE draw-canvas f=3600 handle=41 gl_tex=111 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(114,133,94,255) corner=rgba(46,34,47,255)
+11-23 00:23:50.598 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=3600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:23:50.600 17755 22019 I RustStdoutStderr: CTRACE draw-canvas f=3600 handle=39 gl_tex=16 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(216,211,175,255) corner=rgba(16,12,16,197)
+11-23 00:24:05.587 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=5400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:24:05.587 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=5400 handle=39 fbo=1 gl_tex=16 2880x1800 dpi=1
+11-23 00:24:05.587 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=5400 handle=41 fbo=2 gl_tex=111 2880x1800 dpi=4.5
+11-23 00:24:05.588 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=5400 handle=39 fbo=1 gl_tex=16 2880x1800 dpi=1
+11-23 00:24:05.597 17755 22019 I RustStdoutStderr: CTRACE draw-canvas f=5400 handle=41 gl_tex=111 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(114,133,94,255) corner=rgba(46,34,47,255)
+11-23 00:24:05.598 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=5400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:24:05.600 17755 22019 I RustStdoutStderr: CTRACE draw-canvas f=5400 handle=39 gl_tex=16 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(216,211,175,255) corner=rgba(16,12,16,197)
+11-23 00:24:20.596 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=7200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:24:20.596 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=7200 handle=39 fbo=1 gl_tex=16 2880x1800 dpi=1
+11-23 00:24:20.596 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=7200 handle=41 fbo=2 gl_tex=111 2880x1800 dpi=4.5
+11-23 00:24:20.596 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=7200 handle=39 fbo=1 gl_tex=16 2880x1800 dpi=1
+11-23 00:24:20.606 17755 22019 I RustStdoutStderr: CTRACE draw-canvas f=7200 handle=41 gl_tex=111 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(114,133,94,255) corner=rgba(46,34,47,255)
+11-23 00:24:20.606 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=7200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:24:20.608 17755 22019 I RustStdoutStderr: CTRACE draw-canvas f=7200 handle=39 gl_tex=16 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(216,211,175,255) corner=rgba(16,12,16,197)
+11-23 00:24:35.596 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=9000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:24:35.596 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=9000 handle=39 fbo=1 gl_tex=16 2880x1800 dpi=1
+11-23 00:24:35.596 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=9000 handle=41 fbo=2 gl_tex=111 2880x1800 dpi=4.5
+11-23 00:24:35.596 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=9000 handle=39 fbo=1 gl_tex=16 2880x1800 dpi=1
+11-23 00:24:35.605 17755 22019 I RustStdoutStderr: CTRACE draw-canvas f=9000 handle=41 gl_tex=111 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(114,133,94,255) corner=rgba(46,34,47,255)
+11-23 00:24:35.606 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=9000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:24:35.608 17755 22019 I RustStdoutStderr: CTRACE draw-canvas f=9000 handle=39 gl_tex=16 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(216,211,175,255) corner=rgba(16,12,16,197)
+11-23 00:24:50.643 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=10800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:24:50.643 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=10800 handle=39 fbo=1 gl_tex=16 2880x1800 dpi=1
+11-23 00:24:50.643 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=10800 handle=41 fbo=2 gl_tex=111 2880x1800 dpi=4.5
+11-23 00:24:50.644 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=10800 handle=39 fbo=1 gl_tex=16 2880x1800 dpi=1
+11-23 00:24:50.650 17755 22019 I RustStdoutStderr: CTRACE draw-canvas f=10800 handle=41 gl_tex=111 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(114,133,94,255) corner=rgba(46,34,47,255)
+11-23 00:24:50.651 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=10800 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:24:50.653 17755 22019 I RustStdoutStderr: CTRACE draw-canvas f=10800 handle=39 gl_tex=16 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(216,211,175,255) corner=rgba(16,12,16,197)
+11-23 00:25:05.766 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=12600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:25:05.766 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=12600 handle=39 fbo=1 gl_tex=16 2880x1800 dpi=1
+11-23 00:25:05.766 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=12600 handle=41 fbo=2 gl_tex=111 2880x1800 dpi=4.5
+11-23 00:25:05.766 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=12600 handle=39 fbo=1 gl_tex=16 2880x1800 dpi=1
+11-23 00:25:05.775 17755 22019 I RustStdoutStderr: CTRACE draw-canvas f=12600 handle=41 gl_tex=111 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(114,133,94,255) corner=rgba(46,34,47,255)
+11-23 00:25:05.775 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=12600 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:25:05.778 17755 22019 I RustStdoutStderr: CTRACE draw-canvas f=12600 handle=39 gl_tex=16 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(216,211,175,255) corner=rgba(16,12,16,197)
+11-23 00:25:20.915 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=14400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:25:20.915 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=14400 handle=39 fbo=1 gl_tex=16 2880x1800 dpi=1
+11-23 00:25:20.915 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=14400 handle=41 fbo=2 gl_tex=111 2880x1800 dpi=4.5
+11-23 00:25:20.915 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=14400 handle=39 fbo=1 gl_tex=16 2880x1800 dpi=1
+11-23 00:25:20.924 17755 22019 I RustStdoutStderr: CTRACE draw-canvas f=14400 handle=41 gl_tex=111 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(114,133,94,255) corner=rgba(46,34,47,255)
+11-23 00:25:20.924 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=14400 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:25:20.927 17755 22019 I RustStdoutStderr: CTRACE draw-canvas f=14400 handle=39 gl_tex=16 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(216,211,175,255) corner=rgba(16,12,16,197)
+11-23 00:25:36.013 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=16200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:25:36.013 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=16200 handle=39 fbo=1 gl_tex=16 2880x1800 dpi=1
+11-23 00:25:36.013 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=16200 handle=41 fbo=2 gl_tex=111 2880x1800 dpi=4.5
+11-23 00:25:36.013 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=16200 handle=39 fbo=1 gl_tex=16 2880x1800 dpi=1
+11-23 00:25:36.022 17755 22019 I RustStdoutStderr: CTRACE draw-canvas f=16200 handle=41 gl_tex=111 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(114,133,94,255) corner=rgba(46,34,47,255)
+11-23 00:25:36.023 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=16200 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:25:36.025 17755 22019 I RustStdoutStderr: CTRACE draw-canvas f=16200 handle=39 gl_tex=16 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(216,211,175,255) corner=rgba(16,12,16,197)
+11-23 00:25:51.139 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=18000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:25:51.139 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=18000 handle=39 fbo=1 gl_tex=16 2880x1800 dpi=1
+11-23 00:25:51.139 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=18000 handle=41 fbo=2 gl_tex=111 2880x1800 dpi=4.5
+11-23 00:25:51.139 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=18000 handle=39 fbo=1 gl_tex=16 2880x1800 dpi=1
+11-23 00:25:51.147 17755 22019 I RustStdoutStderr: CTRACE draw-canvas f=18000 handle=41 gl_tex=111 fbo=2 bound=39 2880x1800 dpi-log=640x400 center=rgba(114,133,94,255) corner=rgba(46,34,47,255)
+11-23 00:25:51.148 17755 22019 I RustStdoutStderr: CTRACE bind_canvas f=18000 handle=0 fbo=0 gl_tex=0 2880x1800 dpi=1
+11-23 00:25:51.150 17755 22019 I RustStdoutStderr: CTRACE draw-canvas f=18000 handle=39 gl_tex=16 fbo=1 bound=0 2880x1800 dpi-log=2880x1800 center=rgba(216,211,175,255) corner=rgba(16,12,16,197)
