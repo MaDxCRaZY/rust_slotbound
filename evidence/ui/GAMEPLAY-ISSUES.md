@@ -218,6 +218,70 @@ should be explicitly accepted or reverted to PC letterbox.
 
 ---
 
+## User-called-out gameplay visuals (investigated after the first inventory)
+
+These were explicitly reported after the initial pass: *"the cloud goes above the slot machine,
+the slot machine has few orange rectangle shot, the symbols one is always visible"*. Full-resolution
+crops: `issues-machine-crop-p-wave.png`, `issues-machine-crop-p-spin1.png`,
+`issues-machine-crop-after-stress.png`.
+
+### A. White clouds drawn over the slot machine
+
+The crops show a white cloud covering the machine's right column (`p-wave`, `after-stress`) and
+the entire reel grid during a spin (`p-spin1`). The original-engine reference
+(`D:\NativePort2\Slotbound\port\out\wave.png`) shows clouds confined to the battlefield panel.
+
+Draw-stream evidence (`issues-upgrade-drawstream.txt` shows the same frame structure; the battle
+stream is `drawdiag-battle-roll.txt`): the slot machine layers are drawn **first**, then
+`mainbackgroundpaperfront.png`, then `battlefield1/0.png … 4.png` — including
+`battlefield1/1.png` (a 380×130 white cloud image) drawn at **scale 2.0** at x=183 and x=563.
+With the game's centred origin that quad spans roughly x=-197…563 virtual, i.e. across the
+machine's x=0…160 range. Because the engine's `love.graphics.setScissor` is a no-op
+(`love_api.rs:974`), nothing clips the battlefield layers to the right panel, so the cloud paints
+over the machine. Corpus draw order (`decompiled_lua/main.lua` battlefield phase) combined with
+the no-op scissor is the proven mechanism; the exact parallax offset difference versus PC is not
+isolated (the port's 640×400 adaptation, issue #7, changes `ui.scale`-derived positions).
+
+### B. "Few orange rectangles" on the machine
+
+These are the **same fallback squares as issue #2**, plus the win-effect remnants:
+`drawSymbol`'s `"W"` branch paints `setColor(0.95,0.55,0.55)` (salmon/orange) rectangles — only 3
+of 9 cells are filled in `p-wave`/`after-stress`, hence "few". During a win, confetti and `dye`
+overlays draw small tan/coloured rectangles on top (`p-spin1` crop), but the actual icon and
+glow passes are skipped by the four `typeOf("Texture")` guards in `effects.lua:21112, 89769, 89925`
+(they `return` immediately). So the "orange rectangles" are not a separate defect — they are the
+visible remainder of the broken symbol/texture-object shim.
+
+### C. Symbols panel always visible (and jumping position)
+
+`evidence/ui/issues-reel-salmon.png`, `issues-after-40-taps.png`: the panel with 7 icon rows and
+20/20/20/15/15/10 % odds is drawn on **every** frame, with its anchor following the last tap.
+The original-engine reference does not show it unless the monster head is hovered.
+
+Complete, proven chain:
+
+1. `decompiled_lua/main.lua:19664-19678` computes `ui._monsterHeadHovered` from
+   `var_446_109:getPixel(x, y)` alpha > threshold; `var_446_109` is
+   `monsterhead.png`, a **640×360 full-screen** image (draw stream: dims `640|360`), so the hit
+   rectangle covers the entire screen. The real asset has 228,649 of 230,400 pixels transparent
+   (PIL alpha check), so the corpus alpha test is meaningful — on PC only the head itself is hoverable.
+2. `engine/src/love_api.rs:680-682` — `drawable_object.getPixel` unconditionally returns
+   `0, 0, 0, 255`; the alpha test therefore passes for **every** cursor position.
+3. `decompiled_lua/main.lua:31363-31383` — hovered=true ramps `ui.symbolOddsTooltipState.fade`
+   to 1; there is no path back to 0 while the fake alpha persists.
+4. `decompiled_lua/main.lua:19901-19913` + `23681-23684` — the deferred tooltip is scheduled and
+   drawn each frame; the draw stream confirms 7 tooltip icons at x=265–296, y=112–196 plus
+   `slotlock.png`, on every captured frame.
+5. `engine/src/lib.rs:166-169` keeps `love.mouse.getPosition` at the last touch forever, so the
+   panel's anchor follows the last tap rather than being neutralised.
+
+A real `getPixel` (sampling decoded PNG alpha) plus clearing/neutralising the emulated mouse
+position after release would restore the corpus behaviour. This is the same class of defect as
+issue #2 (fake image-object methods), and it also affects any other pixel-accurate hover/hit test
+in the game.
+
+---
+
 ## Engine API gap snapshot (gameplay-critical)
 
 Confirmed in `engine/src/love_api.rs` as of this build:
