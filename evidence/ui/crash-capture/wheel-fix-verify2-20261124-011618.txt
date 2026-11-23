@@ -1,0 +1,472 @@
+--------- beginning of main
+11-24 01:16:10.415  1530  2615 E HWComposer: getLuts: getLuts failed for display 4630946808805831297: UNSUPPORTED (8)
+11-24 01:16:10.494 10496 10496 I adbd    : in ShellService: export ANDROID_LOG_TAGS=''; exec logcat '-v' 'threadtime'
+11-24 01:16:10.522 10496 10496 I adbd    : in ShellService: input swipe 1280 1020 1700 600 1200
+11-24 01:16:10.565  2463  2463 E cutils-trace: Error opening trace file: No such file or directory (2)
+--------- beginning of system
+11-24 01:16:10.567  8545 10923 W MIUIInput: Input event injection from package: null action ACTION_DOWN
+11-24 01:16:10.567  8545  8745 I MIUIInput: [MotionEvent] publisher action=0x0, deviceId=-1, 84478026, channel '8ea17ee com.slotbound.engine/android.app.NativeActivity'
+11-24 01:16:10.567  8545  8745 I MIUIInput: [MotionEvent] publisher action=0x0, deviceId=-1, 84478026, channel '[Gesture Monitor] WMShell'
+11-24 01:16:10.567  8545  8745 I MIUIInput: [MotionEvent] publisher action=0x0, deviceId=-1, 84478026, channel '[Gesture Monitor] swipe-up'
+11-24 01:16:10.567  8545  8745 I MIUIInput: [MotionEvent] publisher action=0x0, deviceId=-1, 84478026, channel '[Gesture Monitor] miui-gesture'
+11-24 01:16:10.568  8545  8921 I ProcessManager: getRenderThreadTidByPid, caller=8545
+11-24 01:16:10.568  1530  1530 D RefreshRateSelector: Touch Boost
+11-24 01:16:10.568  1530  1530 D MI-SF   : modeGroup0 mIsSupportAutomodeForMaxFpsSetting is 0(0), getCurrentBrightness() = 0(880), mIsKeepAutoMode 0 isAutoModeAllowed() 1
+11-24 01:16:10.568  1530  1530 D RefreshRateSelector: fixedMode_group: 0, isFindModeGroup 0
+11-24 01:16:10.568  1530  1530 D RefreshRateSelector: find max refresh rate:120, mode Group:0
+11-24 01:16:10.569  9447  9670 D MiuiInfinityModeThermalArea: onInputEvent action=0
+11-24 01:16:10.569  9447  9670 D MiuiInfinityModeThermalArea: freeformHotSpotDetection isInFreeform:false
+11-24 01:16:10.570  9447  9670 D MiuiFreeformModeGestureHandler: start handle MotionEvents:(1280.0,1020.0)
+11-24 01:16:10.570  9447  9670 D MiuiFreeformModeGestureHandler: handleMotionEvents mActiveMiuiFreeformTask null x: 1280.0 y: 1020.0 current miuiFreeformModeTaskInfo: 
+11-24 01:16:10.570  9447  9670 D MultiTaskingTaskRepository: getTopFullscreenTaskInfo: taskId=665 windowingMode=1 isVisible=true isTopActivityTransparent=false
+11-24 01:16:10.570  9011  9011 D MiuiPadHome_GestureInputHelper: onInputEvent action=ACTION_DOWN
+11-24 01:16:10.570  9447  9670 D MiuiDecorationDot: isTouchedInTopCaption: taskId = 665,  captionTouchRegion = RectF(1366.5, 0.0, 1513.5, 100.0) pointRelativeToTask=PointF(1280.0, 1020.0) isSplitTask=false eventX=1280.0 eventY=1020.0
+11-24 01:16:10.570 30473 30473 I MIUIInput: [MotionEvent] ViewRootImpl windowName 'com.slotbound.engine/android.app.NativeActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=84478026, downTime=84478026, phoneEventTime=01:16:10.566 } moveCount:0
+11-24 01:16:10.570  9447  9670 D MiuiDecorationDot: isTouchedInTopCaption: taskId = 665, point not in captionTouchRegion
+11-24 01:16:10.570  8545  8583 I MiuiSplitInputMethodImpl: Skip onPointerDownOutsideFocusLocked
+11-24 01:16:10.570  9447  9670 D MulWinSwitchEventHandler: dispatchToFullOrSplitDecorationDot: touchedTaskId=-1
+11-24 01:16:10.571  9447  9670 D MulWinSwitchEventHandler: handleReceivedMotionEvent: mTouchedBottomTaskId=-1
+11-24 01:16:10.571  8545  8583 I MiuiSplitInputMethodImpl: Skip onPointerDownOutsideFocusLocked
+11-24 01:16:10.571  9011  9011 W RecentsModel: getRunningTaskContainHome containHome : true
+11-24 01:16:10.571  8545  8583 I MiuiSplitInputMethodImpl: Skip onPointerDownOutsideFocusLocked
+11-24 01:16:10.571  8545  8583 I MiuiSplitInputMethodImpl: Skip onPointerDownOutsideFocusLocked
+11-24 01:16:10.573 30473  2275 I SlotBoundEngine: input routed #93: __sb_input('tpress',0,1280.0,1020.0)0
+11-24 01:16:10.573 30473  2273 I RustStdoutStderr: [SlotBoundEngine] input routed #93: __sb_input('tpress',0,1280.0,1020.0)0
+11-24 01:16:10.573 30473  2275 I SlotBoundEngine: input routed #94: __sb_input('mpress',1280.0,1020.0,1,true,1)0
+11-24 01:16:10.573  9011  9011 W RecentsModel: getRunningTask return tasks.get(0)= TaskInfo{userId=0 taskId=665 effectiveUid=10474 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.slotbound.engine/android.app.NativeActivity } baseActivity=ComponentInfo{com.slotbound.engine/android.app.NativeActivity} topActivity=ComponentInfo{com.slotbound.engine/android.app.NativeActivity} origActivity=null realActivity=ComponentInfo{com.slotbound.engine/android.app.NativeActivity} numActivities=1 lastActiveTime=190705053 supportsSplitScreenMultiWindow=true mSoScDisplayMode=-1 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=200 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@eaf71c2} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{368bbd3 android.app.NativeActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(64, 919 - 1736, 2010) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false topActivityInMiuiSizeCompat=false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 2880, 1762) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} isImmersive=false mTopActivityRequestOrientation=0 mStatusBarParent=null mNavBarParent=null mBehindAppLockPkg=null mOriginatingUid=0 isEmbedded=false shouldBeVisible=true isCreatedByOrganizer=false mIsCastMode=false mTopActivityMediaSize=Rect(0, 0 - 0, 0) mTopActivityRecordName=ActivityRecord{51937825 u0 com.slotbound.engine/android.app.NativeActivity t665} mTopActivityOrientation=0 topActivityMainWindowFrame=null}
+11-24 01:16:10.573 30473  2273 I RustStdoutStderr: [SlotBoundEngine] input routed #94: __sb_input('mpress',1280.0,1020.0,1,true,1)0
+11-24 01:16:10.573  9011  9011 D MiuiPadHome_GestureModeApp: isReadyToQuickSwitch11Mode: 1
+11-24 01:16:10.574  9011  9011 D GestureModeHelper: isGoogleOverlay=false   process=-1.0   isUseGoogleMinusScreenMode=false
+11-24 01:16:10.574  9011  9011 D MiuiPadHome_GestureModeApp: isReadyToQuickSwitch11Mode: 1
+11-24 01:16:10.574  9011  9011 D GestureModeHelper: createGes11tureMode: false===false===false===false===false===false
+11-24 01:16:10.574  9011  9011 D MiuiPadHome_GestureModeApp: isReadyToQuickSwitch11Mode: 1
+11-24 01:16:10.574  9011  9011 D MiuiPadHome_GestureInputHelper: onInputEvent, lastGestureMode=com.miui.home.recents.GestureModeApp@b249d15, newGestureMode=com.miui.home.recents.GestureModeApp@b249d15
+11-24 01:16:10.574  9011  9011 D MiuiPadHome_GestureMode: setGestureTouchE1ventTracker: com.miui.home.recents.GestureTouchEventTracker@e8d7358
+11-24 01:16:10.576  9011  9011 D GestureTouchEventTracker: use Rotation : displayRotation = 2
+11-24 01:16:10.576  9011  9011 I GestureTouchEventTracker: initValues: isDockNeedFollowGesture=true
+11-24 01:16:10.576  9011  9011 D Dock_MainStateManager: appState onDown
+11-24 01:16:10.577  9011  9011 D Dock_ViewManager: same transaction, ignore
+11-24 01:16:10.577  9011  9011 D MiuiPadHome_GestureModeApp: WithoutDock, runningTaskTopActivityComponentName=android.app.NativeActivity, withoutDock=false
+11-24 01:16:10.577  9011  9011 I MiuiPadHome_GestureInputHelper: onInputEvent: mIsUseNewDock = true getDockController =  +true
+11-24 01:16:10.577  9011  9011 D MiuiPadHome_GestureInputHelper: mIsStartGesture is false, mIsUseNewDock is true, isTouchCountAndHotSeatSupport is truemGestureMode = com.miui.home.recents.GestureModeApp@b249d15
+11-24 01:16:10.578 11898 12765 E captain : match failed, caused by java.util.regex.PatternSyntaxException: Syntax error in regexp pattern near index 1
+11-24 01:16:10.578 11898 12765 E captain : *.activity.StartActivity
+11-24 01:16:10.578 11898 12765 E captain :  ^
+11-24 01:16:10.578 11898 12765 E captain : 	at com.android.icu.util.regex.PatternNative.compileImpl(Native Method)
+11-24 01:16:10.578 11898 12765 E captain : 	at com.android.icu.util.regex.PatternNative.<init>(PatternNative.java:53)
+11-24 01:16:10.578 11898 12765 E captain : 	at com.android.icu.util.regex.PatternNative.create(PatternNative.java:49)
+11-24 01:16:10.578 11898 12765 E captain : 	at java.util.regex.Pattern.compile(Pattern.java:3533)
+11-24 01:16:10.578 11898 12765 E captain : 	at java.util.regex.Pattern.<init>(Pattern.java:1419)
+11-24 01:16:10.578 11898 12765 E captain : 	at java.util.regex.Pattern.compile(Pattern.java:921)
+11-24 01:16:10.578 11898 12765 E captain : 	at kotlin.text.j.<init>(SourceFile:3)
+11-24 01:16:10.578 11898 12765 E captain : 	at com.xiaomi.xms.captain.engine.repo.TrialRepo.i(Unknown Source:76)
+11-24 01:16:10.578 11898 12765 E captain : 	at com.xiaomi.xms.captain.engine.repo.TrialRepo.h(Unknown Source:127)
+11-24 01:16:10.578 11898 12765 E captain : 	at com.xiaomi.xms.captain.engine.repo.TrialRepo$isTargetPage$1.invokeSuspend(Unknown Source:12)
+11-24 01:16:10.578 11898 12765 E captain : 	at kotlin.coroutines.jvm.internal.a.resumeWith(Unknown Source:8)
+11-24 01:16:10.578 11898 12765 E captain : 	at kotlinx.coroutines.r0.run(Unknown Source:112)
+11-24 01:16:10.578 11898 12765 E captain : 	at kotlinx.coroutines.internal.i$a.run(Unknown Source:3)
+11-24 01:16:10.578 11898 12765 E captain : 	at nc.k.run(Unknown Source:2)
+11-24 01:16:10.578 11898 12765 E captain : 	at nc.a$a.run(Unknown Source:63)
+11-24 01:16:10.579 11898 12765 E captain : match failed, caused by java.util.regex.PatternSyntaxException: Syntax error in regexp pattern near index 1
+11-24 01:16:10.579 11898 12765 E captain : *.activity.LauncherActivity
+11-24 01:16:10.579 11898 12765 E captain :  ^
+11-24 01:16:10.579 11898 12765 E captain : 	at com.android.icu.util.regex.PatternNative.compileImpl(Native Method)
+11-24 01:16:10.579 11898 12765 E captain : 	at com.android.icu.util.regex.PatternNative.<init>(PatternNative.java:53)
+11-24 01:16:10.579 11898 12765 E captain : 	at com.android.icu.util.regex.PatternNative.create(PatternNative.java:49)
+11-24 01:16:10.579 11898 12765 E captain : 	at java.util.regex.Pattern.compile(Pattern.java:3533)
+11-24 01:16:10.579 11898 12765 E captain : 	at java.util.regex.Pattern.<init>(Pattern.java:1419)
+11-24 01:16:10.579 11898 12765 E captain : 	at java.util.regex.Pattern.compile(Pattern.java:921)
+11-24 01:16:10.579 11898 12765 E captain : 	at kotlin.text.j.<init>(SourceFile:3)
+11-24 01:16:10.579 11898 12765 E captain : 	at com.xiaomi.xms.captain.engine.repo.TrialRepo.i(Unknown Source:76)
+11-24 01:16:10.579 11898 12765 E captain : 	at com.xiaomi.xms.captain.engine.repo.TrialRepo.h(Unknown Source:127)
+11-24 01:16:10.579 11898 12765 E captain : 	at com.xiaomi.xms.captain.engine.repo.TrialRepo$isTargetPage$1.invokeSuspend(Unknown Source:12)
+11-24 01:16:10.579 11898 12765 E captain : 	at kotlin.coroutines.jvm.internal.a.resumeWith(Unknown Source:8)
+11-24 01:16:10.579 11898 12765 E captain : 	at kotlinx.coroutines.r0.run(Unknown Source:112)
+11-24 01:16:10.579 11898 12765 E captain : 	at kotlinx.coroutines.internal.i$a.run(Unknown Source:3)
+11-24 01:16:10.579 11898 12765 E captain : 	at nc.k.run(Unknown Source:2)
+11-24 01:16:10.579 11898 12765 E captain : 	at nc.a$a.run(Unknown Source:63)
+11-24 01:16:10.588  9011  9011 D GestureTouchEventTracker: mTriggeringGesture = true
+11-24 01:16:10.590 30473  2275 I SlotBoundAudio: audio play requested id=2
+11-24 01:16:10.590 30473  2273 I RustStdoutStderr: [SlotBoundAudio] audio play requested id=2
+11-24 01:16:10.596  9011  9011 D GestureTouchEventTracker: mTriggeringGesture = true
+11-24 01:16:10.596  9011  9011 D GestureTouchEventTracker: triggerGesture  x=1280.0   y=1020.0   pointerNum=1   swipeDirection=4
+11-24 01:16:10.596  9011  9011 D MiuiPadHome_GestureModeApp: isStartRecentsNotFinish isQuickSwitchMode=false isStartRecentsWaitCallback=false isRecentsRemoteAnimStarted=false isRecentOpenAnimRunning=false
+11-24 01:16:10.596  9011  9011 D MiuiPadHome_GestureMode: isSupportGestureOperation   gestureOperation=GestureOperation{mTouchRegion=RectF(0.0, 0.0, 2880.0, 1722.3438), mPointerNum=3, mSwipeDirection=1}
+11-24 01:16:10.596  9011  9011 D MiuiPadHome_GestureMode: isSupportGestureOperation   gestureOperation=GestureOperation{mTouchRegion=RectF(0.0, 0.0, 2880.0, 1722.3438), mPointerNum=4, mSwipeDirection=4}
+11-24 01:16:10.596  9011  9011 D MiuiPadHome_GestureMode: isSupportGestureOperation   gestureOperation=GestureOperation{mTouchRegion=RectF(0.0, 0.0, 2880.0, 1722.3438), mPointerNum=4, mSwipeDirection=3}
+11-24 01:16:10.596  9011  9011 D MiuiPadHome_GestureMode: isSupportGestureOperation   gestureOperation=GestureOperation{mTouchRegion=RectF(0.0, 0.0, 2880.0, 1722.3438), mPointerNum=3, mSwipeDirection=4}
+11-24 01:16:10.596  9011  9011 D MiuiPadHome_GestureMode: isSupportGestureOperation   gestureOperation=GestureOperation{mTouchRegion=GestureTraggeRange{mLeftRange=RectF(0.0, 0.0, 0.0, 0.0), mCenterRange=RectF(230.4, 1722.3438, 2649.6, 1801.0), mRightRange=RectF(0.0, 0.0, 0.0, 0.0), mRootBounds=Rect(0, 0 - 1800, 2880), mLotBounds=Rect(0, 0 - 0, 0), mRobBounds=Rect(0, 0 - 0, 0), mRelayAreaBounds=RectF(0.0, 0.0, 0.0, 0.0), mState=-3, mIsMinimized=false, mMinimizedSize=0}, mPointerNum=1, mSwipeDirection=1}
+11-24 01:16:10.596  9011  9011 D MiuiPadHome_GestureMode: isSupportGestureOperation   gestureOperation=GestureOperation{mTouchRegion=RectF(0.0, 0.0, 2880.0, 1722.3438), mPointerNum=3, mSwipeDirection=3}
+11-24 01:16:10.596  9011  9011 D MiuiPadHome_GestureMode: isSupportGestureOperation   gestureOperation=GestureOperation{mTouchRegion=RectF(0.0, 0.0, 2880.0, 1722.3438), mPointerNum=4, mSwipeDirection=1}
+11-24 01:16:10.596  9011  9011 D MiuiPadHome_GestureMode: isSupportGestureOperation   gestureOperation=GestureOperation{mTouchRegion=GestureTraggeRange{mLeftRange=RectF(0.0, 0.0, 0.0, 0.0), mCenterRange=RectF(230.4, 1722.3438, 2649.6, 1801.0), mRightRange=RectF(0.0, 0.0, 0.0, 0.0), mRootBounds=Rect(0, 0 - 1800, 2880), mLotBounds=Rect(0, 0 - 0, 0), mRobBounds=Rect(0, 0 - 0, 0), mRelayAreaBounds=RectF(0.0, 0.0, 0.0, 0.0), mState=-3, mIsMinimized=false, mMinimizedSize=0}, mPointerNum=1, mSwipeDirection=3}
+11-24 01:16:10.596  9011  9011 D MiuiPadHome_GestureMode: isSupportGestureOperation   gestureOperation=GestureOperation{mTouchRegion=GestureTraggeRange{mLeftRange=RectF(0.0, 0.0, 0.0, 0.0), mCenterRange=RectF(230.4, 1722.3438, 2649.6, 1801.0), mRightRange=RectF(0.0, 0.0, 0.0, 0.0), mRootBounds=Rect(0, 0 - 1800, 2880), mLotBounds=Rect(0, 0 - 0, 0), mRobBounds=Rect(0, 0 - 0, 0), mRelayAreaBounds=RectF(0.0, 0.0, 0.0, 0.0), mState=-3, mIsMinimized=false, mMinimizedSize=0}, mPointerNum=1, mSwipeDirection=4}
+11-24 01:16:10.596  9011  9011 D MiuiPadHome_GestureInputHelper: onTriggerGestureFailed
+11-24 01:16:10.613  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.615  1530  2615 E HWComposer: getLuts: getLuts failed for display 4630946808805831297: UNSUPPORTED (8)
+11-24 01:16:10.621  8545  8921 I ProcessManager: getRenderThreadTidByPid, caller=8545
+11-24 01:16:10.622  8545  8581 I ProcessManager: getRenderThreadTidByPid, caller=8545
+11-24 01:16:10.629  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.646  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.663  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.679  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.687  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.696  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.704  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.721  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.728 10116 10255 D MiuiFastConnectService_Plugin: stopBleScan: scanning: true
+11-24 01:16:10.728 10116 10255 D BluetoothAdapter: isLeEnabled(): ON
+11-24 01:16:10.728 10116 10255 D BluetoothAdapter: isLeEnabled(): ON
+11-24 01:16:10.729  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.730  9190  9206 D ScanController: stopScan() - queue size =3
+11-24 01:16:10.731  9190  9206 D ScanController: unregisterScanner() - scannerId=2
+11-24 01:16:10.731  9190  9206 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:147 Unregister: in shim layer, scannerId=2
+11-24 01:16:10.731 10116 10255 D BluetoothAdapter: isLeEnabled(): ON
+11-24 01:16:10.732  9190  9206 D ScanController: stopScan() - queue size =3
+11-24 01:16:10.733  9190  9206 D ScanController: unregisterScanner() - scannerId=3
+11-24 01:16:10.733  9190  9206 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:147 Unregister: in shim layer, scannerId=3
+11-24 01:16:10.746  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.762  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.771  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.772  9190  9875 I ScanManager: msg.what = MSG_CHECK_SCAN_STATUS, msg.arg1 = CHECK_BACKGROUND_TIMEOUT
+11-24 01:16:10.775  9190  9875 I ScanManager: msg.what = MSG_STOP_BLE_SCAN, msg.arg1 = None
+11-24 01:16:10.775  9190  9875 D ScanManager: track LE scan event: callerPackage = [com.xiaomi.bluetooth], scanMode = [0], reportDelayMillis = [0], behavior = [2], scannerId = [2], duration = [60027]
+11-24 01:16:10.776  9190  9875 D ScanManager: handling stopping scan  [ScanClient scanModeApp 0 scanModeUsed 0 scannerId 2 [appScanStats android.uid.bluetooth:1002]]
+11-24 01:16:10.776  9190  9589 D BT_OneTrack_I/F: region:CN
+11-24 01:16:10.776  9190  9875 E BluetoothUtils: isDeepDozeMode? false
+11-24 01:16:10.776  9190  9875 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:186 ScanFilterParamSetup: in shim layer, clientIf=2
+11-24 01:16:10.776  9190  9787 D ScanController: onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+11-24 01:16:10.776  9190  9787 D ScanManager: callback done for scannerId - 2 status - 0
+11-24 01:16:10.776  1430  1430 D vendor.qti.bluetooth@1.0-ibs_handler: SerialClockVote: vote for UART CLK ON
+11-24 01:16:10.777  9190  9875 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:186 ScanFilterParamSetup: in shim layer, clientIf=2
+11-24 01:16:10.777  1430  1430 D vendor.qti.bluetooth@1.0-wake_lock: Acquire wakelock is acquired 
+11-24 01:16:10.777  9190  9787 D ScanController: onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+11-24 01:16:10.777  1430  1430 I vendor.qti.bluetooth@1.0-ibs_handler: DeviceWakeUp: Writing IBS_WAKE_IND
+11-24 01:16:10.777  9190  9787 D ScanManager: callback done for scannerId - 2 status - 0
+11-24 01:16:10.777  9190  9875 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:186 ScanFilterParamSetup: in shim layer, clientIf=2
+11-24 01:16:10.777  9190  9787 D ScanController: onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+11-24 01:16:10.777  9190  9787 D ScanManager: callback done for scannerId - 2 status - 0
+11-24 01:16:10.777  9190  9875 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:186 ScanFilterParamSetup: in shim layer, clientIf=2
+11-24 01:16:10.778  9190  9787 D ScanController: onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+11-24 01:16:10.778  9190  9787 D ScanManager: callback done for scannerId - 2 status - 0
+11-24 01:16:10.778  9190  9875 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:186 ScanFilterParamSetup: in shim layer, clientIf=2
+11-24 01:16:10.778  9190  9787 D ScanController: onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+11-24 01:16:10.778  9190  9787 D ScanManager: callback done for scannerId - 2 status - 0
+11-24 01:16:10.778  9190  9875 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:186 ScanFilterParamSetup: in shim layer, clientIf=2
+11-24 01:16:10.778  9190  9787 D ScanController: onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+11-24 01:16:10.778  9190  9787 D ScanManager: callback done for scannerId - 2 status - 0
+11-24 01:16:10.778  9190  9875 D ScanManager: configureRegularScanParams() - queue=2
+11-24 01:16:10.778  9190  9875 D ScanManager: configureRegularScanParams() - queue empty, scan stopped
+11-24 01:16:10.779  9190  9875 I ScanManager: msg.what = MSG_STOP_BLE_SCAN, msg.arg1 = None
+11-24 01:16:10.779  9190  9875 D ScanManager: track LE scan event: callerPackage = [com.xiaomi.bluetooth], scanMode = [0], reportDelayMillis = [0], behavior = [2], scannerId = [3], duration = [60024]
+11-24 01:16:10.779  9190  9875 D ScanManager: handling stopping scan  [ScanClient scanModeApp 0 scanModeUsed 0 scannerId 3 [appScanStats android.uid.bluetooth:1002]]
+11-24 01:16:10.779  9190  9875 E BluetoothUtils: isDeepDozeMode? false
+11-24 01:16:10.780  9190  9875 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:186 ScanFilterParamSetup: in shim layer, clientIf=3
+11-24 01:16:10.780  9190  9787 D ScanController: onScanFilterParamsConfigured() - clientIf=3, status=0, action=0, availableSpace=0
+11-24 01:16:10.780  9190  9787 D ScanManager: callback done for scannerId - 3 status - 0
+11-24 01:16:10.780  9190  9875 D ScanManager: configureRegularScanParams() - queue=1
+11-24 01:16:10.780  9190  9875 D ScanManager: configureRegularScanParams() - queue empty, scan stopped
+11-24 01:16:10.780  8545 11243 I SmartPower: com.miui.analytics/10288(20732): idle->background(57061ms) R(service start com.miui.analytics/.onetrack.OneTrackService) adj=0.
+11-24 01:16:10.781  8545 11243 D ActivityManager: Logging startService for com.miui.analytics, stopped=false, firstLaunch=false, intent=Intent { act=onetrack.action.TRACK_EVENT flg=0x2 xflg=0x4 pkg=com.miui.analytics (has extras) }, r.app=ProcessRecord{888f4b0 20732:com.miui.analytics/u0a288}
+11-24 01:16:10.781  9190  9589 D BT_OneTrack_I/F: region:CN
+11-24 01:16:10.783  1430  9758 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Received IBS_WAKE_ACK: 0xFC
+11-24 01:16:10.783  1430  9758 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Signal wack_cond_
+11-24 01:16:10.783  1430  1430 D vendor.qti.bluetooth@1.0-ibs_handler: DeviceWakeUp: Unblocked from waiting for FC, pthread_cond_timedwait ret = 0
+11-24 01:16:10.783  1430  9758 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+11-24 01:16:10.783  1430  9758 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Writing IBS_WAKE_ACK
+11-24 01:16:10.783  8545 11243 D ActivityManager: Logging startService for com.miui.analytics, stopped=false, firstLaunch=false, intent=Intent { act=onetrack.action.TRACK_EVENT flg=0x2 xflg=0x4 pkg=com.miui.analytics (has extras) }, r.app=ProcessRecord{888f4b0 20732:com.miui.analytics/u0a288}
+11-24 01:16:10.787  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.792 10116 10255 D BluetoothAdapter: isLeEnabled(): ON
+11-24 01:16:10.793 10116 10255 D MiuiFastConnectService_Plugin: handleMessage: MSG_START_BLE_SCAN mode: 0
+11-24 01:16:10.793 10116 10255 V BluetoothPluginCloud: queryPluginFeatureSupport: pluginVersion = 1.4_1.40featureId = scan_aux_V
+11-24 01:16:10.796  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.798 10116 10255 D BluetoothAdapter: isLeEnabled(): ON
+11-24 01:16:10.801  9190  9206 D ScanController: registerScanner() - UUID=bb42a839-cad0-4f4e-98a0-30c7cf8c1efb
+11-24 01:16:10.801  9190  9206 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:141 RegisterScanner: in shim layer, UUID=bb42a839-cad0-4f4e-98a0-30c7cf8c1efb
+11-24 01:16:10.801  9190  9787 D ScanController: onScannerRegistered() - UUID=bb42a839-cad0-4f4e-98a0-30c7cf8c1efb, scannerId=2, status=0
+11-24 01:16:10.801 10116 10169 D BluetoothLeScanner: onScannerRegistered() - status=0 scannerId=2 mScannerId=0
+11-24 01:16:10.802  9190  9206 D ScanController: Start scan with filters
+11-24 01:16:10.802  9190  9206 D ScanController: enforcePrivilegedPermissionIfNeeded([BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=null, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=null, mServiceData=null, mServiceDataMask=null, mManufacturerId=911, mManufacturerData=[], mManufacturerDataMask=null, mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null, mTransportBlockFilter=null, mGroupBasedFiltering=false], BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=null, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=null, mServiceData=null, mServiceDataMask=null, mManufacturerId=65535, mManufacturerData=[77], mManufacturerDataMask=null, mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null, mTransportBlockFilter=null, mGroupBasedFiltering=false], BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=null, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=0000fe95-0000-1000-8000-00805f9b34fb, mServiceData=[], mServiceDataMask=null, mManufacturerId=-1, mManufacturerData=null, mManufacturerDataMask=null, mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null, mTransportBlockFilter=null, mGroupBasedFiltering=false], BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=null, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=0000fdaa-0000-1000-8000-00805f9b34fb, mServiceData=[], mServiceDataMask=null, mManufacturerId=-1, mManufacturerData=null, mManufacturerDataMask=null, mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null, mTransportBlockFilter=null, mGroupBasedFiltering=false], BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=null, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=0000fdee-0000-1000-8000-00805f9b34fb, mServiceData=[1, 1, 1], mServiceDataMask=null, mManufacturerId=-1, mManufacturerData=null, mManufacturerDataMask=null, mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null, mTransportBlockFilter=null, mGroupBasedFiltering=false], BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=null, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=0000fd2d-0000-1000-8000-00805f9b34fb, mServiceData=[], mServiceDataMask=null, mManufacturerId=-1, mManufacturerData=null, mManufacturerDataMask=null, mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null, mTransportBlockFilter=null, mGroupBasedFiltering=false]])
+11-24 01:16:10.803  9190  9206 W BluetoothUtils: callingUid is Process.BLUETOOTH_UID
+11-24 01:16:10.804  9190  9875 I ScanManager: msg.what = MSG_RECORD_CALLER, msg.arg1 = None
+11-24 01:16:10.805  9190  9206 D ScanManager: startScan()  [ScanClient scanModeApp 0 scanModeUsed 0 scannerId 2 [appScanStats android.uid.bluetooth:1002]]
+11-24 01:16:10.805  9190  9875 I ScanManager: msg.what = MSG_START_BLE_SCAN, msg.arg1 = None
+11-24 01:16:10.805  8545  8616 W BatteryStatsImpl: noteBluetoothScanStartedLocked deltaScanCount: 494 uid:1002
+11-24 01:16:10.805  9190  9875 D ScanManager: handling starting scan
+11-24 01:16:10.805 10116 10255 D MiuiFastConnectService_Plugin: start OfflineFindScan
+11-24 01:16:10.805 10116 10255 D BluetoothAdapter: isLeEnabled(): ON
+11-24 01:16:10.805  9190  9875 W CloudControlUtil:  isAllowGattScanInDeepDoze: false
+11-24 01:16:10.805  9190  9875 D ScanManager: isAptXLowLatencyModeEnabled: false
+11-24 01:16:10.805  9190  9875 D ScanManager: Scan mode update during screen on from SCAN_MODE_LOW_POWER to SCAN_MODE_LOW_POWER
+11-24 01:16:10.806  9190  9875 D ScanManager: processBeforeScanModeChange: Not started yet
+11-24 01:16:10.806  9190  9875 D ScanManager: track LE scan event: callerPackage = [com.xiaomi.bluetooth], scanMode = [0], reportDelayMillis = [0], behavior = [1], scannerId = [2], duration = [0]
+11-24 01:16:10.806  9190  9875 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:242 ScanFilterEnable: in shim layer
+11-24 01:16:10.806  9190  9589 D BT_OneTrack_I/F: region:CN
+11-24 01:16:10.806  9190  9787 D ScanController: onScanFilterEnableDisabled() - clientIf=2, status=0, action=1
+11-24 01:16:10.806  9190  9787 D ScanManager: callback done for scannerId - 2 status - 0
+11-24 01:16:10.806  9190  9875 D ScanManager: configureScanFilters rssiThreshold: -60, 15
+11-24 01:16:10.806  9190  9875 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:219 ScanFilterAdd: in shim layer
+11-24 01:16:10.806  9190  9787 D ScanController: onScanFilterConfig() - clientIf=2, action = 0 status = 0, filterType=0, availableSpace=0
+11-24 01:16:10.806  9190  9787 D ScanManager: callback done for scannerId - 2 status - 0
+11-24 01:16:10.807  9190  9875 D ScanManager: getLowRssiThreshold: client settings is null
+11-24 01:16:10.807  9190  9875 D ScanManager: rssiThresholdLow: -60rssiThresholdHigh: -60
+11-24 01:16:10.807  9190  9875 D ScanManager: configureFilterParameter 500 10000 1 0 -60
+11-24 01:16:10.807  9190  9206 D ScanController: registerScanner() - UUID=e6a91470-d80d-46c7-8989-bbc1ab8ac54a
+11-24 01:16:10.807  9190  9875 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:186 ScanFilterParamSetup: in shim layer, clientIf=2
+11-24 01:16:10.807  9190  9787 D ScanController: onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+11-24 01:16:10.807  9190  9787 D ScanManager: callback done for scannerId - 2 status - 0
+11-24 01:16:10.807  9190  9206 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:141 RegisterScanner: in shim layer, UUID=e6a91470-d80d-46c7-8989-bbc1ab8ac54a
+11-24 01:16:10.807  9190  9875 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:219 ScanFilterAdd: in shim layer
+11-24 01:16:10.807  9190  9787 D ScanController: onScannerRegistered() - UUID=e6a91470-d80d-46c7-8989-bbc1ab8ac54a, scannerId=3, status=0
+11-24 01:16:10.807  9190  9787 D ScanController: onScanFilterConfig() - clientIf=2, action = 0 status = 0, filterType=0, availableSpace=0
+11-24 01:16:10.807  9190  9787 D ScanManager: callback done for scannerId - 2 status - 0
+11-24 01:16:10.807  9190  9875 D ScanManager: getLowRssiThreshold: client settings is null
+11-24 01:16:10.807  9190  9875 D ScanManager: rssiThresholdLow: -60rssiThresholdHigh: -60
+11-24 01:16:10.807  9190  9875 D ScanManager: configureFilterParameter 500 10000 1 0 -60
+11-24 01:16:10.808  9190  9875 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:186 ScanFilterParamSetup: in shim layer, clientIf=2
+11-24 01:16:10.808  9190  9787 D ScanController: onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+11-24 01:16:10.808  9190  9787 D ScanManager: callback done for scannerId - 2 status - 0
+11-24 01:16:10.808  9190  9875 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:219 ScanFilterAdd: in shim layer
+11-24 01:16:10.808  9190  9787 D ScanController: onScanFilterConfig() - clientIf=2, action = 0 status = 0, filterType=0, availableSpace=0
+11-24 01:16:10.808  9190  9787 D ScanManager: callback done for scannerId - 2 status - 0
+11-24 01:16:10.808  9190  9875 D ScanManager: getLowRssiThreshold: client settings is null
+11-24 01:16:10.808  9190  9875 D ScanManager: rssiThresholdLow: -60rssiThresholdHigh: -60
+11-24 01:16:10.808  9190  9875 D ScanManager: configureFilterParameter 500 10000 1 0 -60
+11-24 01:16:10.808  9190  9875 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:186 ScanFilterParamSetup: in shim layer, clientIf=2
+11-24 01:16:10.809  9190  9787 D ScanController: onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+11-24 01:16:10.809  9190  9787 D ScanManager: callback done for scannerId - 2 status - 0
+11-24 01:16:10.809  9190  9875 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:219 ScanFilterAdd: in shim layer
+11-24 01:16:10.809  9190  9787 D ScanController: onScanFilterConfig() - clientIf=2, action = 0 status = 0, filterType=0, availableSpace=0
+11-24 01:16:10.809  9190  9787 D ScanManager: callback done for scannerId - 2 status - 0
+11-24 01:16:10.809  9190  9875 D ScanManager: getLowRssiThreshold: client settings is null
+11-24 01:16:10.809  9190  9875 D ScanManager: rssiThresholdLow: -60rssiThresholdHigh: -60
+11-24 01:16:10.809  9190  9875 D ScanManager: configureFilterParameter 500 10000 1 0 -60
+11-24 01:16:10.809  8545 11243 D ActivityManager: Logging startService for com.miui.analytics, stopped=false, firstLaunch=false, intent=Intent { act=onetrack.action.TRACK_EVENT flg=0x2 xflg=0x4 pkg=com.miui.analytics (has extras) }, r.app=ProcessRecord{888f4b0 20732:com.miui.analytics/u0a288}
+11-24 01:16:10.809  9190  9875 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:186 ScanFilterParamSetup: in shim layer, clientIf=2
+11-24 01:16:10.809  9190  9787 D ScanController: onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+11-24 01:16:10.809  9190  9787 D ScanManager: callback done for scannerId - 2 status - 0
+11-24 01:16:10.809 10116 10169 D BluetoothLeScanner: onScannerRegistered() - status=0 scannerId=3 mScannerId=0
+11-24 01:16:10.809  9190  9875 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:219 ScanFilterAdd: in shim layer
+11-24 01:16:10.809  9190  9787 D ScanController: onScanFilterConfig() - clientIf=2, action = 0 status = 0, filterType=0, availableSpace=0
+11-24 01:16:10.809  9190  9787 D ScanManager: callback done for scannerId - 2 status - 0
+11-24 01:16:10.809  9190  9206 D ScanController: Start scan with filters
+11-24 01:16:10.810  9190  9875 D ScanManager: getLowRssiThreshold: client settings is null
+11-24 01:16:10.810  9190  9875 D ScanManager: rssiThresholdLow: -60rssiThresholdHigh: -60
+11-24 01:16:10.810  9190  9875 D ScanManager: configureFilterParameter 500 10000 1 0 -60
+11-24 01:16:10.810  9190  9875 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:186 ScanFilterParamSetup: in shim layer, clientIf=2
+11-24 01:16:10.810  9190  9787 D ScanController: onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+11-24 01:16:10.810  9190  9787 D ScanManager: callback done for scannerId - 2 status - 0
+11-24 01:16:10.810  9190  9875 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:219 ScanFilterAdd: in shim layer
+11-24 01:16:10.810  9190  9787 D ScanController: onScanFilterConfig() - clientIf=2, action = 0 status = 0, filterType=0, availableSpace=0
+11-24 01:16:10.810  9190  9787 D ScanManager: callback done for scannerId - 2 status - 0
+11-24 01:16:10.810  9190  9206 D ScanController: enforcePrivilegedPermissionIfNeeded([BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=null, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=0000fd2d-0000-1000-8000-00805f9b34fb, mServiceData=[2, 2], mServiceDataMask=[-1, -4], mManufacturerId=-1, mManufacturerData=null, mManufacturerDataMask=null, mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null, mTransportBlockFilter=null, mGroupBasedFiltering=false]])
+11-24 01:16:10.810  9190  9875 D ScanManager: getLowRssiThreshold: client settings is null
+11-24 01:16:10.810  9190  9875 D ScanManager: rssiThresholdLow: -60rssiThresholdHigh: -60
+11-24 01:16:10.810  9190  9875 D ScanManager: configureFilterParameter 500 10000 1 0 -60
+11-24 01:16:10.810  9190  9875 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:186 ScanFilterParamSetup: in shim layer, clientIf=2
+11-24 01:16:10.811  9190  9787 D ScanController: onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+11-24 01:16:10.811  9190  9787 D ScanManager: callback done for scannerId - 2 status - 0
+11-24 01:16:10.811  9190  9875 D ScanManager: configureRegularScanParams() - queue=2
+11-24 01:16:10.811  9190  9875 D ScanManager: configureRegularScanParams() - queue empty, scan stopped
+11-24 01:16:10.811  9190  9875 D ScanManager: apply scan timeout (600000)to scannerId 2
+11-24 01:16:10.812  9190  9206 W BluetoothUtils: callingUid is Process.BLUETOOTH_UID
+11-24 01:16:10.812  9190  9875 I ScanManager: msg.what = MSG_RECORD_CALLER, msg.arg1 = None
+11-24 01:16:10.813  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.813  8545  8616 W BatteryStatsImpl: noteBluetoothScanStartedLocked deltaScanCount: 495 uid:1002
+11-24 01:16:10.814  9190  9206 D ScanManager: startScan()  [ScanClient scanModeApp 0 scanModeUsed 0 scannerId 3 [appScanStats android.uid.bluetooth:1002]]
+11-24 01:16:10.814  9190  9875 I ScanManager: msg.what = MSG_START_BLE_SCAN, msg.arg1 = None
+11-24 01:16:10.814  9190  9875 D ScanManager: handling starting scan
+11-24 01:16:10.814  9190  9875 W CloudControlUtil:  isAllowGattScanInDeepDoze: false
+11-24 01:16:10.814  9190  9875 D ScanManager: isAptXLowLatencyModeEnabled: false
+11-24 01:16:10.815  9190  9875 D ScanManager: Scan mode update during screen on from SCAN_MODE_LOW_POWER to SCAN_MODE_LOW_POWER
+11-24 01:16:10.815  9190  9875 D ScanManager: processBeforeScanModeChange: Not started yet
+11-24 01:16:10.815  9190  9875 D ScanManager: track LE scan event: callerPackage = [com.xiaomi.bluetooth], scanMode = [0], reportDelayMillis = [0], behavior = [1], scannerId = [3], duration = [0]
+11-24 01:16:10.815  9190  9875 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:242 ScanFilterEnable: in shim layer
+11-24 01:16:10.815  9190  9589 D BT_OneTrack_I/F: region:CN
+11-24 01:16:10.815  9190  9787 D ScanController: onScanFilterEnableDisabled() - clientIf=3, status=0, action=1
+11-24 01:16:10.815  9190  9787 D ScanManager: callback done for scannerId - 3 status - 0
+11-24 01:16:10.815  9190  9875 D ScanManager: configureScanFilters rssiThreshold: -128, 0
+11-24 01:16:10.815  9190  9875 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:219 ScanFilterAdd: in shim layer
+11-24 01:16:10.815  9190  9787 D ScanController: onScanFilterConfig() - clientIf=3, action = 0 status = 0, filterType=0, availableSpace=0
+11-24 01:16:10.816  9190  9787 D ScanManager: callback done for scannerId - 3 status - 0
+11-24 01:16:10.816  9190  9875 D ScanManager: getLowRssiThreshold: client settings is null
+11-24 01:16:10.816  9190  9875 D ScanManager: rssiThresholdLow: -128rssiThresholdHigh: -128
+11-24 01:16:10.816  9190  9875 D ScanManager: configureFilterParameter 500 10000 1 0 -128
+11-24 01:16:10.816  1530  2615 E HWComposer: getLuts: getLuts failed for display 4630946808805831297: UNSUPPORTED (8)
+11-24 01:16:10.816  9190  9875 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:186 ScanFilterParamSetup: in shim layer, clientIf=3
+11-24 01:16:10.817  9190  9787 D ScanController: onScanFilterParamsConfigured() - clientIf=3, status=0, action=0, availableSpace=0
+11-24 01:16:10.817  9190  9787 D ScanManager: callback done for scannerId - 3 status - 0
+11-24 01:16:10.817  9190  9875 D ScanManager: configureRegularScanParams() - queue=3
+11-24 01:16:10.817  9190  9875 D ScanManager: configureRegularScanParams() - queue empty, scan stopped
+11-24 01:16:10.817  9190  9875 D ScanManager: apply scan timeout (600000)to scannerId 3
+11-24 01:16:10.817  8545 11075 D ActivityManager: Logging startService for com.miui.analytics, stopped=false, firstLaunch=false, intent=Intent { act=onetrack.action.TRACK_EVENT flg=0x2 xflg=0x4 pkg=com.miui.analytics (has extras) }, r.app=ProcessRecord{888f4b0 20732:com.miui.analytics/u0a288}
+11-24 01:16:10.829  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.838  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.854  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.863  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.879  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.888  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.896  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.899  1430  9758 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+11-24 01:16:10.905  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.921  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.929  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.946  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.954  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.963  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.971  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.988  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:10.996  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.012  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.016  1530  2615 E HWComposer: getLuts: getLuts failed for display 4630946808805831297: UNSUPPORTED (8)
+11-24 01:16:11.021  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.029  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.038  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.054  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.063  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.079  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.087  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.088  9013 10683 D JavaheapMonitor: Java heap used=39M max=384M, proc: com.google.android.gms
+11-24 01:16:11.088  9013 10683 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+11-24 01:16:11.096  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.101 30473  2275 I SlotBoundAudio: audio play requested id=2
+11-24 01:16:11.101 30473  2273 I RustStdoutStderr: [SlotBoundAudio] audio play requested id=2
+11-24 01:16:11.105  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.121  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.129  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.145 30473  2275 I SlotBoundEngine: input routed #120: __sb_input('move',0,1475.3,824.7,2.9,-2.9)0
+11-24 01:16:11.145 30473  2273 I RustStdoutStderr: [SlotBoundEngine] input routed #120: __sb_input('move',0,1475.3,824.7,2.9,-2.9)0
+11-24 01:16:11.146  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.153  8545  8769 D WifiStaIfaceHidlImpl: getCachedScanData is not implemented by HIDL
+11-24 01:16:11.162  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.171  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.188  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.196  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.213  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.221  1530  2615 E HWComposer: getLuts: getLuts failed for display 4630946808805831297: UNSUPPORTED (8)
+11-24 01:16:11.221  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.229  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.238  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.254  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.263  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.279  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.288  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.296  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.305  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.321  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.329  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.339  8545 11075 I SmartPower: com.franco.kernel/10339(12347): idle->background(2004ms) R(content provider start ContentProviderRecord{80d464c u0 com.franco.kernel/.providers.PrefsProvider}) adj=200.
+11-24 01:16:11.339  8545  8613 E libprocessgroup: Failed to write '10' to /dev/cpuctl/foreground/cpu.uclamp.min: Permission denied
+11-24 01:16:11.339  8545  8949 D BackgroundInstallControlService: Package event received: 0
+11-24 01:16:11.346  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.355  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.363  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.371  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.388  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.396  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.413  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.421  1530  2615 E HWComposer: getLuts: getLuts failed for display 4630946808805831297: UNSUPPORTED (8)
+11-24 01:16:11.430  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.438  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.454  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.463  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.464 30473  2273 I RustStdoutStderr: render: frame 2400 sprites=20 with_geometry=20 zero_xy=5 no_gl_texture=0 visible=15 pending=0 lazy_reads=874 lazy_MiB=3.6 text_unknown=0 draw_handles=14 uploaded_handles=14 art_ok=true
+11-24 01:16:11.465 30473  2275 I SlotBoundEngine: PERF frame 2400 poll=3ms upd=46ms draw=195ms drain=7ms parse=30ms gl=122ms avg=3.38ms -> 295.6fps cap=45hz (POLL_WAIT_MS=0)
+11-24 01:16:11.465 30473  2273 I RustStdoutStderr: [SlotBoundEngine] PERF frame 2400 poll=3ms upd=46ms draw=195ms drain=7ms parse=30ms gl=122ms avg=3.38ms -> 295.6fps cap=45hz (POLL_WAIT_MS=0)
+11-24 01:16:11.465 30473  2275 I SlotBoundEngine: frame 2400: routed primitives=617 setColor=255 clear=4 rectangle=358 first=Rectangle { mode: "canvas|0", x: 0.0, y: 0.0, w: 0.0, h: 0.0 } sample=[Rectangle { mode: "canvas|0", x: 0.0, y: 0.0, w: 0.0, h: 0.0 } | Rectangle { mode: "origin", x: 0.0, y: 0.0, w: 0.0, h: 0.0 } | Rectangle { mode: "scissor", x: -1.0, y: -1.0, w: 0.0, h: 0.0 } | Blend { mode: "alpha", multiply: "alphamultiply" }]
+11-24 01:16:11.465 30473  2273 I RustStdoutStderr: [SlotBoundEngine] frame 2400: routed primitives=617 setColor=255 clear=4 rectangle=358 first=Rectangle { mode: "canvas|0", x: 0.0, y: 0.0, w: 0.0, h: 0.0 } sample=[Rectangle { mode: "canvas|0", x: 0.0, y: 0.0, w: 0.0, h: 0.0 } | Rectangle { mode: "origin", x: 0.0, y: 0.0, w: 0.0, h: 0.0 } | Rectangle { mode: "scissor", x: -1.0, y: -1.0, w: 0.0, h: 0.0 } | Blend { mode: "alpha", multiply: "alphamultiply" }]
+11-24 01:16:11.471  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.479  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.496  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.513  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.529  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.538  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.546  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.563  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.580  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.596  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.612  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.621  1530  2615 E HWComposer: getLuts: getLuts failed for display 4630946808805831297: UNSUPPORTED (8)
+11-24 01:16:11.638  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.639  9447  9447 D FocusPlugin: plugin onNotificationPosted: 0|com.franco.kernel|1728|null|10339 com.franco.kernel
+11-24 01:16:11.640  9447  9447 D FocusPlugin: 0|com.franco.kernel|1728|null|10339 is not focus notification, isMedia: false
+11-24 01:16:11.640  9447  9447 D AlarmScheduler-fold: addAlarm, key=0|com.franco.kernel|1728|null|10339, triggerTime=212365557
+11-24 01:16:11.640  9447  9808 D AlarmScheduler-fold: cancelCurrentAlarm, key=0|com.franco.kernel|1728|null|10339, intent=1075778
+11-24 01:16:11.640  9447  9808 D AlarmScheduler-fold: scheduleNextAlarm
+11-24 01:16:11.641  9447  9447 D AlarmScheduler-TIMEOUT: addAlarm, key=0|com.franco.kernel|1728|null|10339, triggerTime=449965558
+11-24 01:16:11.641  9447  9447 D MiuiBubbleManager: onEntryUpdated: com.android.systemui.statusbar.notification.collection.NotificationEntry@d789365 App
+11-24 01:16:11.641  9447  9447 I MiuiBubbleSettings: com.franco.kernel 0isAppEnableBubbleNotification: false
+11-24 01:16:11.641  9447  9808 D AlarmScheduler-fold: scheduleNextAlarm, key=0|com.franco.kernel|1728|null|10339, triggerTime=212365557, intent=1075778
+11-24 01:16:11.641  9447  9808 D AlarmScheduler-fold: setExactAlarm, key=0|com.franco.kernel|1728|null|10339, triggerTime=212365557, intent=1075778
+11-24 01:16:11.642  8545 11244 E AlarmManager: not align this alarm: Alarm{ecef3b9 type 2 origWhen 212365557 whenElapsed 212365557 com.android.systemui}, reason=0
+11-24 01:16:11.648  9447  9447 D EmptyNotif: setContractedChild: 0|com.franco.kernel|1728|null|10339  null
+11-24 01:16:11.648  9447  9447 D NotificationRowContentBinderInjectorImpl: changeToFullAodContext: not need change full aod style
+11-24 01:16:11.655  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.663  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.668  9447  9447 D AlertCoordinator: onViewBound, buzzBeep for 0|com.franco.kernel|1728|null|10339
+11-24 01:16:11.671  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.679  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.696  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.713  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.721  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.730  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.746  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.763  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.772  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.779  8545 10923 W MIUIInput: Input event injection from package: null action ACTION_UP
+11-24 01:16:11.780  8545  8745 I MIUIInput: [MotionEvent] publisher action=0x1, deviceId=-1, 84479239, channel '8ea17ee com.slotbound.engine/android.app.NativeActivity'
+11-24 01:16:11.780  8545  8745 I MIUIInput: [MotionEvent] publisher action=0x1, deviceId=-1, 84479239, channel '[Gesture Monitor] WMShell'
+11-24 01:16:11.780  8545  8745 I MIUIInput: [MotionEvent] publisher action=0x1, deviceId=-1, 84479239, channel '[Gesture Monitor] swipe-up'
+11-24 01:16:11.780  8545  8745 I MIUIInput: [MotionEvent] publisher action=0x1, deviceId=-1, 84479239, channel '[Gesture Monitor] miui-gesture'
+11-24 01:16:11.780 30473 30473 I HandWritingStubImpl: setCurrentKeyboardType: 1
+11-24 01:16:11.782 30473 30473 I MIUIInput: [MotionEvent] ViewRootImpl windowName 'com.slotbound.engine/android.app.NativeActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=84479239, downTime=84478026, phoneEventTime=01:16:11.779 } moveCount:97
+11-24 01:16:11.782  9011  9011 D MiuiPadHome_GestureInputHelper: onInputEvent action=ACTION_UP
+11-24 01:16:11.783  9011  9011 D Dock_GlobalGestureDispatcher: dispatchUp 10
+11-24 01:16:11.783  9011  9011 D LauncherOrientationController: requestedOrientation -1 post delay=1000
+11-24 01:16:11.783  9011  9011 D GestureTouchEventTracker: onTouchEvent: return
+11-24 01:16:11.783  9011  9011 D MiuiPadHome_GestureInputHelper: mIsStartGesture is false, mIsUseNewDock is true, isTouchCountAndHotSeatSupport is truemGestureMode = com.miui.home.recents.GestureModeApp@b249d15
+11-24 01:16:11.787 30473  2275 I SlotBoundEngine: input routed #150: __sb_input('trelease',0,1700.0,600.0)0
+11-24 01:16:11.787 30473  2273 I RustStdoutStderr: [SlotBoundEngine] input routed #150: __sb_input('trelease',0,1700.0,600.0)0
+11-24 01:16:11.787 30473  2275 I SlotBoundEngine: input routed #151: __sb_input('mrelease',1700.0,600.0,1,true,1)0
+11-24 01:16:11.787 30473  2273 I RustStdoutStderr: [SlotBoundEngine] input routed #151: __sb_input('mrelease',1700.0,600.0,1,true,1)0
+11-24 01:16:11.788  2463  2463 W BpBinder: PerfMonitor binderTransact: time=1223ms interface=android.hardware.input.IInputManager code=1598246212
+11-24 01:16:11.804  8545  9767 D SLM-SRV-SLAService: checktemp temperature = 30580 temperature_average = 30503 isPerformanceMode = false thermal_enable_slm = true
+11-24 01:16:11.818  1430  9763 I vendor.qti.bluetooth@1.0-ibs_handler: DeviceSleep: TX Awake, Sending SLEEP_IND
+11-24 01:16:11.818  1430  9763 D vendor.qti.bluetooth@1.0-ibs_handler: SerialClockVote: vote for UART CLK OFF
+11-24 01:16:11.821  1530  2615 E HWComposer: getLuts: getLuts failed for display 4630946808805831297: UNSUPPORTED (8)
+11-24 01:16:11.874 10647 11431 I VA_AliveCore:AssistInteractionService: onProcessChanged: processName=com.miui.voiceassist;isRunning=true
+11-24 01:16:11.918 30473  2361 D AudioTrackImpl: [audioTrackData][fine] 50s(f:50042 m:0 s:0 k:0 z:0) : pid 30473 uid 10474 sessionId 552169 sr 48000 ch 2 fmt 1 maxAmplitude 3966
+11-24 01:16:11.969  1430  9753 D vendor.qti.bluetooth@1.0-wake_lock: Release wakelock is released 
+11-24 01:16:12.022  1530  2615 E HWComposer: getLuts: getLuts failed for display 4630946808805831297: UNSUPPORTED (8)
+11-24 01:16:12.033  9011  9011 D Launcher.Dock_GlobalGestureDispatcher: set isRecognizing=false
+11-24 01:16:12.222  1530  2615 E HWComposer: getLuts: getLuts failed for display 4630946808805831297: UNSUPPORTED (8)
+11-24 01:16:12.258 20843 21126 D JavaheapMonitor: Java heap used=4M max=384M, proc: android.ext.services
+11-24 01:16:12.258 20843 21126 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+11-24 01:16:12.272  8545  8769 D WifiStaIfaceHidlImpl: getCachedScanData is not implemented by HIDL
+11-24 01:16:12.274  8199  8199 I wificond: station_bandwidth: P
+11-24 01:16:12.277  8545  8769 E AmlWifiScoreReportInjector: AmlWifiScoreReportInjector was cleared
+11-24 01:16:12.277  8545  8769 D WifiOptimizationImpl: AmlWifiScoreReportInjector.get() = null, stop reportTxBadOrRetryEvent
+11-24 01:16:12.278  8545  8769 E WifiClientModeImpl[175326676:wlan0]: Failed to get mlo info
+11-24 01:16:12.290  9447  9447 D ControlCenterHeaderExpandController: onExpansionChanged: progress =  0.0
+11-24 01:16:12.290  9447  9447 D ControlCenterHeaderExpandController: onExpansionChanged: progress =  0.0
+11-24 01:16:12.291  9447  9447 D ControlCenterHeaderExpandController: onExpansionChanged: progress =  0.0
+11-24 01:16:12.296  9447  9447 D ControlCenterHeaderExpandController: onExpansionChanged: progress =  0.0
+11-24 01:16:12.305  9447  9447 D ControlCenterHeaderExpandController: onExpansionChanged: progress =  0.0
+11-24 01:16:12.422  1530  2615 E HWComposer: getLuts: getLuts failed for display 4630946808805831297: UNSUPPORTED (8)
+11-24 01:16:12.622  1530  2615 E HWComposer: getLuts: getLuts failed for display 4630946808805831297: UNSUPPORTED (8)
+11-24 01:16:12.701 12367 18017 D JavaheapMonitor: Java heap used=7M max=384M, proc: com.xiaomi.mi_connect_service
+11-24 01:16:12.701 12367 18017 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+11-24 01:16:12.822  1530  2615 E HWComposer: getLuts: getLuts failed for display 4630946808805831297: UNSUPPORTED (8)
+11-24 01:16:13.022  1530  2615 E HWComposer: getLuts: getLuts failed for display 4630946808805831297: UNSUPPORTED (8)
+11-24 01:16:13.222  1530  2615 E HWComposer: getLuts: getLuts failed for display 4630946808805831297: UNSUPPORTED (8)
+11-24 01:16:13.264 11502 12006 D JavaheapMonitor: Java heap used=11M max=384M, proc: com.miui.powerkeeper
+11-24 01:16:13.264 11502 12006 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+11-24 01:16:13.422  1530  2615 E HWComposer: getLuts: getLuts failed for display 4630946808805831297: UNSUPPORTED (8)
+11-24 01:16:13.622  1530  2615 E HWComposer: getLuts: getLuts failed for display 4630946808805831297: UNSUPPORTED (8)
+11-24 01:16:13.674  9447  9447 D ControlCenterHeaderExpandController: onExpansionChanged: progress =  0.0
+11-24 01:16:13.675  9447  9447 D ControlCenterHeaderExpandController: onExpansionChanged: progress =  0.0
+11-24 01:16:13.675  9447  9447 D ControlCenterHeaderExpandController: onExpansionChanged: progress =  0.0
+11-24 01:16:13.680  9447  9447 D ControlCenterHeaderExpandController: onExpansionChanged: progress =  0.0
+11-24 01:16:13.688  9447  9447 D ControlCenterHeaderExpandController: onExpansionChanged: progress =  0.0
+11-24 01:16:13.781  8545  8914 I SmartPower: com.miui.analytics/10288(20732): background->idle(3001ms) R(service start com.miui.analytics/.onetrack.OneTrackService) adj=100.
+11-24 01:16:13.823  1530  2615 E HWComposer: getLuts: getLuts failed for display 4630946808805831297: UNSUPPORTED (8)
+11-24 01:16:13.881 10496 10496 I adbd    : in ShellService: pidof com.slotbound.engine
