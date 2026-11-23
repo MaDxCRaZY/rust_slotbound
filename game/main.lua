@@ -31877,14 +31877,22 @@ function love.touchmoved(id, x, y, dx, dy)
 	_portTouchScroll.acc = _portTouchScroll.acc + (_portTouchScroll.y - y)
 
 	if math.abs(_portTouchScroll.acc) >= 36 then
-		local steps = math.floor(math.abs(_portTouchScroll.acc) / 36)
-		local dir = _portTouchScroll.acc > 0 and -1 or 1
+		-- CRITICAL: `dir` is the WHEEL direction (-1 when acc>0), i.e. the
+		-- NEGATED sign of acc. The old code subtracted `dir * steps * 36`,
+		-- which ADDED to |acc| on every move; over a long drag acc exploded
+		-- exponentially and `for _ = 1, steps do love.wheelmoved(...) end`
+		-- ran billions of iterations, freezing LuaJIT until Android ANR-killed
+		-- the process (tombstone data_app_anr@1795454245225).
+		-- Drain acc by its OWN sign, and cap per-dispatch steps so one coalesced
+		-- MOVE can never queue an unbounded number of UI re-enter calls.
+		local sign = _portTouchScroll.acc > 0 and 1 or -1
+		local steps = math.min(12, math.floor(math.abs(_portTouchScroll.acc) / 36))
 
-		_portTouchScroll.acc = _portTouchScroll.acc - dir * steps * 36
+		_portTouchScroll.acc = _portTouchScroll.acc - sign * steps * 36
 
 		if love.wheelmoved then
 			for _ = 1, steps do
-				love.wheelmoved(0, dir)
+				love.wheelmoved(0, -sign)
 			end
 		end
 	end
