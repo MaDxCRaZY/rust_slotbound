@@ -1,0 +1,5 @@
+﻿/data/system/dropbox/data_app_anr@1795422661368.txt.gz
+/data/system/dropbox/data_app_anr@1795374356838.txt.gz
+/data/system/dropbox/data_app_anr@1795374285092.txt.gz
+/data/system/dropbox/data_app_anr@1795293280888.txt.gz
+/data/system/dropbox/data_app_anr@1795292559184.txt.gz

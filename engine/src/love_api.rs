@@ -1074,8 +1074,13 @@ end
 -- painted over the slot machine. Coordinates are logical pixels and are scaled
 -- by the active canvas DPI scale in the renderer.
 love.graphics.setScissor = function(x, y, w, h)
-  if x == nil then rec('scissor', -1, -1, 0, 0)
-  else rec('scissor', x or 0, y or 0, w or 0, h or 0) end
+  if x == nil then
+    diag('S|-|-|-|-', __SB_DRAW_DIAG)
+    rec('scissor', -1, -1, 0, 0)
+  else
+    diag(string.format('S|%.1f|%.1f|%.1f|%.1f', x or 0, y or 0, w or 0, h or 0), __SB_DRAW_DIAG)
+    rec('scissor', x or 0, y or 0, w or 0, h or 0)
+  end
 end
 
 local function handle_of(o)
@@ -1166,6 +1171,13 @@ end
 -- Transform state is replayed by the renderer from the recorded stream; the
 -- Lua-visible colour/font are restored here.
 local __SB_GSTATE = {{}}
+-- LÖVE push("all") saves the active canvas and pop() restores it. The old shim
+-- saved only colour/font; when the game built a text atlas mid-frame
+-- (src/ui/flow.lua:1130-1150) the tiny atlas canvas stayed bound, so every
+-- later HUD/battlefield draw landed in it and the screen went black until the
+-- next phase explicitly rebound the master canvas. Track the current canvas
+-- here and replay a setcanvas command on pop so the renderer follows suit.
+__SB_CUR_CANVAS = 0
 
 -- LÖVE vector shapes (278 game call sites: option rings, arrows, glow discs).
 -- Captured as CSV; render.rs fans/strokes them with the active transform.
@@ -1186,7 +1198,7 @@ love.graphics.polygon = function(mode, ...)
 end
 
 love.graphics.push = function(...)
-  __SB_GSTATE[#__SB_GSTATE + 1] = {{ c = __SB_CUR_COLOR, f = __SB_CUR_FONT }}
+  __SB_GSTATE[#__SB_GSTATE + 1] = {{ c = __SB_CUR_COLOR, f = __SB_CUR_FONT, canvas = __SB_CUR_CANVAS }}
   rec('push')
 end
 love.graphics.pop = function(...)
@@ -1194,6 +1206,10 @@ love.graphics.pop = function(...)
   if st then
     __SB_CUR_COLOR = st.c
     __SB_CUR_FONT = st.f
+    if st.canvas ~= __SB_CUR_CANVAS then
+      __SB_CUR_CANVAS = st.canvas
+      rec('setcanvas', st.canvas)
+    end
   end
   rec('pop')
 end
@@ -1323,6 +1339,7 @@ gmt.__newindex = function(t, k, v)
         h = handle_of(c)
       end
       rec('setcanvas', h)
+      __SB_CUR_CANVAS = h
     end)
   elseif old_ni then
     old_ni(t, k, v)

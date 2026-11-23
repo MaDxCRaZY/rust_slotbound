@@ -989,6 +989,15 @@ fn android_main(app: AndroidApp) {
                 }
             }
             Err(e) => {
+                // CRITICAL: a failed frame must not leak its recorder state into
+                // the next one. `?` above skips `__sb_drain_draws()` and the Err
+                // arm skips `draw_frame()`, so __SB_DRAW_CMDS and TEXT_QUEUE keep
+                // growing across failed frames. A tooltip error repeating every
+                // frame accumulated 211,716 draw commands and deadlocked the GPU
+                // (purple screen + input-dispatch ANR). Drain both here so a Lua
+                // error stays a per-frame error, never a process kill.
+                let _ = lua.eval("return __sb_drain_draws()");
+                render::clear_text_queue();
                 frame_errors += 1;
                 if frame_errors <= 3 {
                     alog(LOG_ERROR, &format!("frame {} Lua error: {e:#}", frames + 1));

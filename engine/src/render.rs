@@ -494,6 +494,15 @@ pub fn text_queue() -> &'static Mutex<Vec<TextDraw>> {
     TEXT_QUEUE.get_or_init(|| Mutex::new(Vec::new()))
 }
 
+/// Discard text captures queued during a frame that aborted before the
+/// renderer could consume them. The frame loop calls this in its error path:
+/// without it a repeated Lua error leaks ~3 captures per frame into TEXT_QUEUE
+/// until a single frame drains thousands of entries through an O(n^2) path.
+pub fn clear_text_queue() {
+    let mut q = text_queue().lock().unwrap();
+    q.clear();
+}
+
 /// Resolve a BMFont page file next to the `.fnt`; retries a case-insensitive
 /// directory scan because some shipped fonts reference mixed-case PNG names.
 fn resolve_atlas(fnt_path: &str, page: &str) -> Option<PathBuf> {
@@ -1742,24 +1751,30 @@ mod imp {
             }
         }
 
-        /// Drain captures whose print command never appeared in the parsed
-        /// stream (recorder/parse mismatch would otherwise leak captures into
-        /// the next frame). Mismatched counts are logged as a bug signal.
-        fn drain_text_leftovers(&mut self) {
-            let leftovers: Vec<TextDraw> = {
-                let mut q = text_queue().lock().unwrap();
-                std::mem::take(&mut *q)
-            };
-            if !leftovers.is_empty() && self.frame_no % 300 == 1 {
-                eprintln!(
-                    "render: frame {} drained {} text capture(s) without a matching print command",
-                    self.frame_no, leftovers.len()
-                );
-            }
-        }
-
         fn draw(&mut self, clear_color: (f32, f32, f32, f32), draws: &[DrawCommand]) {
             self.frame_no = self.frame_no.wrapping_add(1);
+            // STALLDIAG (crash investigation): the ANR tombstone samples the
+            // android_main thread inside this function. Report the real text
+            // queue length and draw-command count whenever they grow beyond a
+            // normal frame, so an O(n^2) `remove(0)` drain or a GPU queue
+            // backup can be proved rather than inferred from capped dumps.
+            {
+                let tq_len = text_queue().lock().map(|q| q.len()).unwrap_or(0);
+                if tq_len > 64 || draws.len() > 2000 {
+                    eprintln!(
+                        "STALLDIAG frame {} draws={} textq={}",
+                        self.frame_no, draws.len(), tq_len
+                    );
+                }
+            }
+            // Take this frame's text captures exactly once. `Vec::remove(0)`
+            // in the print handler shifted every remaining 80-byte TextDraw on
+            // each call (O(n^2), ~2.2 GB of memmove at 7,439 captures). An
+            // into_iter drain is O(n) and preserves capture order.
+            let mut text_iter = {
+                let mut q = text_queue().lock().unwrap();
+                std::mem::take(&mut *q).into_iter()
+            };
             if self.frame_no == 1 {
                 // One honest boot-stage report. All declarations happen in
                 // love.load(), before any EGL context exists, so this is the
@@ -1905,17 +1920,13 @@ mod imp {
                                     }
                                 }
                                 "print" => {
-                                    // The recorder only carries the string length; the
-                                    // actual UTF-8 text was queued by `sb_text_capture`
-                                    // at the same call site. Rasterise it now, into
-                                    // the bound canvas with the live transform.
-                                    if let Ok(mut q) = text_queue().lock() {
-                                        if q.is_empty() {
-                                            text_queue_missing += 1;
-                                        } else {
-                                            let td = q.remove(0);
-                                            self.raster_text(&td, self.transform);
-                                        }
+                                    // Consume the next capture from the queue taken
+                                    // at frame start (O(1) per print). The old
+                                    // `q.remove(0)` shifted the whole tail every time.
+                                    if let Some(td) = text_iter.next() {
+                                        self.raster_text(&td, self.transform);
+                                    } else {
+                                        text_queue_missing += 1;
                                     }
                                 }
                                 "linewidth" => {
@@ -2091,7 +2102,16 @@ mod imp {
                         self.frame_no, text_queue_missing
                     );
                 }
-                self.drain_text_leftovers();
+                // Any captures left in text_iter had no matching print command.
+                // Report them; the iterator is dropped here so nothing leaks
+                // into the next frame.
+                let leftover_texts = text_iter.count();
+                if leftover_texts > 0 && self.frame_no % 300 == 1 {
+                    eprintln!(
+                        "render: frame {} had {} text capture(s) without a matching print command",
+                        self.frame_no, leftover_texts
+                    );
+                }
                 // Agent F: the former glFinish() forced a full CPU<->GPU sync on
                 // every frame and capped throughput at the GPU's slowest stage.
                 // `eglSwapBuffers` (called by NativeRenderer::draw_frame right
