@@ -177,6 +177,12 @@ function __sb_input(kind, a, b, c, d, e)
   elseif kind == 'tmove' then
     __SB_MOUSE_X, __SB_MOUSE_Y = b, c
     if love.touchmoved then love.touchmoved(a, b, c, d, e) end
+  elseif kind == 'move' then
+    -- One coalesced logical move per frame: forward to BOTH real callbacks in
+    -- a single Rust->Lua crossing (a=id, b/c=x/y, d/e=accumulated dx/dy).
+    __SB_MOUSE_X, __SB_MOUSE_Y = b, c
+    if love.touchmoved then love.touchmoved(a, b, c, d, e) end
+    if love.mousemoved then love.mousemoved(b, c, d, e, true) end
   elseif kind == 'trelease' then
     if love.touchreleased then love.touchreleased(a, b, c) end
   elseif kind == 'mpress' then
@@ -218,6 +224,23 @@ struct InputState {
     mouse: Option<(f32, f32)>,
     routed: u64,
     unknown_keys: u64,
+    /// Coalesced MOVE events: 120 Hz touch panels otherwise generate ~240 Lua
+    /// dispatches/second. Each handler runs the game's full hover/hit-test chain
+    /// in the interpreter, which starved the input queue and caused the ANR
+    /// reproduced in evidence/ui/anr-repro-2026-11-23.txt. One move per frame
+    /// keeps the game's drag/scroll behaviour but bounds the work.
+    pending_move: Option<(i32, f32, f32, f32, f32)>,
+    last_move: Option<(i32, f32, f32)>,
+}
+
+impl InputState {
+    fn flush_move(&mut self, lua: &mut lua_vm::Lua) {
+        if let Some((id, x, y, dx, dy)) = self.pending_move.take() {
+            self.last_move = Some((id, x, y));
+            dispatch(lua, self,
+                format!("__sb_input('move',{id},{},{},{},{})", f(x), f(y), f(dx), f(dy)), false);
+        }
+    }
 }
 
 fn dispatch(lua: &mut lua_vm::Lua, state: &mut InputState, expr: String, log: bool) {
@@ -300,11 +323,18 @@ fn route_motion(
         let from_touch = source == Source::Touchscreen || source == Source::Touchpad
             || source == Source::Stylus || (!source.is_button_class() && !source.is_joystick_class());
         let prev = state.touches.get(&id).copied();
-        let (dx, dy) = prev.map(|(px, py)| (x - px, y - py)).unwrap_or((0.0, 0.0));
+        // Accumulate against the last DISPATCHED position so coalescing many
+        // raw events does not amplify travel/dx used by the game's handlers.
+        let origin = state.last_move.filter(|(lid, _, _)| *lid == id)
+            .map(|(_, px, py)| (px, py))
+            .or(prev);
+        let (dx, dy) = origin.map(|(px, py)| (x - px, y - py)).unwrap_or((0.0, 0.0));
 
         if from_touch {
             match action {
                 MotionAction::Down | MotionAction::PointerDown => {
+                    state.flush_move(lua);
+                    state.last_move = None;
                     state.touches.insert(id, (x, y));
                     dispatch(lua, state,
                         format!("__sb_input('tpress',{id},{},{})", f(x), f(y)), true);
@@ -314,14 +344,20 @@ fn route_motion(
                 }
                 MotionAction::Move | MotionAction::HoverMove => {
                     state.touches.insert(id, (x, y));
-                    dispatch(lua, state,
-                        format!("__sb_input('tmove',{id},{},{},{},{})",
-                            f(x), f(y), f(dx), f(dy)), false);
-                    dispatch(lua, state,
-                        format!("__sb_input('mmove',{},{},{},{},true)",
-                            f(x), f(y), f(dx), f(dy)), false);
+                    let same = state.pending_move.as_ref()
+                        .map(|(pid, _, _, _, _)| *pid == id).unwrap_or(false);
+                    if same {
+                        if let Some((_, px, py, sdx, sdy)) = state.pending_move.as_mut() {
+                            *px = x; *py = y; *sdx += dx; *sdy += dy;
+                        }
+                    } else {
+                        if state.pending_move.is_some() { state.flush_move(lua); }
+                        state.pending_move = Some((id, x, y, dx, dy));
+                    }
                 }
                 MotionAction::Up | MotionAction::PointerUp | MotionAction::Cancel => {
+                    state.flush_move(lua);
+                    state.last_move = None;
                     state.touches.remove(&id);
                     dispatch(lua, state,
                         format!("__sb_input('trelease',{id},{},{})", f(x), f(y)), true);
@@ -839,6 +875,8 @@ fn android_main(app: AndroidApp) {
         }
         let elapsed = now.duration_since(clock_start).as_secs_f64();
         let _ = lua.eval(&format!("__SB_NOW={elapsed:.6}; __SB_DT={dt:.6}"));
+        // Deliver at most one logical move per logic tick, before update/draw.
+        input_state.flush_move(&mut lua);
 
         let mut parse_ns = 0u128;
         let one_frame = (|| -> anyhow::Result<Vec<render::DrawCommand>> {

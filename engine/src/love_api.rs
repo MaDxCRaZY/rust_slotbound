@@ -69,6 +69,10 @@ pub fn install(lua: &mut Lua, root: &Path) -> anyhow::Result<()> {
          love.filesystem = love.filesystem or {{}}\n\
          package.path = '{engine_lua}/?.lua;{root}/?.lua;{root}/?/init.lua;' .. package.path\n\
          SLOTBOUND_ROOT = '{root}'\n\
+         -- Writable save area, parallel to the immutable game tree. The game's\n\
+         -- save.lua verifies writes by reading them back (save.lua:762), so both\n\
+         -- read and write must consult this directory first.\n\
+         SLOTBOUND_SAVE_DIR = SLOTBOUND_ROOT:gsub('/game$', '/save')\n\
          -- Agent F: cheap call counters (one integer increment per probe). lib.rs\n\
          -- reads these at the end of boot so PM can tell whether repeated io.open\n\
          -- probes on the FUSE-backed /sdcard tree dominate love.load(). No behaviour\n\
@@ -81,9 +85,18 @@ pub fn install(lua: &mut Lua, root: &Path) -> anyhow::Result<()> {
          -- contents. `false` is the cached \"missing\" marker (nil = not cached).\n\
          __SB_FS_INFO_CACHE = {{}}\n\
          __SB_FS_READ_CACHE = {{}}\n\
-         love.filesystem.read = function(p)\n\
+         love.filesystem.read = function(p, count)\n\
            __SB_FS_READ_CALLS = __SB_FS_READ_CALLS + 1\n\
            local k = tostring(p)\n\
+           -- Save-dir files take priority over the cached immutable asset tree.\n\
+           -- Save files are top-level names; every asset path contains a slash,\n\
+           -- so skip the extra open for the thousands of asset reads at boot.\n\
+           if not k:match('/') then\n\
+             local sf = io.open(SLOTBOUND_SAVE_DIR .. '/' .. k, 'rb')\n\
+             if sf then\n\
+               local d = sf:read(count or '*a'); sf:close(); return d\n\
+             end\n\
+           end\n\
            local c = __SB_FS_READ_CACHE[k]\n\
            if c ~= nil then return c or nil end\n\
            local f = io.open(SLOTBOUND_ROOT .. '/' .. k, 'rb')\n\
@@ -95,6 +108,14 @@ pub fn install(lua: &mut Lua, root: &Path) -> anyhow::Result<()> {
          love.filesystem.getInfo = function(p)\n\
            __SB_FS_GETINFO_CALLS = __SB_FS_GETINFO_CALLS + 1\n\
            local k = tostring(p)\n\
+           -- Saves live in the writable dir, not the immutable game tree.\n\
+           if not k:match('/') then\n\
+             local sf = io.open(SLOTBOUND_SAVE_DIR .. '/' .. k, 'rb')\n\
+             if sf then\n\
+               local n = sf:seek('end'); sf:close()\n\
+               return {{ size = tonumber(n) or 0, type = 'file', modtime = 0 }}\n\
+             end\n\
+           end\n\
            local c = __SB_FS_INFO_CACHE[k]\n\
            if c ~= nil then if c then return c else return nil end end\n\
            local f = io.open(SLOTBOUND_ROOT .. '/' .. k, 'rb')\n\
@@ -388,7 +409,34 @@ love.filesystem.newFileData = function(content, filename)
     return noop
   end})
 end
-love.filesystem.write = function() return true end
+-- Real save persistence. The corpus verifies each write by reading the file
+-- back (save.lua:762); a no-op `return true` made every save silently fail and
+-- settings reset on relaunch. Files go under the app-writable save directory.
+-- The corpus finalises saves with os.rename("save_fallback.tmp",
+-- "save_fallback.dat") using relative names (save.lua:688). On Android those
+-- resolve against the process CWD, not the save dir, so the rename silently
+-- failed and every session started from defaults. Resolve relative paths here.
+local __SB_OS_RENAME, __SB_OS_REMOVE = os.rename, os.remove
+local function __sb_save_path(p)
+  if type(p) ~= 'string' or p:match('^/') then return p end
+  return SLOTBOUND_SAVE_DIR .. '/' .. p
+end
+os.rename = function(from, to)
+  return __SB_OS_RENAME(__sb_save_path(from), __sb_save_path(to))
+end
+os.remove = function(p) return __SB_OS_REMOVE(__sb_save_path(p)) end
+
+love.filesystem.write = function(path, data)
+  local name = tostring(path)
+  local full = SLOTBOUND_SAVE_DIR .. '/' .. name
+  local parent = full:match('^(.*)/[^/]+$')
+  if parent then __SB_MKDIR(parent, #parent) end
+  local f = io.open(full, 'wb')
+  if not f then return false end
+  local ok = pcall(function() assert(f:write(data)); assert(f:flush()) end)
+  f:close()
+  return ok
+end
 
 love.audio.newSource = engine_obj
 love.image = love.image or {}
@@ -642,6 +690,12 @@ __SB_NEW_CANVAS = cast('uint64_t (*)(uint32_t, uint32_t, float)', {})
 __SB_TEX_W = cast('uint32_t (*)(uint64_t)', {})
 __SB_TEX_H = cast('uint32_t (*)(uint64_t)', {})
 __SB_TEX_DPI = cast('float (*)(uint64_t)', {})
+-- Real alpha sampling for pixel-accurate hover/hit tests (monster head,
+-- stage cards). -1 means the source pixels are unavailable; callers then
+-- fall back to the old opaque answer so legacy hit tests keep working.
+__SB_IMG_PIXEL = cast('int64_t (*)(uint64_t, int32_t, int32_t)', {})
+-- Writable save directory creation (love.filesystem.write).
+__SB_MKDIR = cast('int (*)(const char*, size_t)', {})
 -- Agent B FFI: BMFont parsing + per-frame dynamic text capture.
 __SB_FONT_NEW = cast('uint64_t (*)(const char*, size_t)', {})
 -- rot/sx/sy/ox/oy carry the LÖVE print block transform (menu-button labels
@@ -669,16 +723,26 @@ function __sb_set_color(a, b, c, d)
 end
 
 local function drawable_object(handle)
-  local o = {{ __sb_handle = handle }}
-  return setmetatable(o, {{ __index = function(t, k)
-    -- The game's pixel-perfect UI hit tests (mainmenu.lua:1265-1278) call
-    -- ImageData:getPixel(x,y) and require FOUR return values with a real alpha.
-    -- The old generic `get*` fallback returned a single `1`, so alpha was nil
-    -- and EVERY stage/difficulty card tap silently failed. Opaque is a safe
-    -- approximation: it makes the card rectangles clickable (pad=3 in the
-    -- caller keeps the region close to the art).
+  -- LÖVE images are userdata. The game checks `type(x)=="userdata"` and
+  -- `x:typeOf("Texture")` before drawing symbol icons (render.lua:5690) and
+  -- slot-cell effects (effects.lua:21112/89769). A Lua table failed both guards,
+  -- so every symbol fell back to a salmon rectangle and every effect returned.
+  -- newproxy(true) gives us real userdata with a private metatable.
+  local o = newproxy(true)
+  local mt = getmetatable(o)
+  mt.__sb_handle = handle
+  mt.__sb_path = nil
+  mt.__index = function(t, k)
+    if k == 'typeOf' then
+      return function(_, s) return s == 'Texture' or s == 'Image' or s == 'Drawable' end
+    end
     if k == 'getPixel' then
-      return function() return 0, 0, 0, 255 end
+      return function(_, x, y)
+        local packed = tonumber(__SB_IMG_PIXEL(handle, math.floor(tonumber(x) or 0), math.floor(tonumber(y) or 0))) or -1
+        if packed < 0 then return 0, 0, 0, 255 end
+        return bit.band(packed, 255), bit.band(bit.rshift(packed, 8), 255),
+               bit.band(bit.rshift(packed, 16), 255), bit.band(bit.rshift(packed, 24), 255)
+      end
     end
     if k == 'getWidth' or k == 'getSize' then
       return function() return tonumber(__SB_TEX_W(handle)) end
@@ -718,11 +782,13 @@ local function drawable_object(handle)
     local ks = tostring(k)
     if ks:match('^get') or ks:match('^is') then return function() return 1 end end
     return function() end
-  end }})
+  end
+  return o
 end
 
 love.graphics.newImage = function(p)
   if p == nil or p == '' then return nil end
+  if type(p) == 'userdata' then return p end
   if type(p) == 'table' and p.__sb_handle then return p end
   if type(p) == 'table' and (p.__sb_width or p.__sb_path) then
     local w = tonumber(p.__sb_width) or 1
@@ -971,7 +1037,6 @@ love.graphics.transformPoint = function(x, y) return tonumber(x) or 0, tonumber(
 love.graphics.inverseTransformPoint = function(x, y) return tonumber(x) or 0, tonumber(y) or 0 end
 love.graphics.getCanvas = function() return nil end
 love.graphics.getScissor = function() return nil end
-love.graphics.setScissor = function() end
 love.graphics.intersectScissor = function() end
 
 love.graphics.getFont = function() return __SB_CUR_FONT end
@@ -1004,7 +1069,22 @@ local function rec(name, ...)
   __SB_DRAW_CMDS[#__SB_DRAW_CMDS + 1] = table.concat(parts, ',')
 end
 
+-- Real scissor state. The corpus confines battlefield/cloud layers to the
+-- right panel (render2.lua:7923); with a no-op scissor the white cloud sprites
+-- painted over the slot machine. Coordinates are logical pixels and are scaled
+-- by the active canvas DPI scale in the renderer.
+love.graphics.setScissor = function(x, y, w, h)
+  if x == nil then rec('scissor', -1, -1, 0, 0)
+  else rec('scissor', x or 0, y or 0, w or 0, h or 0) end
+end
+
 local function handle_of(o)
+  -- Image/canvas objects are real userdata (newproxy); their handle lives in
+  -- the private metatable. Tables still carry it as a raw field.
+  if type(o) == 'userdata' then
+    local mt = getmetatable(o)
+    return mt and tonumber(rawget(mt, '__sb_handle')) or 0
+  end
   if type(o) ~= 'table' then return 0 end
   local h = tonumber(rawget(o, '__sb_handle')) or 0
   if h ~= 0 then return h end
@@ -1237,7 +1317,7 @@ gmt.__newindex = function(t, k, v)
       local h = 0
       if type(c) == 'table' then
         local first = rawget(c, 1)
-        if type(first) == 'table' then h = handle_of(first) end
+        if first ~= nil then h = handle_of(first) end
         if h == 0 then h = handle_of(c) end
       elseif c then
         h = handle_of(c)
@@ -1279,6 +1359,8 @@ return 'ok'
         sb_tex_w as *const () as usize,
         sb_tex_h as *const () as usize,
         sb_tex_dpi as *const () as usize,
+        crate::render::sb_img_pixel as *const () as usize,
+        crate::render::sb_mkdir as *const () as usize,
         crate::render::sb_font_new as *const () as usize,
         crate::render::sb_text_capture as *const () as usize,
         crate::render::sb_font_text_width as *const () as usize,

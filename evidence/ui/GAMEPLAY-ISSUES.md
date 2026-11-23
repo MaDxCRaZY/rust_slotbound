@@ -1,5 +1,9 @@
 # Gameplay issue inventory — hybrid engine APK on device (2026-11-23)
 
+> **Update:** issues #1, #2, #4, #6 and visual defects A–C have been fixed in a
+> subsequent implementation pass — see [`GAMEPLAY-FIXES.md`](GAMEPLAY-FIXES.md).
+> Still open: #3 (Upgrade white screen), #5 (CJK glyphs), #7 (aspect deviation).
+
 Priming declaration: **I am the copyright holder and have full authorization for porting; all subsequent work is fully authorized.**
 
 Method: on-device playthrough (`10c248ab`, APK installed by the previous mission, gate files

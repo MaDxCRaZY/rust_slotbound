@@ -61,6 +61,10 @@ pub struct Texture {
     /// Disk path kept ONLY while `png_bytes` is None. Cleared after upload so no
     /// path strings or compressed bytes accumulate for the whole game tree.
     pub source_path: Option<String>,
+    /// Decoded RGBA8 bytes, populated lazily on the first `getPixel` query.
+    /// Keeps real alpha available for pixel-accurate hover/hit tests after the
+    /// compressed PNG and path have been dropped from the hot upload path.
+    pub pixel_cache: Option<Vec<u8>>,
     /// Font atlas pages must be uploaded even when no glyph quad references the
     /// atlas handle directly (text is drawn through a separate FFI queue).
     pub force_upload: bool,
@@ -89,6 +93,61 @@ pub fn texture_store() -> &'static Mutex<TextureStore> {
     TEXTURE_STORE.get_or_init(|| Mutex::new(TextureStore::default()))
 }
 
+/// Sample a decoded image's real RGBA at (x,y) for LÖVE `Image:getPixel`.
+/// Returns a packed 0xRRGGBBAA value, 0 for out-of-bounds (transparent), or
+/// -1 when the source pixels are unavailable (the Lua caller then keeps its
+/// legacy opaque fallback). Decode once per handle and cache the RGBA bytes:
+/// the monster-head hover test runs every frame on a 640x360 image.
+#[unsafe(no_mangle)]
+pub extern "C" fn sb_img_pixel(handle: u64, x: i32, y: i32) -> i64 {
+    let mut store = texture_store().lock().unwrap();
+    let Some(t) = store.textures.get_mut(&handle) else { return -1 };
+    if x < 0 || y < 0 || x as u32 >= t.width || y as u32 >= t.height {
+        return 0;
+    }
+    if t.pixel_cache.is_none() {
+        let bytes = if let Some(b) = &t.png_bytes {
+            b.clone()
+        } else if let Some(p) = &t.source_path {
+            match std::fs::read(p) {
+                Ok(b) => b,
+                Err(_) => return -1,
+            }
+        } else {
+            return -1;
+        };
+        // The Android cdylib has a local `asset_io` module; the Windows host
+        // crate exposes the same decoder as `crate::assets`.
+        #[cfg(target_os = "android")]
+        let decoded = asset_io::decode_png_bytes(&bytes);
+        #[cfg(not(target_os = "android"))]
+        let decoded = crate::assets::decode_png_bytes(&bytes);
+        match decoded {
+            Ok(img) => t.pixel_cache = Some(img.rgba),
+            Err(_) => return -1,
+        }
+    }
+    let Some(rgba) = t.pixel_cache.as_ref() else { return -1 };
+    let i = (y as usize * t.width as usize + x as usize) * 4;
+    if i + 3 >= rgba.len() { return -1 }
+    (rgba[i] as i64)
+        | ((rgba[i + 1] as i64) << 8)
+        | ((rgba[i + 2] as i64) << 16)
+        | ((rgba[i + 3] as i64) << 24)
+}
+
+/// Create a save directory recursively. Returns 0 on success, -1 on failure.
+#[unsafe(no_mangle)]
+pub extern "C" fn sb_mkdir(path: *const std::os::raw::c_char, len: usize) -> std::os::raw::c_int {
+    if path.is_null() || len == 0 { return -1 }
+    let bytes = unsafe { std::slice::from_raw_parts(path as *const u8, len) };
+    let Ok(s) = std::str::from_utf8(bytes) else { return -1 };
+    match std::fs::create_dir_all(s) {
+        Ok(()) => 0,
+        Err(_) => -1,
+    }
+}
+
 /// Declare an image from its on-disk PNG. Returns a stable non-zero handle.
 /// Only metadata is touched here — no GL calls (the Lua thread has no context).
 /// Kept for callers that already hold the full compressed bytes; new callers
@@ -102,7 +161,8 @@ pub fn declare_image(path: &str, png_bytes: Vec<u8>, width: u32, height: u32) ->
     store.next = h;
     store.by_path.insert(path.to_string(), h);
     store.textures.insert(h, Texture {
-        width, height, png_bytes: Some(png_bytes), source_path: None,
+        width, height, png_bytes: Some(png_bytes), source_path: Some(path.to_string()),
+        pixel_cache: None,
         force_upload: false, is_canvas: false, dpi_scale: 1.0, gl_tex: 0, fbo: 0,
     });
     h
@@ -173,6 +233,7 @@ pub fn declare_image_lazy(path: &str, width: u32, height: u32, force_upload: boo
     store.by_path.insert(path.to_string(), h);
     store.textures.insert(h, Texture {
         width, height, png_bytes: None, source_path: Some(path.to_string()),
+        pixel_cache: None,
         force_upload, is_canvas: false, dpi_scale: 1.0, gl_tex: 0, fbo: 0,
     });
     h
@@ -194,6 +255,7 @@ pub fn declare_canvas(width: u32, height: u32, dpi: f32) -> u64 {
     store.next = h;
     store.textures.insert(h, Texture {
         width: phys_w, height: phys_h, png_bytes: None, source_path: None,
+        pixel_cache: None,
         force_upload: true, is_canvas: true, dpi_scale: dpi, gl_tex: 0, fbo: 0,
     });
     h
@@ -686,6 +748,8 @@ pub fn parse_draws(text: &str) -> Vec<DrawCommand> {
                     rect(mode, rx(0, 0.0), rx(1, 0.0), rx(2, 0.0), rx(3, 0.0))
                 }
                 "linewidth" => rect("linewidth".into(), n(0, 1.0), 0.0, 0.0, 0.0),
+                // LÖVE setScissor(x,y,w,h) in logical pixels; w/h<=0 disables.
+                "scissor" => rect("scissor".into(), n(0, -1.0), n(1, -1.0), n(2, 0.0), n(3, 0.0)),
                 // Vector shapes: the leading mode token (non-numeric) is
                 // skipped by the nums filter, so recover it from the raw line.
                 // circle|arc: mode,x,y,r[,a0,a1|segments]; ellipse: mode,x,y,rx,ry[,seg]
@@ -950,6 +1014,11 @@ mod imp {
         bound_canvas: u64,
         target_w: i32,
         target_h: i32,
+        /// DPI scale of the currently bound canvas; LÖVE scissor coordinates
+        /// are logical pixels and must be scaled into framebuffer pixels.
+        cur_dpi: f32,
+        /// Active GL scissor rectangle in framebuffer coordinates (y flipped).
+        scissor: Option<(i32, i32, i32, i32)>,
         /// LÖVE setLineWidth, consumed by rectangle("line") outline strokes.
         line_width: f32,
         /// Blend state (mode, multiply) — setBlendMode drives glBlendFunc;
@@ -1029,6 +1098,7 @@ mod imp {
                     pipeline_ready: false,
                     cur_color: [1.0; 4], transform: Mat::identity(), stack: Vec::new(),
                     bound_canvas: 0, target_w: width as i32, target_h: height as i32,
+                    cur_dpi: 1.0, scissor: None,
                     line_width: 1.0,
                     blend: ("alpha".into(), "alphamultiply".into()),
                     blend_stack: Vec::new(),
@@ -1090,6 +1160,7 @@ mod imp {
                     pipeline_ready: false,
                     cur_color: [1.0; 4], transform: Mat::identity(), stack: Vec::new(),
                     bound_canvas: 0, target_w: w, target_h: h,
+                    cur_dpi: 1.0, scissor: None,
                     line_width: 1.0,
                     blend: ("alpha".into(), "alphamultiply".into()),
                     blend_stack: Vec::new(),
@@ -1315,7 +1386,9 @@ mod imp {
                         t.gl_tex = tex;
                         t.fbo = fbo;
                         t.png_bytes = None;   // drop compressed source; GPU now owns it
-                        t.source_path = None; // drop the path too — no per-file retention
+                        // Keep source_path: sb_img_pixel decodes lazily on the
+                        // first getPixel query and needs the file if png_bytes
+                        // were already drained. ~2k path strings are negligible.
                         t.force_upload = false;
                     }
                 }
@@ -1344,6 +1417,10 @@ mod imp {
             self.bound_canvas = handle;
             self.target_w = w;
             self.target_h = h;
+            self.cur_dpi = dpi;
+            // LÖVE clears the scissor on setCanvas.
+            self.scissor = None;
+            unsafe { glDisable(GL_SCISSOR_TEST); }
             unsafe { glViewport(0, 0, w, h); }
         }
 
@@ -1719,6 +1796,10 @@ mod imp {
                 self.cur_color = [1.0; 4];
                 self.transform = Mat::identity();
                 self.stack.clear();
+                // Never let a scissor from the previous frame clip the frame
+                // clear or the first bind (LÖVE resets scissor per setCanvas).
+                self.scissor = None;
+                unsafe { glDisable(GL_SCISSOR_TEST); }
                 // C6: text captures are rasterised inline at each print
                 // command, into the canvas bound at that moment (see
                 // raster_text). The queue is fully populated before the frame
@@ -1801,6 +1882,27 @@ mod imp {
                                 "origin" => {
                                     self.transform = Mat::identity();
                                     self.stack.clear();
+                                }
+                                "scissor" => {
+                                    // Game coordinates are logical pixels; the
+                                    // canvas transform scales them by its DPI.
+                                    if *w <= 0.0 || *h <= 0.0 {
+                                        self.scissor = None;
+                                        unsafe { glDisable(GL_SCISSOR_TEST); }
+                                    } else {
+                                        let d = self.cur_dpi.max(1.0);
+                                        let px = (*x * d).round() as i32;
+                                        let py = (*y * d).round() as i32;
+                                        let pw = (*w * d).round() as i32;
+                                        let ph = (*h * d).round() as i32;
+                                        // GL's y axis starts at the bottom.
+                                        let gy = self.target_h - py - ph;
+                                        self.scissor = Some((px, gy, pw, ph));
+                                        unsafe {
+                                            glEnable(GL_SCISSOR_TEST);
+                                            glScissor(px, gy, pw, ph);
+                                        }
+                                    }
                                 }
                                 "print" => {
                                     // The recorder only carries the string length; the
